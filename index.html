@@ -10,24 +10,36 @@
 </head>
 <body id="inicio" class="home">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header><div class="wrap"><a class="brand" href="#inicio">La magia de las palabras</a><nav aria-label="Principal"><a class="section-link" href="#cursos">Cursos</a> <a class="section-link" href="#buscar">Buscar</a></nav></div></header>
+<header class="home-header">
+<div class="wrap home-bar">
+<nav aria-label="Principal">
+<a class="brand" href="#inicio">La magia de las palabras</a>
+<a class="section-link" href="#cursos">Cursos</a>
+</nav>
+<div class="search-panel" id="buscar" role="search" aria-label="Buscar en el índice">
+<label class="visually-hidden" for="consulta">Buscar en el índice</label>
+<input id="consulta" type="search" placeholder="Busca un tema o un curso" autocomplete="off">
+<div class="search-results">
+<p id="resultados-estado" role="status"></p>
+<ul id="resultados"></ul>
+</div>
+<noscript>Activa JavaScript para buscar en el índice.</noscript>
+</div>
 <div class="reading-tools" data-reading-tools hidden></div>
+</div>
+</header>
 <main id="contenido" tabindex="-1">
 <section class="welcome" aria-labelledby="titulo">
 <div class="hero wrap">
 <div>
 <p class="subject">Lengua Castellana y Literatura · ESO y Bachillerato</p>
-<h1 id="titulo">La magia de<br>las <em>palabras</em></h1>
+<h1 id="titulo">La magia de las <em>palabras</em></h1>
 <figure class="welcome-quote">
 <blockquote><p>Las palabras son, en mi nada humilde opinión, nuestra fuente de magia más inagotable. Capaces tanto de herir como de curar.</p></blockquote>
 <figcaption>— Albus Dumbledore</figcaption>
 </figure>
 <a class="cta" href="#cursos">Explorar los cursos <span aria-hidden="true">↓</span></a>
 </div>
-<figure class="art hero-portrait">
-<div class="quijote-print" role="img" aria-label="Don Quijote, a caballo y con su lanza, iluminado por el resplandor de un libro abierto."></div>
-<figcaption>Don Quijote · Miguel de Cervantes</figcaption>
-</figure>
 </div>
 </section>
 <section class="courses" id="cursos" aria-labelledby="elegir">
@@ -51,49 +63,6 @@
 <div class="course-card"><a href="2-bachillerato.html">2.º de Bachillerato <span aria-hidden="true">↗</span></a></div>
 </div>
 </section>
-</div>
-</div>
-</section>
-<section class="search-panel wrap" id="buscar" aria-labelledby="buscar-titulo">
-<h2 id="buscar-titulo">Encuentra un tema o un curso</h2>
-<label for="consulta">Buscar en el índice</label>
-<input id="consulta" type="search" placeholder="Por ejemplo, mitos o 3.º de ESO" autocomplete="off">
-<p id="resultados-estado" role="status"></p>
-<ul id="resultados"></ul>
-<noscript>Activa JavaScript para buscar en el índice.</noscript>
-</section>
-<section class="literary-figures wrap" aria-labelledby="personajes">
-<div class="literary-portraits" aria-label="Retratos ilustrados">
-<figure><div class="portraits-print pinar" role="img" aria-label="Recreación de Florencia Pinar con un manuscrito."></div><figcaption>Florencia Pinar</figcaption></figure>
-<figure><div class="portraits-print cervantes" role="img" aria-label="Cervantes con pluma y gola."></div><figcaption>Miguel de Cervantes</figcaption></figure>
-<figure><div class="portraits-print becquer" role="img" aria-label="Bécquer con bigote y pelo ondulado."></div><figcaption>Gustavo Adolfo Bécquer</figcaption></figure>
-<figure><div class="portraits-print machado" role="img" aria-label="Machado con la cabeza apoyada en la mano."></div><figcaption>Antonio Machado</figcaption></figure>
-<figure><div class="portraits-print mendez" role="img" aria-label="Concha Méndez sostiene un cuaderno."></div><figcaption>Concha Méndez</figcaption></figure>
-<figure><div class="portraits-print lorca" role="img" aria-label="García Lorca con la mano junto al rostro."></div><figcaption>Federico García Lorca</figcaption></figure>
-</div>
-<div>
-<h2 id="personajes">Entre las páginas</h2>
-<div class="literary-index">
-<details>
-<summary>Siglo XV · Mayor Arias, Florencia Pinar y Celestina</summary>
-<p>Mayor Arias escribe una cantiga de despedida. En «Destas aves su nación», Florencia Pinar se vale de la imagen de unas aves cautivas. En <i>La Celestina</i>, una alcahueta convierte el lenguaje en su herramienta. ¿Qué se dice de forma indirecta en cada obra?</p>
-</details>
-<details>
-<summary>Siglos XVI y XVII · Lázaro y don Quijote</summary>
-<p>En el <i>Lazarillo de Tormes</i>, Lázaro cuenta cómo aprende a sobrevivir. En la novela de Cervantes, don Quijote interpreta lo que le rodea a través de los libros de caballerías. ¿Cómo cambia la historia según quién la cuenta?</p>
-</details>
-<details>
-<summary>Siglos XVIII y XIX · Doña Francisca y Rosalía de Castro</summary>
-<p>En <i>El sí de las niñas</i>, de Moratín, doña Francisca se ve presionada para aceptar un matrimonio. En <i>En las orillas del Sar</i>, Rosalía de Castro da forma poética a la pérdida y al paso del tiempo. ¿Cómo se expresa lo que cuesta decir?</p>
-</details>
-<details>
-<summary>Siglo XX · Adela y Concha Méndez</summary>
-<p>En <i>La casa de Bernarda Alba</i>, Adela desafía las normas de su casa. En <i>Vida a vida</i>, Concha Méndez explora su experiencia desde el yo poético. ¿Qué cambia cuando una voz habla por sí misma?</p>
-</details>
-<details>
-<summary>Siglo XXI · Irene Vallejo y quienes cuidaron los libros</summary>
-<p>En <i>El infinito en un junco</i>, Irene Vallejo cuenta cómo los libros han sobrevivido gracias a personas que los escribieron, copiaron, guardaron y leyeron. ¿Qué historia de las que conoces merece seguir circulando?</p>
-</details>
 </div>
 </div>
 </section>
