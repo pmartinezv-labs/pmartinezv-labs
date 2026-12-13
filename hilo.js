@@ -17,11 +17,13 @@ function traceRoute() {
   const [startX, startY] = points[0];
   const [endX, endY] = points.at(-1);
   const book = map.querySelector('.story').getBoundingClientRect();
-  const tipX = book.left - frame.left + book.width * .024;
-  const tipY = book.bottom - frame.top - book.height * .027;
+  const tipX = book.left - frame.left + book.width * .49;
+  const tipY = book.bottom - frame.top - book.height * .022;
   const railX = Math.max(5, list.getBoundingClientRect().left - frame.left - 10);
   let route = `M ${tipX} ${tipY}
-    C ${railX - 18} ${tipY + 36}, ${railX + 16} ${startY - 43}, ${railX} ${startY - 15}
+    C ${tipX - 9} ${tipY + 55}, ${railX + 66} ${tipY + 4}, ${railX + 42} ${tipY + 24}
+    C ${railX + 15} ${tipY + 47}, ${railX + 7} ${tipY + 4}, ${railX + 35} ${tipY + 20}
+    C ${railX + 57} ${tipY + 36}, ${railX - 6} ${tipY + 21}, ${railX} ${startY - 15}
     Q ${railX - 6} ${startY + 7}, ${startX} ${startY}`;
 
   for (let index = 1; index < points.length; index += 1) {
@@ -56,11 +58,11 @@ let frameId;
 
 function drawSheet(side, progress) {
   const angle = progress * Math.PI / 2;
-  const reach = 550 * Math.sin(angle);
+  const reach = 574 * Math.sin(angle);
   const height = 330 * Math.cos(angle);
   const curve = 130 * Math.sin(angle * 2);
   pen.save();
-  pen.translate(600, 606);
+  pen.translate(588, 735);
   pen.scale(side, 1);
   const paper = pen.createLinearGradient(0, 0, reach + 1, -height);
   paper.addColorStop(0, '#bda88a');
