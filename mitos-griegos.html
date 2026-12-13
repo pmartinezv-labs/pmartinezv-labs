@@ -974,9 +974,15 @@ body:not([data-panel="6"]) :is(.cuento,.frontis,.destino) .escena:before{content
 #lista .mar .monte,#lista .mar .templo,#nave{filter:drop-shadow(0 3px 0 #9c573333) drop-shadow(0 5px 5px #14283787)}
 .papel-doble{pointer-events:none}
 @media(max-width:600px){#indice{justify-content:flex-start}#indice .hilo-tab{flex-grow:1;text-align:center}#secciones8{justify-content:center}#secciones8 select{order:-1;flex:0 1 100%}}
-</style></head>
+</style><style>#miRuta{max-width:100%;display:inline-flex;align-items:center;gap:.45rem;text-align:left}
+#miRuta span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lectura-resumen{max-width:38rem;padding:1rem;margin:0 0 1.25rem;border:1px solid var(--line);border-radius:.85rem;background:var(--surface)}
+.lectura-resumen label{display:block;color:var(--ink);font-weight:650}
+.lectura-resumen progress{display:block;width:100%;height:.85rem;accent-color:var(--red);margin-top:.4rem}
+.lectura-resumen p:last-child{margin-bottom:0}
+</style><style>#lista .registro{justify-content:flex-start;gap:.6rem 1rem}#lista .registro label{flex:0 0 6rem}#lista .hilo-tab{color:var(--red);font-weight:650;text-underline-offset:.2em}@media(max-width:780px){#lista .registro{display:flex;align-items:center}#lista .registro button[data-k]{flex:1 1 11rem;min-width:0}}</style></head>
 <body class="home" id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="home-header"><div class="wrap home-bar"><a class="brand" href="#inicio">La magia de las palabras</a><a class="inicioCurso" href="1-eso.html#temas-4">← Inicio de 1.º de ESO</a><button id="miRuta"><i aria-hidden="true"></i>Mi progreso <span></span></button><div class="reading-tools" data-reading-tools hidden></div></div></header>
+<header class="home-header"><div class="wrap home-bar"><a class="brand" href="#inicio">La magia de las palabras</a><a class="inicioCurso" href="1-eso.html#temas-4">← Inicio de 1.º de ESO</a><button id="miRuta"><i aria-hidden="true"></i>Mi progreso de lectura <span></span></button><div class="reading-tools" data-reading-tools hidden></div></div></header>
 <main id="contenido" class="wrap">
 <section id="portada"><div><a class="rubrica" href="1-eso.html#temas-4">1.º ESO · Lectura · Mitología</a>
 <h1>Mitos <em>griegos</em></h1><p>¿Quién robó el fuego a los dioses? Sigue el hilo que une a los personajes de estos dieciocho relatos.</p><button id="motion">Pausar animaciones</button></div>
@@ -1435,7 +1441,7 @@ try{const p=JSON.parse(localStorage.getItem(storage));if(Array.isArray(p?.read)&
 function save(){try{localStorage.setItem(storage,JSON.stringify(progress))}catch{saved=false}}
 const openStory=i=>'<button data-k="m'+i+'">'+M[i-1].title+' →</button>';
 function mark(i){return progress.read.includes(i)?'✓ Leído · Desmarcar':'Marcar como leído'}
-function reading(i){return '<div class="lecturaFin"><button data-readstory="'+i+'">'+mark(i)+'</button><a class="hilo-tab" href="el-hilo-de-los-dioses.html">El hilo de los dioses →</a><small role="status">'+(saved?'':'El progreso solo se conserva en esta sesión.')+'</small></div>'}
+function reading(i){return '<div class="lecturaFin"><button data-readstory="'+i+'" aria-pressed="'+progress.read.includes(i)+'">'+mark(i)+'</button><a class="hilo-tab" href="el-hilo-de-los-dioses.html">El hilo de los dioses →</a><small role="status">'+(saved?'':'El progreso solo se conserva en esta sesión.')+'</small></div>'}
 function renderExtra(){
  $('#cuenta').textContent=['Diccionario del lector','Geografía de los mitos','Mitología cotidiana','Comprensión lectora','Mi cuaderno'][mode-3];
  if(mode===3||mode===5){
@@ -1443,14 +1449,15 @@ function renderExtra(){
  list.innerHTML='<h2>'+(mode===3?'Palabras de los mitos':'Los mitos en nuestra lengua')+'</h2>'+(mode===5?'<p>Las referencias mitológicas aluden a un mito. En las comparaciones de sentido figurado, el relato ayuda a recordar el significado, sin que eso indique el origen de la expresión. Los ejemplos son de elaboración propia.</p>':'<p>Abre cada palabra para leer su significado y visitar un relato relacionado. Las explicaciones están redactadas para esta guía.</p>')+'<div class="biblioteca '+(mode===5?'giros':'')+'">'+a.map(t=>'<details class="palabra" '+(mode===5?'open':'')+'><summary>'+scene(M[t.at(-1)-1])+'<span>'+t[0]+'</span></summary><p>'+t[1]+'</p>'+(mode===5?'<div class="marca">'+t[3]+'</div><blockquote>«'+t[2]+'»</blockquote>':'')+openStory(t.at(-1))+'</details>').join('')+'</div>'+(a.length?'':'<p>Prueba con otra palabra.</p>');return}
  if(mode===4){mountAtlas();return}
 
- list.innerHTML='<h2>Mi progreso lector</h2><p>'+ (saved?'El progreso se guarda en este navegador y dispositivo.':'El navegador solo permite guardar durante esta sesión.')+'</p>'+['read'].map((k,j)=>'<label>'+progress[k].length+' de 18 '+(j?'retos superados':'relatos leídos')+'<progress max="18" value="'+progress[k].length+'"></progress></label>').join('')+M.map((m,i)=>'<div class="registro"><label><input type="checkbox" data-book="'+m.number+'" '+(progress.read.includes(m.number)?'checked':'')+'> Leído</label>'+'<button data-k="m'+m.number+'">'+scene(m)+m.title+'</button><button data-quiz="'+i+'">'+(progress.wins.includes(i+1)?'✓ Superado':'Hacer reto')+'</button></div>').join('')
+ const total=progress.read.length;
+ list.innerHTML='<h2>Mi progreso de lectura</h2><div class="lectura-resumen"><label for="progresoLectura">'+total+' de '+M.length+' mitos marcados como leídos</label><progress id="progresoLectura" max="'+M.length+'" value="'+total+'"></progress><p>Marca un mito aquí o al final de su relato cuando hayas terminado de leerlo.</p></div><p>'+(saved?'El progreso se guarda en este navegador y dispositivo.':'El navegador solo permite guardar durante esta sesión.')+'</p>'+'<p><a class="hilo-tab" href="el-hilo-de-los-dioses.html">Ir al proyecto El hilo de los dioses →</a></p>'+M.map(m=>'<div class="registro"><label><input type="checkbox" aria-label="Leído · '+m.title+'" data-book="'+m.number+'" '+(progress.read.includes(m.number)?'checked':'')+'> Leído</label><button data-k="m'+m.number+'">'+scene(m)+m.title+'</button></div>').join('');
+
 }
 function flip(n){progress.read=progress.read.includes(n)?progress.read.filter(v=>v!==n):[...progress.read,n];save();render()}
 list.addEventListener('change',e=>{if(e.target.dataset.book){const v=e.target.dataset.book;flip(+v);$('[data-book="'+v+'"]').focus({preventScroll:true})}});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.readstory){flip(+d.readstory);b.textContent=mark(+d.readstory);b.parentElement.querySelector('small').textContent=progress.read.length+' de 18 leídos'+(saved?'':' · Solo esta sesión')}
- if(d.quiz!==undefined)location.href='el-hilo-de-los-dioses.html';
+ if(d.readstory){flip(+d.readstory);b.textContent=mark(+d.readstory);b.setAttribute('aria-pressed',String(progress.read.includes(+d.readstory)));b.parentElement.querySelector('small').textContent=progress.read.length+' de 18 leídos'+(saved?'':' · Solo esta sesión')}
  if(d.viaje)voyage((site+Number(d.viaje)+sites.length)%sites.length);
  if(d.site!==undefined)voyage(+d.site);
 
@@ -1503,7 +1510,7 @@ sectionNav.id='secciones8';
 sectionNav.setAttribute('aria-label','Cambiar de sección');
 const sectionSelect=document.createElement('select');
 sectionSelect.setAttribute('aria-label','Ir a una sección');
-const sectionNames=[...tabs.slice(0,6).map(tab=>tab.textContent.trim()),'Mi progreso'];
+const sectionNames=[...tabs.slice(0,6).map(tab=>tab.textContent.trim()),'Mi progreso de lectura'];
 for(const [i,name] of sectionNames.entries())sectionSelect.add(new Option(name,i));
 const sectionBack=document.createElement('button');
 sectionBack.textContent='← Anterior';
