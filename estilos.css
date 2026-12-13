@@ -149,13 +149,21 @@ header nav a { padding-block: .35rem; }
 }
 
 .home {
+  --home-serif: "DM Serif Text", Georgia, serif;
+  --home-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --night: #101a33;
   --night-deep: #0c1428;
-  --paper-light: #fbf0e2;
+  --paper-light: #f8f1e5;
   --thread: #be4965;
   --thread-light: #ffb6c8;
+  font-family: var(--home-sans);
   padding-bottom: 0;
 }
+[data-font="sencilla"] .home { --home-serif: var(--home-sans); }
+.home h1, .home h2, .home h3, .home .brand, .home .welcome-quote blockquote {
+  font-family: var(--home-serif);
+}
+.home .course-card a { font-family: var(--home-sans); font-weight: 600; }
 .home [id] { scroll-margin-block-start: 9rem; }
 .home-header {
   position: sticky;
@@ -174,7 +182,7 @@ header nav a { padding-block: .35rem; }
 .home-header .brand { font-size: 1.05rem; }
 .home-header .section-link { color: var(--thread-light); }
 .home-header :focus-visible, .home .welcome :focus-visible { outline-color: var(--thread-light); }
-.home-header .search-panel { position: relative; min-width: 0; padding: 0; }
+.home-header .search-panel { position: relative; grid-column: 2; grid-row: 1; min-width: 0; padding: 0; }
 .home-header .search-panel input {
   width: 100%;
   margin: 0;
@@ -206,7 +214,7 @@ header nav a { padding-block: .35rem; }
 .home-header #resultados-estado { margin: .55rem .75rem; }
 .home-header #resultados { margin: .4rem .8rem .7rem; }
 .home-header #resultados a { text-decoration: underline; }
-.home-header .reading-tools { position: relative; inset: auto; max-width: none; }
+.home-header .reading-tools { position: relative; grid-column: 3; grid-row: 1; inset: auto; max-width: none; }
 .home-header .reading-tools [open] { position: static; }
 .home-header .reading-panel { inset: calc(100% + .45rem) 0 auto auto; max-height: 58vh; color: var(--ink); }
 .home-header .reading-panel :focus-visible { outline-color: var(--focus); }
@@ -220,42 +228,41 @@ header nav a { padding-block: .35rem; }
     radial-gradient(ellipse at 5% 90%, #4b243e 0%, transparent 48%),
     var(--night);
 }
-.home .welcome::before, .home .welcome::after {
+.home .welcome::after {
   content: "";
   position: absolute;
+  inset: auto auto -.9rem max(0px, calc((100vw - 1200px) / 2));
+  width: min(58rem, 96%);
+  height: 3.1rem;
+  border-top: 2px solid var(--thread);
+  border-radius: 65% 45% 0 0;
+  transform: rotate(-2.2deg);
   pointer-events: none;
-  border: 2px solid var(--thread);
-  width: 67%;
-  height: 9rem;
-  opacity: .8;
-}
-.home .welcome::before {
-  inset: auto -12% -.8rem auto;
-  border-color: var(--thread) transparent transparent transparent;
-  border-radius: 66% 40% 0 0;
-  transform: rotate(-12deg);
-}
-.home .welcome::after {
-  inset: auto auto -.5rem -12%;
-  border-color: var(--thread) var(--thread) transparent transparent;
-  border-radius: 44% 64% 0 0;
-  transform: rotate(12deg);
 }
 .home .hero {
   position: relative;
   z-index: 1;
-  display: block;
-  max-width: 960px;
-  text-align: center;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  row-gap: 1.35rem;
   padding-block: clamp(2.15rem, 5vw, 4.25rem);
 }
-.home .hero h1 { font-size: clamp(2.5rem, 7vw, 6.1rem); }
+.home .hero h1 {
+  font-size: clamp(2.5rem, 7vw, 6.1rem);
+  max-width: 13ch;
+  margin-bottom: 1.05rem;
+}
 .home .hero h1 em { color: var(--thread-light); }
 .home .hero .subject { color: #e9d8e1; margin: 0 0 .85rem; }
-.welcome-quote { max-width: 48ch; margin: 1.1rem auto 1.35rem; }
-.welcome-quote blockquote { margin: 0; font-family: var(--heading); font-size: 1.05rem; }
+.welcome-quote {
+  max-width: 32ch;
+  margin: 0;
+  padding: .3rem 0 .3rem 1rem;
+  border-inline-start: 2px solid var(--thread);
+}
+.welcome-quote blockquote { margin: 0; font-size: clamp(1.1rem, 2vw, 1.45rem); }
 .welcome-quote p { margin: 0; }
-.welcome-quote figcaption { margin-top: .45rem; color: var(--thread-light); font-size: .85rem; }
+.welcome-quote figcaption { margin-top: .6rem; color: var(--thread-light); font-size: .9rem; }
 .home .cta { background: var(--paper-light); color: var(--night); font-weight: 650; }
 .home .cta:hover { background: #ffe2e8; }
 .home .courses { background: var(--surface); padding-block: clamp(1.5rem, 4vw, 3rem); }
@@ -281,13 +288,19 @@ header nav a { padding-block: .35rem; }
   .home-header .reading-tools { grid-column: 2; grid-row: 1; }
 }
 @media (max-width: 760px) {
+  .home .hero { grid-template-columns: minmax(0, 1fr); }
   .course-stages { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
-  .home-header .home-bar { grid-template-columns: minmax(0, 1fr); }
-  .home-header .search-panel { grid-row: 3; }
-  .home-header .reading-tools { grid-column: 1; grid-row: 2; justify-content: flex-start; }
-  .home-header .reading-panel { inset-inline: 0 auto; max-height: 50vh; }
-  .home [id] { scroll-margin-block-start: 13rem; }
+  .home-header .home-bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .home-header .reading-tools { gap: .25rem; }
+  .home-header .reading-tools summary, .home-header .theme-toggle { padding-inline: .4rem; }
+  .home-header .reading-panel { width: min(25rem, calc(100vw - 3rem)); max-height: 50vh; }
   .course-stages .route { grid-template-columns: 1fr; }
+}
+@media (max-width: 340px) {
+  .home-header .home-bar { grid-template-columns: minmax(0, 1fr); }
+  .home-header .reading-tools { grid-column: 1; grid-row: 2; justify-content: flex-start; }
+  .home-header .search-panel { grid-row: 3; }
+  .home-header .reading-panel { inset-inline: 0 auto; }
 }
