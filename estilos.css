@@ -302,3 +302,18 @@ header nav a { padding-block: .35rem; }
   .home .hero-portrait { justify-self: start; width: min(100%, 19rem); }
   .quijote-print { aspect-ratio: 1.5; }
 }
+
+.home .welcome { position: relative; }
+.home .welcome::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -.5rem max(calc((100vw - 1120px) / 2), 1.5rem);
+  width: min(13rem, 42vw);
+  height: 1.5rem;
+  border-bottom: 2px solid #c45c76;
+  border-radius: 0 0 62% 40%;
+  pointer-events: none;
+}
+.home .courses h2 { margin-bottom: .45rem; }
+.thread-note { color: var(--muted); margin: 0 0 1.2rem; }
+.home .literary-figures { border-block-start: 2px solid var(--red); }
