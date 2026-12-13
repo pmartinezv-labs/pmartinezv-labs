@@ -48,9 +48,65 @@ new ResizeObserver(traceRoute).observe(map);
 document.fonts?.ready.then(traceRoute);
 
 const illustration = map.querySelector('.story img');
+const replay = map.querySelector('.replay');
+const canvas = map.querySelector('canvas');
+const pen = canvas.getContext('2d');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let frameId;
+
+function drawSheet(side, progress) {
+  const angle = progress * Math.PI / 2;
+  const reach = 550 * Math.sin(angle);
+  const height = 330 * Math.cos(angle);
+  const curve = 130 * Math.sin(angle * 2);
+  pen.save();
+  pen.translate(600, 606);
+  pen.scale(side, 1);
+  const paper = pen.createLinearGradient(0, 0, reach + 1, -height);
+  paper.addColorStop(0, '#bda88a');
+  paper.addColorStop(.24, '#fffaed');
+  paper.addColorStop(1, '#e8d6b8');
+  pen.fillStyle = paper;
+  pen.strokeStyle = '#947453';
+  pen.lineWidth = 2;
+  pen.beginPath();
+  pen.moveTo(0, 0);
+  pen.bezierCurveTo(reach * .25, -curve - 42, reach * .68, -height - curve, reach, -height - 12);
+  pen.lineTo(reach * .82, -height - 215);
+  pen.bezierCurveTo(reach * .54, -height - curve - 245, reach * .18, -curve - 209, 0, -160);
+  pen.closePath();
+  pen.fill();
+  pen.stroke();
+  pen.restore();
+}
+
 function beginStory() {
+  cancelAnimationFrame(frameId);
+  pen.clearRect(0, 0, canvas.width, canvas.height);
+  map.classList.remove('opening');
   traceRoute();
   map.classList.add('opening');
+  const start = performance.now();
+  function turn(now) {
+    const elapsed = now - start;
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    if (elapsed >= 1900) return;
+    pen.globalAlpha = Math.min(1, (1900 - elapsed) / 450);
+    for (let sheet = 0; sheet < 4; sheet++) {
+      const t = Math.max(0, Math.min(1, (elapsed - sheet * 165) / 1160));
+      const progress = .04 + .96 * (1 - Math.cos(Math.PI * t)) / 2;
+      drawSheet(-1, progress);
+      drawSheet(1, progress);
+    }
+    frameId = requestAnimationFrame(turn);
+  }
+  frameId = requestAnimationFrame(turn);
 }
-if (illustration.complete) beginStory();
-else illustration.addEventListener('load', beginStory, { once: true });
+
+function ready() {
+  replay.hidden = false;
+  replay.addEventListener('click', beginStory);
+  if (!reducedMotion.matches) beginStory();
+}
+if (illustration.complete && illustration.naturalWidth) ready();
+else illustration.addEventListener('load', ready, { once: true });
