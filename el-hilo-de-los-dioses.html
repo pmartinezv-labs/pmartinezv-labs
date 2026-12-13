@@ -114,6 +114,17 @@ function loadProfile(code){
 }const main=document.getElementById('main');
 window.addEventListener('pagehide',()=>{tick();save();stopSpeech();});let s;try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch{s={}};s.records??={};s.settings??={};let view='home',active=null,last=Date.now(),hidden=document.hidden;
 let reviewer=false,studentSnapshot=null;
+const teacherViewKey='magia-hilo-vista-docente';
+function rememberedTeacherPath(){
+ try{
+  const saved=sessionStorage.getItem(teacherViewKey);
+  const choice=Number(saved);
+  return saved!==null&&Number.isInteger(choice)&&paths[choice]?choice:null;
+ }catch{return null;}
+}
+function rememberTeacherPath(route){
+ try{sessionStorage.setItem(teacherViewKey,String(route));}catch{}
+}
 function openTeacher(event){
  if(event)event.preventDefault();
  if(reviewer)go('teacher');
@@ -122,13 +133,15 @@ function openTeacher(event){
 function startReview(){
  if(!reviewer){tick();save();studentSnapshot=s}
  reviewer=true;
- s={code:'PROFE',path:0,records:{},settings:{...s.settings}};
+ s={code:'PROFE',path:rememberedTeacherPath()??0,records:{},settings:{...s.settings}};
+ rememberTeacherPath(s.path);
  go('teacher');
 }
 function stopReview(){
  if(!reviewer)return;
  s=studentSnapshot;
  reviewer=false;studentSnapshot=null;
+ try{sessionStorage.removeItem(teacherViewKey);}catch{}
  if(location.hash==='#docente')history.replaceState(null,'',location.pathname+location.search);
  go('home');
 }const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const R=i=>s.records[i]??={events:[],ms:0,away:0,exits:0,attempts:0,started:new Date().toISOString()};const path=()=>paths[s.path];const titles=['El despertar','Tras las huellas','El lenguaje secreto','La encrucijada','El desafío de las ideas','El taller creativo','El oráculo que se equivoca','El arte de revisar','La última página'];const modes=[0,0,0,1,0,1,0,1,0];function save(){if(reviewer)return;try{const snapshot=JSON.stringify(s);
@@ -141,7 +154,7 @@ event('Misión entregada y llave activada');
 save();
 render();
 document.getElementById('key-heading')?.focus();
-}function unlock(i){let r=R(i);if(reviewer||!allowed(i)||!r.sealed||document.getElementById('unlock').value.trim().toUpperCase()!==r.key){document.getElementById('keymsg').textContent='La llave no coincide. Comprueba los caracteres.';return}r.unlocked=true;event('Llave validada');save();go('home')}function pickPath(i){if(reviewer&&paths[i]){s.path=i;s.records={};render();document.getElementById("review-path-"+i)?.focus();return}if(!R(0).unlocked||s.path!==undefined||!paths[i])return;s.path=i;save();render()}function quiz(i,k,v){
+}function unlock(i){let r=R(i);if(reviewer||!allowed(i)||!r.sealed||document.getElementById('unlock').value.trim().toUpperCase()!==r.key){document.getElementById('keymsg').textContent='La llave no coincide. Comprueba los caracteres.';return}r.unlocked=true;event('Llave validada');save();go('home')}function pickPath(i){if(reviewer&&paths[i]){s.path=i;rememberTeacherPath(i);s.records={};render();document.getElementById("review-path-"+i)?.focus();return}if(!R(0).unlocked||s.path!==undefined||!paths[i])return;s.path=i;save();render()}function quiz(i,k,v){
  const record=R(i);
  if(reviewer||record.sealed||!allowed(i)||!['reading','grammar'].includes(k)||!Number.isInteger(v)||v<0||v>2)return;
  record.attempts++;
@@ -206,7 +219,7 @@ function updateMissionProgress(i){
  const label=document.getElementById('progreso-tarea-texto');
  if(label)label.textContent=done+' de '+checks.length+' apartados requeridos completos';
 }
-function identity(){return `<h2>Tu código personal</h2><p>Introduce el código asignado por tu profesora. No escribas tu nombre.</p><label for="student">Código</label><input id="student" maxlength="32" value="${E(s.code)}" autocomplete="off"><button class="primary" onclick="identitySave()">Guardar</button><p id="idmsg" role="alert"></p>`}function identitySave(){let v=document.getElementById('student').value.trim();if(v.toUpperCase()==='PROFE'){startReview();return;}if(reviewer){s=studentSnapshot;reviewer=false;studentSnapshot=null;}if(!/^[\p{L}\p{N}_-]{1,32}$/u.test(v)){document.getElementById('idmsg').textContent='Usa letras, números, guiones o guiones bajos.';return}if(s.code!==v){
+function identity(){return `<h2>Tu código personal</h2><p>Introduce el código asignado por tu profesora. No escribas tu nombre.</p><label for="student">Código</label><input id="student" maxlength="32" value="${E(s.code)}" autocomplete="off"><button class="primary" onclick="identitySave()">Guardar</button><p id="idmsg" role="alert"></p>`}function identitySave(){let v=document.getElementById('student').value.trim();if(v.toUpperCase()==='PROFE'){startReview();return;}if(reviewer){s=studentSnapshot;reviewer=false;studentSnapshot=null;try{sessionStorage.removeItem(teacherViewKey);}catch{}}if(!/^[\p{L}\p{N}_-]{1,32}$/u.test(v)){document.getElementById('idmsg').textContent='Usa letras, números, guiones o guiones bajos.';return}if(s.code!==v){
    if(s.code&&!confirm('Vas a cambiar de recorrido. ¿Continuar?'))return;
    save();
    s=loadProfile(v)||{records:{},settings:{...s.settings}};
@@ -254,6 +267,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(typeof searchIndex!=='undefined'){
    searchIndex.unshift(...titles.map((title,i)=>[title,'El hilo de los dioses · Sesión '+(i+1),'#sesion-'+(i+1)]));
  }
+ if(rememberedTeacherPath()!==null&&!reviewer&&location.hash!=='#docente')startReview();
  openSearchSession();
 });
 const pdfSectionNames=['Recupera y comprueba','Lengua en acción','Producción','Oráculo','Revisión y reflexión','Obra final','IA integrada'];
@@ -349,8 +363,8 @@ function downloadActivity(section){
 }
 
 function teacherPanel(){
- return '<section class="teacher-hero"><div><p class="eyebrow">Vista de consulta</p><h1>Panel docente</h1><p>Elige un itinerario y abre cualquier sesión en el orden que necesites.</p></div>'+paperArt(0,'teacher-art')+'</section>'+
- '<nav class="teacher-links" aria-label="Materiales del proyecto"><a href="mitos-griegos.html">Mitos griegos</a><a href="1-eso.html#mitologia">Índice de 1.º de ESO</a><button type="button" onclick="go(\'access\')">Apoyos de lectura</button><button type="button" onclick="stopReview()">Volver a la vista del alumnado</button></nav>'+
+ return '<section class="teacher-hero"><div><p class="eyebrow">Vista de consulta</p><h1>Panel docente</h1><p>Abre directamente cualquier material o cualquiera de las nueve sesiones de cada itinerario.</p></div>'+paperArt(0,'teacher-art')+'</section>'+
+ '<nav class="teacher-links" aria-label="Materiales del proyecto"><a href="1-eso.html#mitologia">Índice de 1.º de ESO</a><a href="mitos-griegos.html#personajes">Personajes</a><a href="mitos-griegos.html#relatos">Relatos</a><a href="mitos-griegos.html#genealogia">Genealogía</a><a href="mitos-griegos.html#glosario">Glosario</a><a href="mitos-griegos.html#mapa">Mapa</a><a href="mitos-griegos.html#expresiones">Expresiones</a><button type="button" onclick="go(\'access\')">Apoyos de lectura</button><button type="button" onclick="stopReview()">Volver a la vista del alumnado</button></nav>'+
  '<div class="teacher-index">'+paths.map((route,i)=>
   '<section class="card teacher-route" style="--card-border:'+pathColors[i]+'">'+paperArt(pathsArt[i])+
   '<h2>'+E(route[1])+'</h2><p><strong>Producto final</strong> · '+E(route[2])+'</p>'+
@@ -359,7 +373,7 @@ function teacherPanel(){
 }
 function openTeacherSession(route,session){
  if(!reviewer||!paths[route]||!Number.isInteger(session)||session<0||session>=titles.length)return;
- if(s.path!==route){s.path=route;s.records={};}
+ if(s.path!==route){s.path=route;rememberTeacherPath(route);s.records={};}
  go('s'+session);
 }
 function recordedOption(record,key,options){

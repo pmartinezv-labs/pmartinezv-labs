@@ -1535,5 +1535,23 @@ new MutationObserver(updateSections).observe(document.body,{attributes:true,attr
 updateSections();
 
 switchTo(0);
+function abrirSeccionDesdeEnlace(){
+ const sections=['personajes','relatos','genealogia','glosario','mapa','expresiones'];
+ const section=sections.indexOf(location.hash.slice(1));
+ if(section<0)return;
+ switchTo(section);
+ document.getElementById('indice').scrollIntoView();
+}
+window.addEventListener('hashchange',abrirSeccionDesdeEnlace);
+try{
+ if(sessionStorage.getItem('magia-hilo-vista-docente')!==null){
+  const link=document.createElement('a');
+  link.href='el-hilo-de-los-dioses.html#docente';
+  link.textContent='← Panel docente';
+  link.className='hilo-tab docente-regreso';
+  document.querySelector('#indice').append(link);
+ }
+}catch{}
+abrirSeccionDesdeEnlace();
 })();
 </script></body></html>
