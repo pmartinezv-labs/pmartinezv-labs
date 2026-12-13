@@ -63,9 +63,9 @@ const pageEdge = 'M0 265 L29 269 L56 293 L104 290 L150 303 L190 302 L230 309 L25
 const paper = new Path2D(pageEdge + ' V400 H0 Z');
 const scenery = new Path2D(pageEdge + ' V0 H0 Z');
 const panels = [
-  { shape: 'M0 0 H251 L269 159 L258 202 L259 266 L250 323 H0 Z', hinge: 307, delay: 960, tilt: -15 },
-  { shape: 'M319 0 H600 V340 H324 L322 282 L330 226 L348 205 Z', hinge: 315, delay: 1210, tilt: 13 },
-  { shape: 'M249 0 H321 L350 205 L332 226 L324 282 L326 340 H248 L257 266 L257 202 L267 159 Z', hinge: 313, delay: 1470, tilt: 0 }
+  { shape: 'M0 0 H251 L269 159 L258 202 L259 266 L250 323 H0 Z', hinge: 307, delay: 1250, tilt: 12 },
+  { shape: 'M319 0 H600 V340 H324 L322 282 L330 226 L348 205 Z', hinge: 315, delay: 1510, tilt: -10 },
+  { shape: 'M249 0 H321 L350 205 L332 226 L324 282 L326 340 H248 L257 266 L257 202 L267 159 Z', hinge: 313, delay: 1750, tilt: 0 }
 ];
 
 function ease(time, delay, duration) {
@@ -75,12 +75,12 @@ function ease(time, delay, duration) {
 
 function paintBook(time) {
   pen.clearRect(0, 0, 600, 400);
-  const opening = ease(time, 0, 1200);
-  const angle = (1 - opening) * 1.47;
+  const opening = ease(time, 0, 1900);
+  const angle = (1 - opening) * 1.04;
   for (const side of [-1, 1]) {
     pen.save();
     pen.translate(crease, 0);
-    pen.transform(Math.cos(angle), -side * Math.sin(angle) * .75, 0, 1, 0, 0);
+    pen.transform(Math.cos(angle), -side * Math.sin(angle) * .56, 0, 1, 0, 0);
     pen.translate(-crease, 0);
     pen.beginPath();
     pen.rect(side < 0 ? 0 : crease, 0, side < 0 ? crease : 600 - crease, 400);
@@ -91,18 +91,29 @@ function paintBook(time) {
   }
 
   for (const panel of panels) {
-    const rise = ease(time, panel.delay, 1040);
+    const rise = ease(time, panel.delay, 1600);
     if (!rise) continue;
     pen.save();
     pen.clip(scenery);
-    pen.translate(panel.tilt * (1 - rise), panel.hinge);
-    pen.scale(1, Math.sin(rise * Math.PI / 2));
-    pen.translate(0, -panel.hinge);
+    // Lift the paper figures from behind the page without stretching them.
+    const folded = 1 - rise;
+    pen.translate(panel.tilt * folded, 54 * folded);
+    pen.translate(crease, panel.hinge);
+    pen.rotate(panel.tilt * .005 * folded);
+    pen.translate(-crease, -panel.hinge);
     pen.clip(panel.outline);
-    pen.globalAlpha = Math.min(1, rise * 3);
+    pen.globalAlpha = rise * rise * (3 - 2 * rise);
     pen.drawImage(illustration, 0, 0, 600, 400);
     pen.restore();
   }
+  // Blend over the cut edges before handing back to the original artwork.
+  pen.save();
+  pen.globalAlpha = ease(time, 3060, 440);
+  pen.globalCompositeOperation = "destination-out";
+  pen.fillRect(0, 0, 600, 400);
+  pen.globalCompositeOperation = "lighter";
+  pen.drawImage(illustration, 0, 0, 600, 400);
+  pen.restore();
 }
 
 function finishBook() {
@@ -114,11 +125,12 @@ function finishBook() {
 function beginStory() {
   finishBook();
   traceRoute();
+  void thread.getBoundingClientRect();
   map.classList.add('opening');
   const start = performance.now();
   function turn(now) {
     const elapsed = now - start;
-    if (elapsed < 2510) {
+    if (elapsed < 3500) {
       paintBook(elapsed);
       frameId = requestAnimationFrame(turn);
     } else {
