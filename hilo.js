@@ -15,33 +15,34 @@ function traceRoute() {
       : [box.left - frame.left + box.width / 2, box.top - frame.top];
   });
   const [startX, startY] = points[0];
-  const [endX, endY] = points.at(-1);
   const book = map.querySelector('.story').getBoundingClientRect();
   const tipX = book.left - frame.left + book.width * .49;
   const tipY = book.bottom - frame.top - book.height * .022;
   const railX = Math.max(5, list.getBoundingClientRect().left - frame.left - 10);
+  const elbow = tipY + Math.min(37, (startY - tipY) * .27);
+  const approach = vertical ? startY - 12 : startY - 8;
   let route = `M ${tipX} ${tipY}
-    C ${tipX - 9} ${tipY + 55}, ${railX + 66} ${tipY + 4}, ${railX + 42} ${tipY + 24}
-    C ${railX + 15} ${tipY + 47}, ${railX + 7} ${tipY + 4}, ${railX + 35} ${tipY + 20}
-    C ${railX + 57} ${tipY + 36}, ${railX - 6} ${tipY + 21}, ${railX} ${startY - 15}
-    Q ${railX - 6} ${startY + 7}, ${startX} ${startY}`;
+    C ${tipX - 6} ${elbow + 21}, ${railX + 52} ${elbow - 19}, ${railX + 30} ${elbow + 4}
+    c -18 19, -36 -14, -13 -10
+    C ${railX + 50} ${elbow}, ${railX} ${elbow + 20}, ${railX} ${approach - 16}
+    Q ${railX} ${startY}, ${startX} ${startY}`;
 
   for (let index = 1; index < points.length; index += 1) {
     const [x0, y0] = points[index - 1];
     const [x1, y1] = points[index];
     if (vertical) {
       const rail = Math.min(x0, x1) - 12;
-      route += ` Q ${rail} ${y0 + 5}, ${rail} ${(y0 + y1) / 2} T ${x1} ${y1}`;
+      const middle = (y0 + y1) / 2;
+      route += ` C ${rail} ${y0 + 8}, ${rail} ${middle - 9}, ${rail} ${middle}
+                 S ${rail} ${y1 - 7}, ${x1} ${y1}`;
     } else {
-      const half = (x1 - x0) / 2;
-      const rise = Math.min(y0, y1) - 11;
-      route += ` C ${x0 + half * .5} ${rise}, ${x1 - half * .45} ${rise}, ${x1} ${y1}`;
+      const gap = (x1 - x0) * .38;
+      const high = Math.min(y0, y1) - 18;
+      const middle = (x0 + x1) / 2;
+      route += ` C ${x0 + gap} ${y0}, ${middle - gap * .5} ${high}, ${middle} ${high}
+                 S ${x1 - gap} ${y1}, ${x1} ${y1}`;
     }
   }
-
-  route += vertical
-    ? ` Q ${railX} ${endY + 10}, ${railX + 8} ${frame.height - 12}`
-    : ` Q ${endX + 24} ${endY - 23}, ${frame.width - 1} ${endY - 9}`;
   thread.setAttribute('d', route);
 }
 
@@ -56,58 +57,86 @@ const pen = canvas.getContext('2d');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let frameId;
 
-function drawSheet(side, progress) {
-  const angle = progress * Math.PI / 2;
-  const reach = 574 * Math.sin(angle);
-  const height = 330 * Math.cos(angle);
-  const curve = 130 * Math.sin(angle * 2);
-  pen.save();
-  pen.translate(588, 735);
-  pen.scale(side, 1);
-  const paper = pen.createLinearGradient(0, 0, reach + 1, -height);
-  paper.addColorStop(0, '#bda88a');
-  paper.addColorStop(.24, '#fffaed');
-  paper.addColorStop(1, '#e8d6b8');
-  pen.fillStyle = paper;
-  pen.strokeStyle = '#947453';
-  pen.lineWidth = 2;
-  pen.beginPath();
-  pen.moveTo(0, 0);
-  pen.bezierCurveTo(reach * .25, -curve - 42, reach * .68, -height - curve, reach, -height - 12);
-  pen.lineTo(reach * .82, -height - 215);
-  pen.bezierCurveTo(reach * .54, -height - curve - 245, reach * .18, -curve - 209, 0, -160);
-  pen.closePath();
-  pen.fill();
-  pen.stroke();
-  pen.restore();
+// Coordinates follow the printed edges of the 600 × 400 artwork.
+const crease = 294;
+const pageEdge = 'M0 265 L29 269 L56 293 L104 290 L150 303 L190 302 L230 309 L258 302 L290 316 L322 309 L349 293 L395 290 L436 309 L476 312 L521 323 L559 298 L600 267';
+const paper = new Path2D(pageEdge + ' V400 H0 Z');
+const scenery = new Path2D(pageEdge + ' V0 H0 Z');
+const panels = [
+  { shape: 'M0 0 H251 L269 159 L258 202 L259 266 L250 323 H0 Z', hinge: 307, delay: 960, tilt: -15 },
+  { shape: 'M319 0 H600 V340 H324 L322 282 L330 226 L348 205 Z', hinge: 315, delay: 1210, tilt: 13 },
+  { shape: 'M249 0 H321 L350 205 L332 226 L324 282 L326 340 H248 L257 266 L257 202 L267 159 Z', hinge: 313, delay: 1470, tilt: 0 }
+];
+
+function ease(time, delay, duration) {
+  const phase = Math.max(0, Math.min(1, (time - delay) / duration));
+  return (1 - Math.cos(Math.PI * phase)) / 2;
+}
+
+function paintBook(time) {
+  pen.clearRect(0, 0, 600, 400);
+  const opening = ease(time, 0, 1200);
+  const angle = (1 - opening) * 1.47;
+  for (const side of [-1, 1]) {
+    pen.save();
+    pen.translate(crease, 0);
+    pen.transform(Math.cos(angle), -side * Math.sin(angle) * .75, 0, 1, 0, 0);
+    pen.translate(-crease, 0);
+    pen.beginPath();
+    pen.rect(side < 0 ? 0 : crease, 0, side < 0 ? crease : 600 - crease, 400);
+    pen.clip();
+    pen.clip(paper);
+    pen.drawImage(illustration, 0, 0, 600, 400);
+    pen.restore();
+  }
+
+  for (const panel of panels) {
+    const rise = ease(time, panel.delay, 1040);
+    if (!rise) continue;
+    pen.save();
+    pen.clip(scenery);
+    pen.translate(panel.tilt * (1 - rise), panel.hinge);
+    pen.scale(1, Math.sin(rise * Math.PI / 2));
+    pen.translate(0, -panel.hinge);
+    pen.clip(panel.outline);
+    pen.globalAlpha = Math.min(1, rise * 3);
+    pen.drawImage(illustration, 0, 0, 600, 400);
+    pen.restore();
+  }
+}
+
+function finishBook() {
+  cancelAnimationFrame(frameId);
+  pen.clearRect(0, 0, 600, 400);
+  map.classList.remove('opening');
 }
 
 function beginStory() {
-  cancelAnimationFrame(frameId);
-  pen.clearRect(0, 0, canvas.width, canvas.height);
-  map.classList.remove('opening');
+  finishBook();
   traceRoute();
   map.classList.add('opening');
   const start = performance.now();
   function turn(now) {
     const elapsed = now - start;
-    pen.clearRect(0, 0, canvas.width, canvas.height);
-    if (elapsed >= 1900) return;
-    pen.globalAlpha = Math.min(1, (1900 - elapsed) / 450);
-    for (let sheet = 0; sheet < 4; sheet++) {
-      const t = Math.max(0, Math.min(1, (elapsed - sheet * 165) / 1160));
-      const progress = .04 + .96 * (1 - Math.cos(Math.PI * t)) / 2;
-      drawSheet(-1, progress);
-      drawSheet(1, progress);
+    if (elapsed < 2510) {
+      paintBook(elapsed);
+      frameId = requestAnimationFrame(turn);
+    } else {
+      pen.clearRect(0, 0, 600, 400);
+      pen.drawImage(illustration, 0, 0, 600, 400);
     }
-    frameId = requestAnimationFrame(turn);
   }
-  frameId = requestAnimationFrame(turn);
+  turn(start);
 }
 
 function ready() {
+  if (!pen || !window.Path2D) return;
+  pen.setTransform(2, 0, 0, 2, 0, 0);
+  for (const panel of panels) panel.outline = new Path2D(panel.shape);
   replay.hidden = false;
   replay.addEventListener('click', beginStory);
+  thread.addEventListener('animationend', finishBook);
+  reducedMotion.addEventListener('change', finishBook);
   if (!reducedMotion.matches) beginStory();
 }
 if (illustration.complete && illustration.naturalWidth) ready();

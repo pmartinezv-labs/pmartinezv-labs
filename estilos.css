@@ -278,12 +278,10 @@ header nav a { padding-block: .35rem; }
 }
 .replay:hover { background: var(--red); }
 .replay::before { content: "↻"; margin-right: .55rem; }
-.opening .story img { animation: paper-rise 2.8s both; }
-.opening .course-thread path { stroke-dasharray: 1; animation: draw-thread 3.4s 2.25s ease-in-out both; }
-@keyframes paper-rise {
-  0%, 15% { opacity: 0; clip-path: inset(93% 0 0); }
-  46% { opacity: 1; clip-path: inset(78% 0 0); }
-  100% { opacity: 1; clip-path: inset(0); }
+.opening .story img { visibility: hidden; }
+.opening .course-thread path {
+  stroke-dasharray: 1;
+  animation: draw-thread 3.8s 2.45s cubic-bezier(.36,.1,.38,1) both;
 }
 .welcome-quote { border-inline-start: 2px solid var(--thread); margin: 0; padding-inline-start: .9rem; }
 .welcome-quote blockquote { margin: 0; font-size: 1.075rem; font-style: italic; }
@@ -297,7 +295,7 @@ header nav a { padding-block: .35rem; }
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(.55rem, 2vw, 1.4rem);
   margin: 0;
-  padding: .8rem 0 1.3rem;
+  padding: 1.55rem 0 1.3rem;
   list-style: none;
 }
 .course-route li { position: relative; z-index: 1; min-width: 0; }
