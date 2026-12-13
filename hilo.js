@@ -3,6 +3,8 @@ const list = map.querySelector('.course-route');
 const visits = [...list.querySelectorAll('a')];
 const thread = map.querySelector('.course-thread path');
 
+const measure = thread.cloneNode();
+const lengths = [];
 function traceRoute() {
   const frame = map.getBoundingClientRect();
   const first = visits[0].getBoundingClientRect();
@@ -27,6 +29,8 @@ function traceRoute() {
     C ${railX + 50} ${elbow}, ${railX} ${elbow + 20}, ${railX} ${approach - 16}
     Q ${railX} ${startY}, ${startX} ${startY}`;
 
+  measure.setAttribute('d', route);
+  lengths[0] = measure.getTotalLength();
   for (let index = 1; index < points.length; index += 1) {
     const [x0, y0] = points[index - 1];
     const [x1, y1] = points[index];
@@ -42,6 +46,8 @@ function traceRoute() {
       route += ` C ${x0 + gap} ${y0}, ${middle - gap * .5} ${high}, ${middle} ${high}
                  S ${x1 - gap} ${y1}, ${x1} ${y1}`;
     }
+    measure.setAttribute('d', route);
+    lengths[index] = measure.getTotalLength();
   }
   thread.setAttribute('d', route);
 }
@@ -52,10 +58,10 @@ document.fonts?.ready.then(traceRoute);
 
 const illustration = map.querySelector('.story img');
 const replay = map.querySelector('.replay');
-const canvas = map.querySelector('canvas');
-const pen = canvas.getContext('2d');
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let frameId;
+const layers = [];
+let running = [];
 
 // Coordinates follow the printed edges of the 600 × 400 artwork.
 const crease = 294;
@@ -68,88 +74,89 @@ const panels = [
   { shape: 'M249 0 H321 L350 205 L332 226 L324 282 L326 340 H248 L257 266 L257 202 L267 159 Z', hinge: 313, delay: 1750, tilt: 0 }
 ];
 
-function ease(time, delay, duration) {
-  const phase = Math.max(0, Math.min(1, (time - delay) / duration));
-  return (1 - Math.cos(Math.PI * phase)) / 2;
+// Cut each piece once. The browser only moves cached layers during playback.
+function layer(...masks) {
+  const part = document.createElement('canvas');
+  part.width = 1200;
+  part.height = 800;
+  part.hidden = true;
+  part.setAttribute('aria-hidden', 'true');
+  const ctx = part.getContext('2d');
+  ctx.scale(2, 2);
+  masks.forEach(mask => ctx.clip(mask));
+  ctx.drawImage(illustration, 0, 0, 600, 400);
+  illustration.after(part);
+  layers.push(part);
+  return part;
 }
 
-function paintBook(time) {
-  pen.clearRect(0, 0, 600, 400);
-  const opening = ease(time, 0, 1900);
-  const angle = (1 - opening) * 1.04;
+function prepare() {
   for (const side of [-1, 1]) {
-    pen.save();
-    pen.translate(crease, 0);
-    pen.transform(Math.cos(angle), -side * Math.sin(angle) * .56, 0, 1, 0, 0);
-    pen.translate(-crease, 0);
-    pen.beginPath();
-    pen.rect(side < 0 ? 0 : crease, 0, side < 0 ? crease : 600 - crease, 400);
-    pen.clip();
-    pen.clip(paper);
-    pen.drawImage(illustration, 0, 0, 600, 400);
-    pen.restore();
+    const half = new Path2D();
+    half.rect(side < 0 ? 0 : crease, 0, side < 0 ? crease : 600 - crease, 400);
+    const page = layer(paper, half);
+    page.style.transformOrigin = '49% 84%';
   }
-
   for (const panel of panels) {
-    const rise = ease(time, panel.delay, 1600);
-    if (!rise) continue;
-    pen.save();
-    pen.clip(scenery);
-    // Lift the paper figures from behind the page without stretching them.
-    const folded = 1 - rise;
-    pen.translate(panel.tilt * folded, 54 * folded);
-    pen.translate(crease, panel.hinge);
-    pen.rotate(panel.tilt * .005 * folded);
-    pen.translate(-crease, -panel.hinge);
-    pen.clip(panel.outline);
-    pen.globalAlpha = rise * rise * (3 - 2 * rise);
-    pen.drawImage(illustration, 0, 0, 600, 400);
-    pen.restore();
+    const figure = layer(scenery, new Path2D(panel.shape));
+    figure.style.transformOrigin = '49% ' + panel.hinge / 4 + '%';
   }
-  // Blend over the cut edges before handing back to the original artwork.
-  pen.save();
-  pen.globalAlpha = ease(time, 3060, 440);
-  pen.globalCompositeOperation = "destination-out";
-  pen.fillRect(0, 0, 600, 400);
-  pen.globalCompositeOperation = "lighter";
-  pen.drawImage(illustration, 0, 0, 600, 400);
-  pen.restore();
 }
 
 function finishBook() {
-  cancelAnimationFrame(frameId);
-  pen.clearRect(0, 0, 600, 400);
-  map.classList.remove('opening');
+  running.forEach(animation => animation.cancel());
+  running = [];
+  layers.forEach(part => part.hidden = true);
+}
+
+function play(target, frames, delay, duration, easing = 'cubic-bezier(.33,0,.2,1)') {
+  running.push(target.animate(frames, { delay, duration, easing, fill: 'both' }));
 }
 
 function beginStory() {
   finishBook();
+  if (reducedMotion.matches) return;
+  if (!layers.length) prepare();
   traceRoute();
-  void thread.getBoundingClientRect();
-  map.classList.add('opening');
-  const start = performance.now();
-  function turn(now) {
-    const elapsed = now - start;
-    if (elapsed < 3500) {
-      paintBook(elapsed);
-      frameId = requestAnimationFrame(turn);
-    } else {
-      pen.clearRect(0, 0, 600, 400);
-      pen.drawImage(illustration, 0, 0, 600, 400);
-    }
-  }
-  turn(start);
+  layers.forEach(part => part.hidden = false);
+  document.documentElement.classList.remove('preparing');
+  play(illustration, [{opacity:0},{opacity:1}], 2680, 420);
+  layers.forEach((part, i) => {
+    const panel = panels[i - 2];
+    const start = panel
+      ? 'translateY(10%) rotate(' + panel.tilt * .22 + 'deg)'
+      : 'perspective(1100px) rotateY(' + (i ? 53 : -53) + 'deg) skewY(' + (i ? -14 : 14) + 'deg)';
+    play(part, [{transform:start},{transform:'none'}], panel ? panel.delay - 480 : 0, panel ? 1550 : 1720);
+    play(part, [{opacity:0},{opacity:1}], panel ? panel.delay - 480 : 0, panel ? 1070 : 580);
+    play(part, [{opacity:1},{opacity:0}], 3080, 140).effect.updateTiming({fill:'forwards'});
+  });
+  const reveal = [{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}];
+  play(map.querySelector('h1'), reveal, 100, 970);
+  play(map.querySelector('figure'), reveal, 640, 1050);
+  play(map.querySelector('h2'), reveal, 1350, 850);
+
+  // The thread and each cover share the same distance clock, even in a column.
+  const delay = 2090, duration = 3050;
+  thread.style.strokeDasharray = "1 1";
+  play(thread, [{strokeDashoffset:'1'},{strokeDashoffset:'0'}], delay, duration, 'ease-in-out');
+  const clock = running.at(-1);
+  visits.forEach((link, index) => {
+    const fraction = lengths[index] / lengths.at(-1);
+    // Invert CSS ease-in-out (0.42, 0, 0.58, 1).
+    const u = .5 - Math.sin(Math.asin(1 - 2 * fraction) / 3);
+    const arrival = delay + duration * (1.26*u - .78*u*u + .52*u*u*u);
+    play(link, [{filter:'saturate(.22)'},{filter:'saturate(1)'}], arrival - 270, 550);
+  });
+  running.at(-1).onfinish = () => {
+    if (running.includes(clock)) finishBook();
+  };
 }
 
 function ready() {
-  if (!pen || !window.Path2D) return;
-  pen.setTransform(2, 0, 0, 2, 0, 0);
-  for (const panel of panels) panel.outline = new Path2D(panel.shape);
   replay.hidden = false;
   replay.addEventListener('click', beginStory);
-  thread.addEventListener('animationend', finishBook);
   reducedMotion.addEventListener('change', finishBook);
-  if (!reducedMotion.matches) beginStory();
+  if (document.documentElement.classList.contains('preparing')) beginStory();
 }
 if (illustration.complete && illustration.naturalWidth) ready();
 else illustration.addEventListener('load', ready, { once: true });
