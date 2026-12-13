@@ -1,65 +1,44 @@
-const threadMain = document.querySelector('.home main');
-const book = threadMain.querySelector('.welcome-book img');
-const canvas = threadMain.querySelector('.course-thread');
-const stages = [...threadMain.querySelectorAll('.course-stages > section')];
-const svgNamespace = 'http://www.w3.org/2000/svg';
+const map = document.querySelector('.course-map');
+const list = map.querySelector('.course-route');
+const visits = [...list.querySelectorAll('a')];
+const thread = map.querySelector('.course-thread path');
 
-function segment(tag, delay, duration) {
-  const part = document.createElementNS(svgNamespace, tag);
-  if (tag === 'path') part.setAttribute('pathLength', '1');
-  part.style.setProperty('--thread-delay', delay + 's');
-  if (duration) part.style.setProperty('--thread-duration', duration + 's');
-  return part;
-}
+function traceRoute() {
+  const frame = map.getBoundingClientRect();
+  const first = visits[0].getBoundingClientRect();
+  const second = visits[1].getBoundingClientRect();
+  const vertical = second.top >= first.bottom;
+  const points = visits.map(visit => {
+    const box = visit.getBoundingClientRect();
+    return vertical
+      ? [box.left - frame.left, box.top - frame.top + box.height / 2]
+      : [box.left - frame.left + box.width / 2, box.top - frame.top];
+  });
+  const [startX, startY] = points[0];
+  const [endX, endY] = points.at(-1);
+  let route = vertical
+    ? `M 1 0 Q 1 ${startY - 5} ${startX} ${startY}`
+    : `M 1 ${startY + 10} C ${startX * .4} ${startY + 13}, ${startX * .6} ${startY - 8}, ${startX} ${startY}`;
 
-const spine = segment('path', .18, 1.4);
-const routes = stages.map((stage, stageIndex) => ({
-  stage,
-  trunk: segment('path', 1.38, .58),
-  stops: [...stage.querySelectorAll('a')].map((link, index) => {
-    const delay = 1.77 + (index + stageIndex * 2) * .075;
-    const endpoint = segment('circle', delay + .48);
-    endpoint.setAttribute('r', '3');
-    return {link, branch: segment('path', delay, .52), endpoint};
-  })
-}));
-
-function layoutThread() {
-  const area = threadMain.getBoundingClientRect();
-  const illustration = book.getBoundingClientRect();
-  const first = stages[0].getBoundingClientRect();
-  const stacked = stages[1].getBoundingClientRect().top > first.bottom;
-  const startX = illustration.left - area.left + illustration.width * .024;
-  const startY = illustration.bottom - area.top - illustration.height * .026;
-  const shelfY = first.top - area.top + 6;
-  const marginX = first.left - area.left - 7;
-  const joinX = stacked ? marginX : startX;
-
-  spine.setAttribute('d', stacked
-    ? `M ${startX} ${startY} C ${marginX - 18} ${startY + 10}, ${marginX - 10} ${startY + 30}, ${marginX} ${shelfY}`
-    : `M ${startX} ${startY} C ${startX - 55} ${startY + 27}, ${startX + 76} ${startY + 65}, ${joinX} ${shelfY}`);
-
-  for (const {stage, trunk, stops} of routes) {
-    const frame = stage.getBoundingClientRect();
-    const bridgeY = frame.top - area.top + 6;
-    const edgeX = frame.left - area.left + 5;
-    trunk.setAttribute('d', stacked
-      ? `M ${joinX} ${shelfY} C ${marginX - 7} ${shelfY + (bridgeY - shelfY) * .33}, ${marginX - 3} ${bridgeY - 14}, ${edgeX} ${bridgeY}`
-      : `M ${joinX} ${shelfY} C ${joinX + (edgeX - joinX) * .35} ${shelfY - 11}, ${edgeX + (joinX - edgeX) * .24} ${bridgeY + 9}, ${edgeX} ${bridgeY}`);
-    for (const {link, branch, endpoint} of stops) {
-      const box = link.getBoundingClientRect();
-      const x = box.left - area.left;
-      const y = box.top - area.top + box.height / 2;
-      const lane = x - 7;
-      branch.setAttribute('d', `M ${edgeX} ${bridgeY} Q ${(edgeX + lane) / 2} ${bridgeY - 7} ${lane} ${bridgeY + 12} S ${lane - 6} ${y}, ${x} ${y}`);
-      endpoint.setAttribute('cx', x);
-      endpoint.setAttribute('cy', y);
+  for (let index = 1; index < points.length; index += 1) {
+    const [x0, y0] = points[index - 1];
+    const [x1, y1] = points[index];
+    if (vertical) {
+      const rail = Math.min(x0, x1) - 12;
+      route += ` Q ${rail} ${y0 + 5}, ${rail} ${(y0 + y1) / 2} T ${x1} ${y1}`;
+    } else {
+      const half = (x1 - x0) / 2;
+      const rise = Math.min(y0, y1) - 11;
+      route += ` C ${x0 + half * .5} ${rise}, ${x1 - half * .45} ${rise}, ${x1} ${y1}`;
     }
   }
+
+  route += vertical
+    ? ` Q 0 ${endY + 10}, 9 ${frame.height - 2}`
+    : ` Q ${endX + 24} ${endY - 23}, ${frame.width - 1} ${endY - 9}`;
+  thread.setAttribute('d', route);
 }
 
-layoutThread();
-canvas.append(spine, ...routes.flatMap(({trunk, stops}) =>
-  [trunk, ...stops.flatMap(({branch, endpoint}) => [branch, endpoint])]));
-new ResizeObserver(layoutThread).observe(threadMain);
-document.fonts?.ready.then(layoutThread);
+traceRoute();
+new ResizeObserver(traceRoute).observe(list);
+document.fonts?.ready.then(traceRoute);

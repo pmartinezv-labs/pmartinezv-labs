@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La magia de las palabras · Lengua Castellana y Literatura</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&amp;family=Lora:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap">
-<link rel="stylesheet" href="estilos.css?v=hilo-vivo-2">
+<link rel="stylesheet" href="estilos.css?v=conexiones-1">
 <script src="lectura.js" defer></script>
 <script src="busqueda.js" defer></script>
-<script src="hilo.js?v=2" defer></script>
+<script src="hilo.js?v=3" defer></script>
 </head>
 <body id="inicio" class="home">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -32,46 +32,36 @@
 </header>
 <main id="contenido" tabindex="-1">
 <section class="welcome" aria-labelledby="titulo">
-<div class="hero wrap">
-<div>
-<p class="subject">Lengua Castellana y Literatura · ESO y Bachillerato</p>
-<h1 id="titulo">La magia de las <em>palabras</em></h1>
+<img class="literary-banner" src="cabecera-conexiones.webp" width="1440" height="480" alt="" fetchpriority="high">
+<div class="wrap banner-title">
+<p class="subject">Lengua Castellana y Literatura</p>
+<h1 id="titulo">La magia de las palabras</h1>
+<p class="banner-subtitle">El hilo rojo que nos une</p>
 </div>
+</section>
+<div class="wrap welcome-reading">
+<p>A veces, una palabra de hoy nos lleva hasta una historia de hace siglos. Tirar del hilo es descubrir qué tienen que ver esas historias con nosotros.</p>
 <figure class="welcome-quote">
 <blockquote><p>Las palabras son, en mi nada humilde opinión, nuestra fuente de magia más inagotable. Capaces tanto de herir como de curar.</p></blockquote>
 <figcaption>— Albus Dumbledore</figcaption>
 </figure>
-<a class="cta" href="#cursos">Explorar los cursos <span aria-hidden="true">↓</span></a>
-<figure class="welcome-book">
-<img src="libro-del-hilo-rojo.webp" width="1020" height="680" alt="Un hilo rojo sale de un libro abierto. De las páginas surgen una escritora, un zorro y un caballero frente a un molino.">
-</figure>
 </div>
-</section>
 <section class="courses" id="cursos" aria-labelledby="elegir">
 <div class="wrap">
 <h2 id="elegir">Elige tu curso</h2>
-<p class="thread-note">Un hilo rojo une los seis cursos: las palabras que leemos, escribimos y compartimos.</p>
-<div class="course-stages">
-<section aria-labelledby="etapa-eso">
-<h3 id="etapa-eso">ESO</h3>
-<div class="route">
-<div class="course-card"><a href="1-eso.html">1.º de ESO <span aria-hidden="true">↗</span></a></div>
-<div class="course-card"><a href="2-eso.html">2.º de ESO <span aria-hidden="true">↗</span></a></div>
-<div class="course-card"><a href="3-eso.html">3.º de ESO <span aria-hidden="true">↗</span></a></div>
-<div class="course-card"><a href="4-eso.html">4.º de ESO <span aria-hidden="true">↗</span></a></div>
-</div>
-</section>
-<section aria-labelledby="etapa-bachillerato">
-<h3 id="etapa-bachillerato">Bachillerato</h3>
-<div class="route">
-<div class="course-card"><a href="1-bachillerato.html">1.º de Bachillerato <span aria-hidden="true">↗</span></a></div>
-<div class="course-card"><a href="2-bachillerato.html">2.º de Bachillerato <span aria-hidden="true">↗</span></a></div>
-</div>
-</section>
+<div class="course-map">
+<ol class="course-route">
+<li><a href="1-eso.html"><span>1.º de</span><strong>ESO</strong></a></li>
+<li><a href="2-eso.html"><span>2.º de</span><strong>ESO</strong></a></li>
+<li><a href="3-eso.html"><span>3.º de</span><strong>ESO</strong></a></li>
+<li><a href="4-eso.html"><span>4.º de</span><strong>ESO</strong></a></li>
+<li><a href="1-bachillerato.html"><span>1.º de</span><strong>Bachillerato</strong></a></li>
+<li><a href="2-bachillerato.html"><span>2.º de</span><strong>Bachillerato</strong></a></li>
+</ol>
+<svg class="course-thread" aria-hidden="true" focusable="false"><path pathLength="1"></path></svg>
 </div>
 </div>
 </section>
-<svg class="course-thread" aria-hidden="true" focusable="false"></svg>
 </main>
 <footer><div class="wrap"><span>pmartinezv-labs</span><a href="#inicio">Volver arriba ↑</a></div></footer>
 </body>
