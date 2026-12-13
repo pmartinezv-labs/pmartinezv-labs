@@ -111,6 +111,7 @@ function finishBook() {
 
 function play(target, frames, delay, duration, easing = 'cubic-bezier(.33,0,.2,1)') {
   running.push(target.animate(frames, { delay, duration, easing, fill: 'both' }));
+  return running.at(-1);
 }
 
 function beginStory() {
