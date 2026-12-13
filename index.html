@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La magia de las palabras · Lengua Castellana y Literatura</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&amp;family=Lora:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap">
-<link rel="stylesheet" href="estilos.css?v=pliegues-2">
+<link rel="stylesheet" href="estilos.css?v=pliegues-3">
 <script src="lectura.js" defer></script>
 <script src="busqueda.js" defer></script>
-<script src="hilo.js?v=8" defer></script>
+<script>
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  document.documentElement.classList.add('preparing');
+  setTimeout(() => document.documentElement.classList.remove('preparing'), 2200);
+}
+</script>
+<script src="hilo.js?v=9" defer></script>
 </head>
 <body id="inicio" class="home">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,7 +40,7 @@
 <section class="welcome wrap" aria-labelledby="titulo">
 <div class="story" role="img" aria-label="De un libro abierto surgen una escritora, un zorro y don Quijote junto a un molino. Un hilo rojo sale del lomo y recorre los seis cursos.">
 <img src="historia-de-papel.webp" width="1200" height="800" alt="" fetchpriority="high">
-<canvas width="1200" height="800" aria-hidden="true"></canvas>
+
 </div>
 <div class="banner-title">
 <p class="subject">Lengua Castellana y Literatura</p>
