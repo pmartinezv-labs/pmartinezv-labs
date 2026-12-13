@@ -218,3 +218,87 @@ header nav a { padding-block: .35rem; }
 @media (max-width: 380px) {
   .course-stages .route { grid-template-columns: 1fr; }
 }
+
+.home .welcome {
+  background:
+    radial-gradient(ellipse at 74% 40%, #394c70 0%, transparent 58%),
+    radial-gradient(ellipse at 4% 92%, #46263c 0%, transparent 48%),
+    var(--night);
+}
+.home .art { background: #101629; }
+.home .art figcaption {
+  padding: .4rem .55rem;
+  color: #f0dfc8;
+  text-align: center;
+  font-size: .75rem;
+}
+.home .course-stages > section { border-block-start: 3px solid #285247; }
+.home .course-stages > section:last-child { border-block-start-color: #862237; }
+:root[data-theme="oscuro"] .home .course-stages > section { border-block-start-color: #83b4a1; }
+:root[data-theme="oscuro"] .home .course-stages > section:last-child { border-block-start-color: #d688a2; }
+@media (max-width: 760px) {
+  .home .art img { aspect-ratio: 1.65; }
+}
+
+.literary-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: center;
+  padding-block: 1.5rem 2.5rem;
+  border-block-start: 1px solid var(--line);
+}
+.literary-figures figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: .6rem;
+  background: #101629;
+  color: #f0dfc8;
+}
+.literary-figures img { display: block; width: 100%; height: auto; }
+.literary-figures figcaption { padding: .5rem .75rem; font-size: .85rem; }
+.literary-figures p { max-width: 39ch; }
+@media (max-width: 760px) {
+  .literary-figures { grid-template-columns: 1fr; }
+  .home .art img { aspect-ratio: 4 / 3; }
+}
+
+.literary-index { margin-top: 1rem; }
+.literary-index details { border-block-end: 1px solid var(--line); }
+.literary-index details:first-child { border-block-start: 1px solid var(--line); }
+.literary-index summary {
+  padding: .6rem .25rem;
+  color: var(--red);
+  cursor: pointer;
+  font-family: var(--heading);
+}
+.literary-index p { max-width: 46ch; margin: .15rem 0 .85rem .25rem; }
+
+.home .hero-portrait { justify-self: center; width: min(100%, 29rem); }
+.quijote-print {
+  aspect-ratio: 1.15;
+  border-radius: inherit;
+  background: #151c30 url("biblioteca-literaria.webp") left 37% / 167% auto no-repeat;
+}
+.literary-portraits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: .65rem;
+}
+.literary-portraits figure { border-radius: .4rem; }
+.portraits-print {
+  aspect-ratio: 1;
+  background-image: url("autores-entre-libros.webp");
+  background-repeat: no-repeat;
+  background-size: 300% auto;
+}
+.pinar { background-position: left 5%; }
+.cervantes { background-position: center 5%; }
+.becquer { background-position: right 5%; }
+.machado { background-position: left 64%; }
+.mendez { background-position: center 64%; }
+.lorca { background-position: right 63%; }
+@media (max-width: 760px) {
+  .home .hero-portrait { justify-self: start; width: min(100%, 19rem); }
+  .quijote-print { aspect-ratio: 1.5; }
+}
