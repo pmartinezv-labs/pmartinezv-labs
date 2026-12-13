@@ -48,14 +48,19 @@ function layoutThread() {
     const bridgeY = frame.top - area.top + 6;
     const edgeX = frame.left - area.left + 5;
     const links = [...stage.querySelectorAll('a')];
-    const bendY = Math.max(startY + 10, bridgeY - 17);
     const stacked = frame.top > firstFrame.bottom;
+    const narrow = stages[1].getBoundingClientRect().top > firstFrame.bottom;
     const gutter = edgeX - 9;
+    const bendY = bridgeY - 12;
+    const bendX = narrow ? gutter : Math.max(startX, edgeX + frame.width * .94);
     const trunk = stacked
       ? `M ${edgeX} ${firstFrame.top - area.top + 6}
          Q ${gutter - 5} ${firstFrame.top - area.top + 12} ${gutter} ${firstFrame.top - area.top + 30}
          C ${gutter + 4} ${bridgeY - 55}, ${gutter - 4} ${bridgeY - 12}, ${edgeX} ${bridgeY}`
-      : `M ${startX} ${startY} C ${startX - 28} ${startY + 30}, ${edgeX + 65} ${bendY}, ${edgeX} ${bridgeY}`;
+      : `M ${startX} ${startY}
+         C ${startX - 25} ${startY + 28}, ${bendX} ${startY + 32}, ${bendX} ${bendY - 18}
+         Q ${bendX} ${bendY}, ${bendX + (edgeX - bendX) * .22} ${bendY}
+         Q ${edgeX + (bendX - edgeX) * .25} ${bendY - 4}, ${edgeX} ${bridgeY}`;
     drawPath(fragment, trunk, stacked ? .5 : 0);
 
     links.forEach((link, index) => {
