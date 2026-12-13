@@ -149,7 +149,7 @@ header nav a { padding-block: .35rem; }
 }
 
 .home {
-  --home-serif: "DM Serif Text", Georgia, serif;
+  --home-serif: "Cormorant Garamond", Georgia, serif;
   --home-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --night: #101a33;
   --night-deep: #0c1428;
@@ -244,26 +244,38 @@ header nav a { padding-block: .35rem; }
   z-index: 1;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   column-gap: clamp(1.5rem, 5vw, 4rem);
-  row-gap: 1.35rem;
+  row-gap: 1rem;
   padding-block: clamp(2.15rem, 5vw, 4.25rem);
 }
 .home .hero h1 {
   font-size: clamp(2.5rem, 7vw, 6.1rem);
   max-width: 13ch;
-  margin-bottom: 1.05rem;
+  margin-bottom: 0;
+  font-weight: 600;
 }
+.home .hero h1 em { font-weight: inherit; }
 .home .hero h1 em { color: var(--thread-light); }
 .home .hero .subject { color: #e9d8e1; margin: 0 0 .85rem; }
 .welcome-quote {
-  max-width: 32ch;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  max-width: 35ch;
   margin: 0;
-  padding: .3rem 0 .3rem 1rem;
-  border-inline-start: 2px solid var(--thread);
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid #aa728b;
+  border-inline-start: 3px solid var(--thread-light);
+  border-radius: .2rem .8rem .8rem .2rem;
+  background: #101a33;
 }
-.welcome-quote blockquote { margin: 0; font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.welcome-quote blockquote {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: calc(var(--reading-line) - .2);
+}
 .welcome-quote p { margin: 0; }
-.welcome-quote figcaption { margin-top: .6rem; color: var(--thread-light); font-size: .9rem; }
-.home .cta { background: var(--paper-light); color: var(--night); font-weight: 650; }
+.welcome-quote figcaption { margin-top: .75rem; color: var(--thread-light); font-size: .95rem; }
+.home .cta { justify-self: start; background: var(--paper-light); color: var(--night); font-weight: 650; }
 .home .cta:hover { background: #ffe2e8; }
 .home .courses { background: var(--surface); padding-block: clamp(1.5rem, 4vw, 3rem); }
 .home .courses h2 { margin-bottom: .45rem; }
@@ -289,6 +301,7 @@ header nav a { padding-block: .35rem; }
 }
 @media (max-width: 760px) {
   .home .hero { grid-template-columns: minmax(0, 1fr); }
+  .welcome-quote { grid-column: auto; grid-row: auto; }
   .course-stages { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
