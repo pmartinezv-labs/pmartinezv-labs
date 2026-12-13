@@ -1,4 +1,5 @@
 const searchIndex = [
+  ["El hilo de los dioses", "Lectura · 1.º de ESO", "el-hilo-de-los-dioses.html"],
   [
     "1.º de Bachillerato",
     "",
@@ -115,9 +116,10 @@ const searchIndex = [
     "1-eso.html#temas-4"
   ],
   [
-    "Mitos clásicos",
-    "1.º de ESO",
-    "1-eso.html#temas-4"
+    "Mitología", "1.º de ESO · Lectura", "1-eso.html#mitologia"
+  ],
+  [
+    "Mitos griegos", "1.º de ESO · Mitología", "mitos-griegos.html"
   ],
   [
     "Comprensión lectora",
@@ -336,6 +338,7 @@ const searchIndex = [
   ]
 ];
 
+const primero = document.body.classList.contains('primero');
 const query = document.querySelector('#consulta');
 const results = document.querySelector('#resultados');
 const searchStatus = document.querySelector('#resultados-estado');
@@ -352,6 +355,7 @@ query.addEventListener('input', () => {
   if (!terms.length) return;
 
   const matches = searchIndex.filter(([title, course]) => {
+    if (primero && !course.startsWith('1.º de ESO')) return false;
     const entry = normalizeSearch(title + ' ' + course);
     return terms.every(term => entry.includes(term));
   });
@@ -362,9 +366,13 @@ query.addEventListener('input', () => {
   for (const [title, course, url] of visible) {
     const item = document.createElement('li');
     const link = document.createElement('a');
-    link.href = url;
+    link.href = primero ? url.replace('1-eso.html#','#') : url;
+    link.addEventListener('click', () => { query.value=''; setTimeout(()=>query.dispatchEvent(new Event('input')),0); });
     link.textContent = course ? `${title} · ${course}` : title;
     item.append(link);
     results.append(item);
   }
 });
+
+document.addEventListener('keydown', e => { if(e.key==='Escape'){query.value='';query.dispatchEvent(new Event('input'))} });
+document.addEventListener('click', e => { if(!e.target.closest('.search-panel')){query.value='';query.dispatchEvent(new Event('input'))} });
