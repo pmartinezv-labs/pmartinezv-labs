@@ -1,4 +1,4 @@
-const map = document.querySelector('.course-map');
+const map = document.querySelector('.home main');
 const list = map.querySelector('.course-route');
 const visits = [...list.querySelectorAll('a')];
 const thread = map.querySelector('.course-thread path');
@@ -16,9 +16,13 @@ function traceRoute() {
   });
   const [startX, startY] = points[0];
   const [endX, endY] = points.at(-1);
-  let route = vertical
-    ? `M 1 0 Q 1 ${startY - 5} ${startX} ${startY}`
-    : `M 1 ${startY + 10} C ${startX * .4} ${startY + 13}, ${startX * .6} ${startY - 8}, ${startX} ${startY}`;
+  const book = map.querySelector('.story').getBoundingClientRect();
+  const tipX = book.left - frame.left + book.width * .024;
+  const tipY = book.bottom - frame.top - book.height * .027;
+  const railX = Math.max(5, list.getBoundingClientRect().left - frame.left - 10);
+  let route = `M ${tipX} ${tipY}
+    C ${railX - 18} ${tipY + 36}, ${railX + 16} ${startY - 43}, ${railX} ${startY - 15}
+    Q ${railX - 6} ${startY + 7}, ${startX} ${startY}`;
 
   for (let index = 1; index < points.length; index += 1) {
     const [x0, y0] = points[index - 1];
@@ -34,11 +38,19 @@ function traceRoute() {
   }
 
   route += vertical
-    ? ` Q 0 ${endY + 10}, 9 ${frame.height - 2}`
+    ? ` Q ${railX} ${endY + 10}, ${railX + 8} ${frame.height - 12}`
     : ` Q ${endX + 24} ${endY - 23}, ${frame.width - 1} ${endY - 9}`;
   thread.setAttribute('d', route);
 }
 
 traceRoute();
-new ResizeObserver(traceRoute).observe(list);
+new ResizeObserver(traceRoute).observe(map);
 document.fonts?.ready.then(traceRoute);
+
+const illustration = map.querySelector('.story img');
+function beginStory() {
+  traceRoute();
+  map.classList.add('opening');
+}
+if (illustration.complete) beginStory();
+else illustration.addEventListener('load', beginStory, { once: true });
