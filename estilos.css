@@ -260,8 +260,8 @@ header nav a { padding-block: .35rem; }
   width: 100%;
   height: 100%;
 }
-.story img { filter: drop-shadow(0 10px 8px #27143a24); }
-[data-theme="oscuro"] .story img { filter: drop-shadow(0 8px 10px #020d2366); }
+.story :is(img, canvas) { filter: drop-shadow(0 10px 8px #27143a24); }
+[data-theme="oscuro"] .story :is(img, canvas) { filter: drop-shadow(0 8px 10px #020d2366); }
 .banner-title h1 { font-size: clamp(2.35rem,5.25vw,4.7rem); font-weight: 600; letter-spacing: -.05em; text-wrap: balance; }
 .banner-title em { color: var(--red); }
 .banner-title .subject { color: var(--muted); margin: 0 0 .65rem; }
@@ -281,7 +281,7 @@ header nav a { padding-block: .35rem; }
 .opening .story img { visibility: hidden; }
 .opening .course-thread path {
   stroke-dasharray: 1;
-  animation: draw-thread 3.8s 2.45s cubic-bezier(.36,.1,.38,1) both;
+  animation: draw-thread 4s 2.85s cubic-bezier(.32,0,.54,1) both;
 }
 .welcome-quote { border-inline-start: 2px solid var(--thread); margin: 0; padding-inline-start: .9rem; }
 .welcome-quote blockquote { margin: 0; font-size: 1.075rem; font-style: italic; }
