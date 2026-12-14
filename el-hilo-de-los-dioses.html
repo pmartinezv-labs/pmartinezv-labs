@@ -151,7 +151,32 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo.home .proyecto-portada .paper-group{width:min(100%,240px);min-height:0;aspect-ratio:1.55}
 .hilo.home .proyecto-portada img{filter:drop-shadow(0 3px 4px #40261844)}
 @media(max-width:580px){.hilo.home .proyecto-portada{grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:.45rem}.hilo.home .proyecto-portada h1{font-size:clamp(1.55rem,6vw,2.1rem)}}
-</style><script src="revision-docente.js?v=1"></script></head><body id="inicio" class="hilo home"><a class="skip" href="#main">Saltar al contenido</a><header class="site-header">
+</style><script src="revision-docente.js?v=1"></script><style>
+.hilo .mission-thread{display:grid;gap:.45rem;list-style:none;padding:0 0 0 .85rem;margin:.75rem 0 1.4rem;position:relative}
+.hilo .mission-thread::before{content:"";position:absolute;inset-block:.65rem;inset-inline-start:.12rem;border-inline-start:2px solid var(--red)}
+.hilo .mission-thread .mission-row{position:relative;grid-template-columns:clamp(2.6rem,6vw,4.1rem) minmax(0,1fr) auto;gap:.55rem .8rem;padding:.45rem .7rem}
+.hilo .mission-thread .mission-row::before{content:"";position:absolute;inset-inline-start:-.95rem;inset-block-start:calc(50% - .25rem);width:.5rem;height:.5rem;border-radius:50%;background:var(--red)}
+.hilo .mission-thread .mission-row .card-art{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.hilo .mission-label{min-width:0;overflow-wrap:anywhere;line-height:1.28}
+.hilo .mission-status{display:inline-block;margin-top:.18rem;color:var(--muted);font-size:.88em}
+.hilo .mission-row[data-estado=disponible] .mission-status{font-weight:650;color:var(--ink)}
+.hilo .mission-thread button{min-height:44px}
+.hilo .next-mission-feature{display:grid;grid-template-columns:clamp(3.2rem,9vw,6rem) minmax(0,1fr) auto}
+.hilo .next-mission-feature .card-art{width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0}
+.hilo .teacher-index{grid-template-columns:minmax(0,1fr);align-items:start}
+.hilo .teacher-route > summary{display:flex;align-items:center;gap:.8rem;min-height:44px;cursor:pointer;font:650 clamp(1.05rem,2.4vw,1.45rem)/1.2 var(--home-serif,Georgia,serif)}
+.hilo .teacher-route > summary::after{content:"▾";margin-inline-start:auto}
+.hilo .teacher-route[open] > summary::after{content:"▴"}
+.hilo .teacher-route > summary .card-art{width:3.25rem;height:3.25rem;object-fit:contain;margin:0}
+@media(max-width:580px){
+ .hilo .mission-thread .mission-row,.hilo .next-mission-feature{grid-template-columns:3rem minmax(0,1fr)}
+ .hilo .mission-thread button,.hilo .next-mission-feature button{grid-column:2;justify-self:start}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hilo .recien-abierta .card-art{animation:aviso-mision .45s ease-out both}
+ @keyframes aviso-mision{from{transform:translateY(.3rem) rotate(-5deg);opacity:.7}to{transform:none;opacity:1}}
+}
+</style></head><body id="inicio" class="hilo home"><a class="skip" href="#main">Saltar al contenido</a><header class="site-header">
 <div class="head-inner">
 <div class="project-brand"><a class="brand" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><a class="inicio-web" href="index.html#inicio"><svg width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7M5.5 10v10h13V10M10 20v-6h4v6"/></svg><span>Inicio</span></a><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><a href="index.html#cursos">Todos los cursos</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="1-eso.html#mitologia">Mitología</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details></div>
 <div class="search-panel" role="search" aria-label="Buscar en la web">
@@ -240,6 +265,7 @@ if(s.code)localStorage.setItem(profileKey(s.code),snapshot)}catch{let el=documen
  return !reviewer&&(R(i).sealed||Number.isInteger(chosen(i))&&missionChecks(i).every(Boolean));
 }
 function hash(str){let h=2166136261;for(let c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36).toUpperCase().padStart(7,'0')}function seal(i){if(reviewer||!allowed(i)||!complete(i)||R(i).sealed)return;tick();let r=R(i);r.myth=chosen(i);r.sealed=true;r.key=(i===0?'OLIMPO':path()[0].toUpperCase())+'-'+hash(s.code+'|'+i+'|'+r.myth+'|'+(s.path??'inicio'));r.unlocked=true;
+if(!demoMode&&i+1<titles.length)newlyOpenedMission=i+1;
 event('Misión entregada y llave activada');
 save();
 render();
@@ -276,20 +302,45 @@ function paperArt(index,classname='card-art'){
  return '<img class="'+classname+'" src="'+sceneArt[index]+'" alt="" loading="lazy" decoding="async" width="160" height="160">';
 }
 
+
+const missionIntros=[
+ 'Elige un mito y recupera las primeras pistas de tu lectura.',
+ 'Vuelve al relato para buscar pistas que sostengan tu interpretación.',
+ 'Explora cómo el lenguaje da sentido a lo que ocurre en el mito.',
+ 'Examina una decisión del relato y sopesa sus consecuencias.',
+ 'Pon a prueba tus ideas con ejemplos y pruebas del relato.',
+ 'Da forma a las ideas que quieres llevar a tu obra.',
+ 'Contrasta una afirmación del oráculo con el texto.',
+ 'Relee tu trabajo y decide cómo mejorarlo.',
+ 'Prepara la versión final de tu obra.'
+];
+let newlyOpenedMission=null;
+function missionStarted(record){
+ return !!record&&(record.attempts>0||record.reading!==undefined||record.myth!==undefined||record.events?.some(([time,label])=>label.startsWith('Entrada en misión')));
+}
+function missionList(route=null){
+ const isReview=route!==null||reviewer;
+ return '<ol class="mission-list mission-thread">'+titles.map((title,i)=>{
+   const record=isReview?null:s.records[i], available=isReview||allowed(i);
+   const started=missionStarted(record);
+   const state=isReview?'Disponible para revisión':record?.sealed?'Entregada':available?(started?'En curso':'Disponible'):i===0?'Requiere tu código de alumno':i===1?'Completa la misión 1 y elige tu itinerario':'Se abre al completar la misión '+i;
+   const label=isReview?'Revisar misión':record?.sealed?'Ver entrega':started?'Continuar':'Empezar';
+   const command=route!==null?'openTeacherSession('+route+','+i+')':"go('s"+i+"')";
+   const status=record?.sealed?'entregada':available?'disponible':'cerrada';
+   const mark=isReview?'→':record?.sealed?'✓':available?'›':'·';
+   return '<li class="mission-row" data-estado="'+status+'">'+paperArt(sessionsArt[i])+
+    '<div class="mission-label"><small>Sesión '+(i+1)+'</small><strong>'+E(title)+'</strong><span class="mission-status"><span aria-hidden="true">'+mark+'</span> '+state+'</span></div>'+
+    (available?'<button type="button" aria-label="'+label+' · '+E(title)+'" onclick="'+command+'">'+label+'</button>':'')+'</li>';
+ }).join('')+'</ol>';
+}
 function home(){
  const n=entregadas();
  return '<section class="proyecto-portada"><div><h1>El hilo de <em>los dioses</em></h1><p>Elige tu mito y un itinerario para crear tu propia obra.</p></div><div>'+art()+'</div></section>'+
- (reviewer?'<p class="notice">Itinerario en consulta · '+E(path()[1])+' <button onclick="stopReview()">Salir de la vista docente</button></p>':resumeCard()+progressMarkup(n))+
+ (reviewer?'<p class="notice">Itinerario en consulta · '+E(path()[1])+' <button onclick="stopReview()">Salir de la vista docente</button></p>':resumeCard())+
  (reviewer||R(0).unlocked&&s.path===undefined?'<h2 id="itinerarios-hilo" tabindex="-1">Elige tu itinerario</h2><div class="grid">'+paths.map((route,i)=>
   '<article class="card" style="--card-border:'+pathColors[i]+'">'+paperArt(pathsArt[i])+'<h3>'+E(route[1])+'</h3><p>Producto final · '+E(route[2])+'</p><button id="review-path-'+i+'" '+(reviewer?'aria-pressed="'+(s.path===i)+'" ':'')+'onclick="pickPath('+i+')">Elegir '+E(route[0])+'</button></article>'
  ).join('')+'</div>':'')+
- '<h2>Las nueve misiones</h2><ol class="mission-list">'+titles.map((title,i)=>{
-   const record=R(i),available=allowed(i);
-   const state=reviewer?'Consulta':record.sealed?'Entregada':available?(record.attempts?'En curso':'Disponible'):'Bloqueada';
-   const label=record.sealed?'Ver entrega':'Entrar';
-   return '<li class="mission-row">'+paperArt(sessionsArt[i])+'<div><strong>'+E(title)+'</strong><small>Sesión '+(i+1)+' · '+state+'</small></div>'+
-     (available?'<button onclick="go(\'s'+i+'\')">'+label+'</button>':'<span class="phase">Por abrir</span>')+'</li>';
- }).join('')+'</ol><p class="privacy-note">Las respuestas y el progreso se guardan en este navegador. En un dispositivo compartido, utiliza tu propio perfil. Entrega los PDF en Classroom.</p>';
+ '<h2 id="misiones-hilo">Las nueve misiones</h2>'+(!reviewer?progressMarkup(n):'')+missionList()+'<p class="privacy-note">Las respuestas y el progreso se guardan en este navegador. En un dispositivo compartido, utiliza tu propio perfil. Entrega los PDF en Classroom.</p>';
 }
 const expressionList=[["Abrir la caja de Pandora","Hacer algo que desencadena problemas difíciles de controlar. Pandora abre la caja de la que salen los males.","Al publicar aquel rumor, abrió la caja de Pandora.","Referencia mitológica",4],["El hilo de Ariadna","Pista que permite orientarse en una cuestión complicada. Ariadna entrega a Teseo un hilo de seda para encontrar la salida.","Una fecha escrita a lápiz fue el hilo de Ariadna que nos permitió ordenar las cartas.","Referencia mitológica",9],["Un caballo de Troya","Algo de apariencia inofensiva que oculta un peligro. Los troyanos introducen en su ciudad al enemigo sin saberlo.","La oferta gratuita resultó ser un caballo de Troya. Al aceptarla, nos suscribimos a un servicio de pago.","Referencia mitológica",18],["Tener el toque de Midas","Lograr que casi todo lo que se emprende produzca beneficios. El relato muestra también la parte terrible de ese poder.","Esa editora tiene el toque de Midas. Cada novela que publica acaba entre las más vendidas.","Referencia mitológica",15],["Una tarea hercúlea","Trabajo que requiere un esfuerzo extraordinario. El adjetivo remite a la fuerza de Hércules.","Clasificar los diez mil libros de la biblioteca fue una tarea hercúlea.","Referencia mitológica",7],["Quedarse de piedra","Quedarse inmóvil o sin palabras por la sorpresa. La mirada de Medusa permite imaginarlo literalmente.","Me quedé de piedra cuando anunciaron mi nombre.","En sentido figurado",16],["Dormirse en los laureles","Dejar de esforzarse por confiar demasiado en los éxitos pasados. El laurel se utilizaba para coronar a los vencedores.","Ganamos la primera ronda, pero aún no podemos dormirnos en los laureles.","En sentido figurado",6],["Armarse la de Troya","Producirse un alboroto o un enfrentamiento de grandes proporciones.","Cuando se supo que habían cambiado las reglas a mitad del partido, se armó la de Troya.","Referencia mitológica",18],["Ser un adonis","Se dice de un hombre joven de gran belleza. Adonis pertenece a otra historia de la tradición clásica. Compara esta expresión con la descripción de la belleza de Europa.","En sus cartas, mi abuela describía a su novio como un auténtico Adonis.","Ampliación cultural",8],["El talón de Aquiles","El punto débil de alguien o algo aparentemente fuerte. Aquiles pertenece a otra historia. Puedes comparar su vulnerabilidad con la de la hidra.","La ortografía era mi talón de Aquiles, así que empecé a revisar cada borrador.","Ampliación cultural",7],["Un trabajo de Sísifo","Tarea agotadora que vuelve a empezar una y otra vez sin llegar a completarse. Sísifo es otro personaje mítico. Relaciona la expresión con el tormento que se repite en el Cáucaso.","Recoger las hojas del patio en pleno vendaval parecía un trabajo de Sísifo.","Ampliación cultural",3],["Una odisea","Sucesión de peripecias y dificultades. La expresión alude al viaje de Ulises de regreso a casa, narrado en la Odisea, posterior al episodio del caballo.","Llegar a la excursión con tres transbordos y una avería fue toda una odisea.","Ampliación cultural",18],["Cantos de sirena","Promesas o propuestas atractivas que pueden conducir a un engaño. El episodio de las sirenas pertenece a la Odisea. Compara el efecto de su canto con el de Orfeo.","No te dejes llevar por los cantos de sirena de la publicidad.","Ampliación cultural",17],["Perder el hilo","Dejar de seguir el desarrollo de una conversación o explicación. El hilo de Teseo ofrece una imagen para recordar el sentido figurado.","Me distraje un momento y perdí el hilo de la explicación.","En sentido figurado",9],["Estar entre la espada y la pared","Encontrarse ante alternativas difíciles. Deucalión y Pirra creen que han de elegir entre desobedecer a Temis y faltar al respeto a los difuntos.","Me pusieron entre la espada y la pared cuando me pidieron que eligiera a uno de mis dos amigos.","En sentido figurado",5],["Poner el grito en el cielo","Protestar con gran indignación. Piensa en la reacción de Zeus cuando descubre el engaño del reparto.","Los vecinos pusieron el grito en el cielo al conocer el cierre de la biblioteca.","En sentido figurado",3],["Mover cielo y tierra","Hacer todo lo posible para conseguir algo. Orfeo llega hasta el reino de los muertos para recuperar a Eurídice.","Movimos cielo y tierra para encontrar al dueño del perro.","En sentido figurado",17],["Ir sobre ruedas","Desarrollarse sin dificultades. ¿En qué momento deja de ir sobre ruedas el plan de Dédalo?","El ensayo fue sobre ruedas hasta que se apagaron las luces.","En sentido figurado",10]];
 function nextMission(){
@@ -301,7 +352,11 @@ function resumeCard(){
  if(R(0).unlocked&&s.path===undefined)return '<section class="next-mission"><div><h2>Elige tu itinerario</h2><p>Tu elección define el tipo de obra que crearás.</p></div><button class="primary" onclick="jumpTo(\'itinerarios-hilo\')">Ver itinerarios</button></section>';
  const index=nextMission();
  if(index<0)return '<section class="next-mission"><div><h2>Recorrido entregado</h2><p>Consulta tus misiones y recupera sus PDF.</p></div><button class="primary" onclick="go(\'book\')">Abrir el cuaderno</button></section>';
- return '<section class="next-mission"><div><p class="eyebrow">Misión '+(index+1)+' de '+titles.length+'</p><h2>'+E(titles[index])+'</h2><p>'+E(path()?.[1]||'Misión común a todos los itinerarios')+'</p></div><button class="primary" onclick="go(\'s'+index+'\')">'+(s.records[index]?.attempts?'Continuar misión':'Abrir misión')+'</button></section>';
+ const opened=newlyOpenedMission===index;
+ if(opened)newlyOpenedMission=null;
+ return '<section class="next-mission next-mission-feature'+(opened?' recien-abierta':'')+'">'+paperArt(sessionsArt[index])+
+  '<div><p class="eyebrow">Misión '+(index+1)+' de '+titles.length+'</p><h2>'+E(titles[index])+'</h2><p>'+missionIntros[index]+'</p></div>'+
+  '<button class="primary" onclick="go(\'s'+index+'\')">'+(missionStarted(s.records[index])?'Continuar misión':'Empezar misión')+'</button></section>';
 }
 function jumpTo(id){
  const target=document.getElementById(id);
@@ -375,7 +430,7 @@ function entregadas(){
 function progressMarkup(n){
  return '<div class="progreso-panel"><label for="progreso-misiones">'+n+' de '+titles.length+' misiones entregadas</label>'+
  '<progress id="progreso-misiones" max="'+titles.length+'" value="'+n+'"></progress>'+
- '<p>'+(path()?E(path()[1]):'Primero completa El despertar.')+'</p></div>';
+ '</div>';
 }
 
 function productionOptions(i,j){
@@ -591,10 +646,8 @@ function teacherPanel(){
  return '<section class="teacher-hero"><div><p class="eyebrow">Vista de consulta</p><h1>Panel docente</h1><p>Abre directamente cualquier material o cualquiera de las nueve sesiones de cada itinerario.</p></div>'+paperArt(0,'teacher-art')+'</section>'+
  '<nav class="teacher-links" aria-label="Materiales del proyecto"><a href="1-eso.html#mitologia">Índice de 1.º de ESO</a><a href="mitos-griegos.html#personajes">Personajes</a><a href="mitos-griegos.html#relatos">Relatos</a><a href="mitos-griegos.html#genealogia">Genealogía</a><a href="mitos-griegos.html#glosario">Glosario</a><a href="mitos-griegos.html#mapa">Mapa</a><a href="mitos-griegos.html#expresiones">Glosario de expresiones</a><button type="button" onclick="go(\'expressions\')">Taller de expresiones</button><button type="button" onclick="go(\'access\')">Apoyos de lectura</button><button type="button" onclick="startStudentPreview()">Probar como alumna</button><button type="button" onclick="stopReview()">Ir a la vista del alumnado</button><a href="area-docente.html">Volver al Área docente</a></nav>'+
  '<div class="teacher-index">'+paths.map((route,i)=>
-  '<section class="card teacher-route" style="--card-border:'+pathColors[i]+'">'+paperArt(pathsArt[i])+
-  '<h2>'+E(route[1])+'</h2><p><strong>Producto final</strong> · '+E(route[2])+'</p>'+
-  '<ol class="teacher-sessions">'+titles.map((title,j)=>'<li><button type="button" onclick="openTeacherSession('+i+','+j+')">'+E(title)+'</button></li>').join('')+
-  '</ol></section>').join('')+'</div>';
+  '<details class="card teacher-route" '+(s.path===i?'open ':'')+'style="--card-border:'+pathColors[i]+'"><summary>'+paperArt(pathsArt[i])+E(route[1])+'</summary>'+
+  '<p><strong>Producto final</strong> · '+E(route[2])+'</p>'+missionList(i)+'</details>').join('')+'</div>';
 }
 function openTeacherSession(route,session){
  if(!reviewer||!paths[route]||!Number.isInteger(session)||session<0||session>=titles.length)return;
