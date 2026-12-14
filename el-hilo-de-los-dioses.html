@@ -677,18 +677,19 @@ document.getElementById('key-heading')?.focus();
 }
 function llavePendiente(destino){
  const anterior=s.records[destino-1];
- return !reviewer&&!!s.code&&s.path!==undefined&&destino>0&&destino<titles.length&&
+ return !reviewer&&!!s.code&&(destino===1||s.path!==undefined)&&destino>0&&destino<=titles.length&&
   allowed(destino-1)&&anterior?.sealed&&!!anterior.key&&!anterior.unlocked;
 }
 function abrirLlaveMision(destino){
- if(!Number.isInteger(destino)||destino<1||destino>=titles.length||document.getElementById('acceso-llave'))return;
+ if(!Number.isInteger(destino)||destino<1||destino>titles.length||document.getElementById('acceso-llave'))return;
  if(allowed(destino)){go('s'+destino);return;}
+ const esFinal=destino===titles.length;
  const pendiente=llavePendiente(destino);
  const dialog=document.createElement('dialog');
  dialog.id='acceso-llave';dialog.className='acceso-alumno';
  dialog.setAttribute('aria-labelledby','titulo-acceso-llave');
  const mensaje=pendiente?'Introduce la llave de tu entrega anterior.':!s.code?'Introduce tu código de alumno para empezar por la primera misión.':destino===1&&s.records[0]?.sealed&&s.path===undefined?'Elige un itinerario para abrir esta misión.':'Completa la misión '+destino+' para que su llave se active automáticamente.';
- dialog.innerHTML='<header><h2 id="titulo-acceso-llave">Misión '+(destino+1)+' · '+E(titles[destino])+'</h2>'+paperArt(sessionsArt[destino])+'</header><p>'+mensaje+'</p>'+
+ dialog.innerHTML='<header><h2 id="titulo-acceso-llave">'+(esFinal?'Finalizar recorrido':'Misión '+(destino+1)+' · '+E(titles[destino]))+'</h2>'+paperArt(sessionsArt[esFinal?destino-1:destino])+'</header><p>'+mensaje+'</p>'+
   (pendiente?'<form><label for="llave-mision">Llave de desbloqueo</label><input id="llave-mision" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="info-llave" required autofocus><p id="info-llave" role="alert"></p><div class="codigo-botones"><button type="button" value="cancelar">Cancelar</button><button type="submit" class="primary">Desbloquear misión</button></div></form>':'<form method="dialog" class="codigo-botones"><button autofocus>Cerrar</button></form>');
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  if(pendiente){
@@ -701,7 +702,7 @@ function abrirLlaveMision(destino){
     dialog.querySelector('#info-llave').textContent='La llave no coincide con la de la misión anterior.';
     campo.focus();return;
    }
-   record.unlocked=true;event('Llave validada');save();dialog.close();go('s'+destino);
+   record.unlocked=true;event('Llave validada');save();dialog.close();go(esFinal?'book':s.path===undefined?'home':'s'+destino);
   });
  }
  document.body.append(dialog);
