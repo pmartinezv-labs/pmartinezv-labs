@@ -54,21 +54,7 @@ body.home{color:var(--ink);background:var(--paper)}
  .estante > .tomo:nth-child(n){grid-column:auto}
 }
 
-@media (prefers-reduced-motion: no-preference) {
- .tomo-titulo::after { transition: transform 230ms ease; }
- @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and selector(details::details-content) {
-  .estante details::details-content {
-   interpolate-size: allow-keywords;
-   block-size: 0;
-   opacity: 0;
-   overflow: clip;
-   overflow-clip-margin: 4px;
-   transition: block-size 280ms cubic-bezier(.22,.7,.25,1), opacity 200ms ease, content-visibility 280ms allow-discrete;
-  }
-  .estante details[open]::details-content { block-size: auto; opacity: 1; }
- }
-}
-</style></head>
+</style><link rel="stylesheet" href="transiciones.css?v=1"></head>
 <body id="inicio" class="home primero">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="home-header site-header">
