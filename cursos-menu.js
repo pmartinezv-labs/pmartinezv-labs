@@ -5,9 +5,6 @@ document.querySelectorAll('.course-menu').forEach(menu => {
   }
   trigger.addEventListener('click', position);
   window.addEventListener('resize', position);
-  document.addEventListener('pointerdown', event => {
-    if (menu.open && !menu.contains(event.target)) menu.open = false;
-  });
   menu.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !menu.open) return;
     event.preventDefault();
@@ -21,3 +18,12 @@ document.querySelectorAll('.course-menu').forEach(menu => {
     menu.open = false;
   });
 });
+
+const cabeceraPaneles = '.cabecera-comun .course-menu[open], .cabecera-comun .reading-tools > details[open]';
+function recogerPanelesFuera(event) {
+  document.querySelectorAll(cabeceraPaneles).forEach(panel => {
+    if (!panel.contains(event.target)) panel.open = false;
+  });
+}
+document.addEventListener('pointerdown', recogerPanelesFuera);
+document.addEventListener('focusin', recogerPanelesFuera);

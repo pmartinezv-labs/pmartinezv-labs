@@ -30,3 +30,16 @@
  .site-header.cabecera-comun .cabecera-lectura .reading-panel{inset-inline:0 auto}
 }
 @media print{.site-header.cabecera-comun{display:none}}
+.site-header.cabecera-comun .cabecera-fila :is(.area-docente-cabecera,.course-menu > summary,.theme-toggle,.reading-tools > details > summary){
+ min-block-size:44px;min-inline-size:44px;
+ border-color:color-mix(in srgb,var(--ink,#243344) 46%,var(--line,#cfc4af));
+}
+.site-header.cabecera-comun .cabecera-fila :is(.area-docente-cabecera,.course-menu > summary,.theme-toggle,.reading-tools > details > summary):hover{
+ background:color-mix(in srgb,var(--red,#812536) 8%,var(--surface,#fff9f0));
+}
+.site-header.cabecera-comun .cabecera-fila :is(a,input,summary,button):focus-visible{
+ outline:2px solid var(--ink,#243344);outline-offset:3px;
+}
+.site-header.cabecera-comun .reading-panel{
+ max-height:min(65dvh,28rem);overflow:auto;overscroll-behavior:contain;
+}
