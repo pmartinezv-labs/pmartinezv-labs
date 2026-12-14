@@ -465,19 +465,19 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo.home .cabecera-comun{background:var(--surface);border-bottom-color:color-mix(in srgb,var(--red) 24%,var(--line));box-shadow:0 2px 8px #26182114}
 .hilo.home .cabecera-comun :is(.course-menu>summary,.area-docente-cabecera,.theme-toggle,.reading-tools>details>summary){
  background:var(--control-surface,var(--surface));color:var(--ink);
- border:1px solid color-mix(in srgb,var(--ink) 24%,var(--line));border-radius:.5rem;
+ border:1px solid color-mix(in srgb,var(--ink) 56%,var(--line));border-radius:.5rem;
 }
 .hilo.home .cabecera-comun :is(.course-menu>summary,.area-docente-cabecera,.theme-toggle,.reading-tools>details>summary):hover{border-color:var(--red)}
 .hilo.home .cabecera-comun .project-nav{padding-block:.25rem .4rem;border-top:1px solid var(--line)}
 .hilo.home .cabecera-comun .project-nav button{min-height:44px;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.38rem .7rem;color:var(--ink)}
-.hilo.home .cabecera-comun .project-nav button[aria-current="page"]{background:color-mix(in srgb,var(--red) 11%,var(--surface));border-color:var(--red);color:var(--ink);box-shadow:inset 0 -2px var(--red)}
-.hilo.home .cabecera-comun .project-nav button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.hilo.home .trail{padding-block:.35rem .25rem}
-.hilo.home #main:has(>.proyecto-portada){padding-top:.25rem}
+.hilo.home .cabecera-comun .project-nav button[aria-current="page"]{background:#812536;border-color:#812536;color:#fff8ee;box-shadow:none}
+.hilo.home .cabecera-comun .project-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hilo.home .trail{padding-block:.28rem .16rem}
+.hilo.home #main:has(>.proyecto-portada){padding-top:0}
 .hilo.home .proyecto-portada{min-height:0}
 .hilo.home .proyecto-portada .portada-texto{align-self:center;width:min(51%,34rem);padding:clamp(.65rem,2.1vw,1.35rem) 0}
 .hilo.home .proyecto-portada h1{font-size:clamp(1.7rem,3.8vw,3.05rem)}
-.hilo.home .portada-paisaje{width:min(70%,49rem);justify-self:end}
+.hilo.home .portada-paisaje{width:min(65%,37rem);justify-self:end}
 .hilo.home .portada-paisaje::after{background:linear-gradient(90deg,#f6dfb6 0%,transparent 23%),linear-gradient(180deg,#f6dfb6 0%,transparent 10%)}
 [data-theme="oscuro"] .hilo.home .portada-paisaje::after{background:linear-gradient(90deg,#1c2a3d 0%,#1c2a3dba 26%,transparent 55%),linear-gradient(180deg,#1c2a3d 0%,transparent 14%)}
 @media(max-width:700px){
