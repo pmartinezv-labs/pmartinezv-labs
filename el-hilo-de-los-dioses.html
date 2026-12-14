@@ -152,15 +152,43 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo.home .proyecto-portada img{filter:drop-shadow(0 3px 4px #40261844)}
 @media(max-width:580px){.hilo.home .proyecto-portada{grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:.45rem}.hilo.home .proyecto-portada h1{font-size:clamp(1.55rem,6vw,2.1rem)}}
 </style><script src="revision-docente.js?v=1"></script><style>
-.hilo .mission-thread{display:grid;gap:.45rem;list-style:none;padding:0 0 0 .85rem;margin:.75rem 0 1.4rem;position:relative}
-.hilo .mission-thread::before{content:"";position:absolute;inset-block:.65rem;inset-inline-start:.12rem;border-inline-start:2px solid var(--red)}
-.hilo .mission-thread .mission-row{position:relative;grid-template-columns:clamp(2.6rem,6vw,4.1rem) minmax(0,1fr) auto;gap:.55rem .8rem;padding:.45rem .7rem}
-.hilo .mission-thread .mission-row::before{content:"";position:absolute;inset-inline-start:-.95rem;inset-block-start:calc(50% - .25rem);width:.5rem;height:.5rem;border-radius:50%;background:var(--red)}
-.hilo .mission-thread .mission-row .card-art{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.hilo .mission-thread{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.25rem);
+ list-style:none;padding:0;margin:1rem 0 1.6rem;
+}
+.hilo .mission-thread .mission-row{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;
+ align-items:start;gap:.45rem;min-width:0;padding:clamp(.55rem,1.5vw,1rem);text-align:center;
+ border:1px solid var(--line);border-radius:1rem;
+ background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--red) 8%,transparent),transparent 72%),var(--surface);
+}
+.hilo .mission-thread .mission-row::before{
+ content:"";position:absolute;inset-inline-start:100%;inset-block-start:3.25rem;
+ width:clamp(.65rem,2vw,1.25rem);border-top:2px solid var(--red);opacity:.65;pointer-events:none;
+}
+.hilo .mission-thread .mission-row:nth-child(3n)::before{display:none}
+.hilo .mission-thread .mission-picture{
+ width:min(100%,8.1rem);aspect-ratio:1;justify-self:center;display:grid;place-items:center;
+}
+.hilo .mission-thread .mission-row .card-art{width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0}
 .hilo .mission-label{min-width:0;overflow-wrap:anywhere;line-height:1.28}
-.hilo .mission-status{display:inline-block;margin-top:.18rem;color:var(--muted);font-size:.88em}
+.hilo .mission-label strong{font:650 clamp(1.05rem,2.25vw,1.45rem)/1.16 var(--home-serif,Georgia,serif);margin:.2rem 0}
+.hilo .mission-status{display:inline-block;margin-top:.2rem;color:var(--muted);font-size:.87em}
+.hilo .mission-thread .mission-row[data-estado=disponible]{border-color:var(--red)}
 .hilo .mission-row[data-estado=disponible] .mission-status{font-weight:650;color:var(--ink)}
-.hilo .mission-thread button{min-height:44px}
+.hilo .mission-thread button{min-height:44px;justify-self:center;padding-inline:.55rem;white-space:normal}
+.hilo .mission-thread button::after{content:"";position:absolute;inset:0;border-radius:1rem}
+.hilo .mission-thread .mission-row:focus-within{outline:2px solid currentColor;outline-offset:3px}
+.hilo .mission-thread .mission-row:has(button:hover){border-color:var(--red);box-shadow:0 3px 0 color-mix(in srgb,var(--red) 24%,transparent)}
+@media(max-width:680px){
+ .hilo .mission-thread{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hilo .mission-thread .mission-row:nth-child(n)::before{display:none}
+ .hilo .mission-thread .mission-row:nth-child(odd):not(:last-child)::before{display:block}
+}
+@media(max-width:350px){
+ .hilo .mission-thread{grid-template-columns:minmax(0,1fr)}
+ .hilo .mission-thread .mission-row:nth-child(n)::before{display:none}
+}
 .hilo .next-mission-feature{display:grid;grid-template-columns:clamp(3.2rem,9vw,6rem) minmax(0,1fr) auto}
 .hilo .next-mission-feature .card-art{width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0}
 .hilo .teacher-index{grid-template-columns:minmax(0,1fr);align-items:start}
@@ -169,8 +197,8 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo .teacher-route[open] > summary::after{content:"▴"}
 .hilo .teacher-route > summary .card-art{width:3.25rem;height:3.25rem;object-fit:contain;margin:0}
 @media(max-width:580px){
- .hilo .mission-thread .mission-row,.hilo .next-mission-feature{grid-template-columns:3rem minmax(0,1fr)}
- .hilo .mission-thread button,.hilo .next-mission-feature button{grid-column:2;justify-self:start}
+ .hilo .next-mission-feature{grid-template-columns:3rem minmax(0,1fr)}
+ .hilo .next-mission-feature button{grid-column:2;justify-self:start}
 }
 @media(prefers-reduced-motion:no-preference){
  .hilo .recien-abierta .card-art{animation:aviso-mision .45s ease-out both}
@@ -328,7 +356,7 @@ function missionList(route=null){
    const command=route!==null?'openTeacherSession('+route+','+i+')':"go('s"+i+"')";
    const status=record?.sealed?'entregada':available?'disponible':'cerrada';
    const mark=isReview?'→':record?.sealed?'✓':available?'›':'·';
-   return '<li class="mission-row" data-estado="'+status+'">'+paperArt(sessionsArt[i])+
+   return '<li class="mission-row" data-estado="'+status+'"><div class="mission-picture">'+paperArt(sessionsArt[i])+'</div>'+
     '<div class="mission-label"><small>Sesión '+(i+1)+'</small><strong>'+E(title)+'</strong><span class="mission-status"><span aria-hidden="true">'+mark+'</span> '+state+'</span></div>'+
     (available?'<button type="button" aria-label="'+label+' · '+E(title)+'" onclick="'+command+'">'+label+'</button>':'')+'</li>';
  }).join('')+'</ol>';
