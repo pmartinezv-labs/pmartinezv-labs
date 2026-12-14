@@ -14,25 +14,46 @@ body.home{color:var(--ink);background:var(--paper)}
 .portadilla p{margin:0;color:var(--red);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
 .portadilla h1{font-size:clamp(3rem,6vw,5.3rem);margin:.1em 0;letter-spacing:-.05em;line-height:1.16}
 .portadilla em{color:var(--red)}
-.estante{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.3rem;margin-bottom:4rem}
+.estante{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:clamp(1rem,2.5vw,2rem);margin-bottom:4rem}
 .tomo{min-width:0;--tono:#9e2826}
 .tomo:nth-child(2){--tono:#006658;--pos:100% 0}
 .tomo:nth-child(3){--tono:#a34112;--pos:0 100%}
 .tomo:nth-child(4){--tono:#174577;--pos:100% 100%}.tomo:nth-child(5){--tono:#65412a}
 .ilustracion{display:block;aspect-ratio:3/2;width:100%;height:auto;filter:drop-shadow(0 5px 4px #22160418)}
 [data-theme=oscuro] .ilustracion{mix-blend-mode:normal;border-radius:1rem}
-.tomo h2{color:white;background:var(--tono);border-radius:.5rem .5rem 0 0;padding:.85rem .65rem;margin:1rem 0 0;font-size:1.19rem;line-height:1.3;min-height:4.9rem;display:flex;align-items:center;justify-content:center;text-align:center}
+.tomo .tomo-titulo{color:white;background:var(--tono);border-radius:.5rem .5rem 0 0;padding:.85rem .65rem;margin:1rem 0 0;font-size:1.19rem;line-height:1.3;min-height:4.9rem;display:flex;align-items:center;justify-content:center;text-align:center}
 .tomo>ul{padding:0 1rem;margin:0;background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 .55rem .55rem;list-style:none}
 .tomo>ul>li{padding:.68rem 0;line-height:1.4}
 .tomo li+li{border-top:1px solid var(--line)}
 .tomo summary{cursor:pointer;font-weight:bold}
 .tomo a{color:var(--red);font-weight:bold;text-underline-offset:.25rem}
 .tomo details ul{padding:.65rem 0 .25rem 1.4rem}
-.tomo:target h2,#mitologia:target{outline:3px solid var(--red);outline-offset:3px}
+.tomo:target .tomo-titulo,#mitologia:target{outline:3px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.ilustracion{transition:transform .28s}.tomo:hover .ilustracion{transform:translateY(-5px)}}
-@media(max-width:980px){.estante{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.estante{grid-template-columns:1fr;max-width:23rem;margin-inline:auto}.tomo h2{min-height:0}.home-header .home-bar{grid-template-columns:1fr}.home-header .home-bar nav,.home-header .home-bar .reading-tools,.home-header .home-bar .search-panel{grid-column:1;grid-row:auto;justify-content:center}.home-header .reading-panel{left:0;right:auto}.home [id]{scroll-margin-top:12rem}}
-@media(prefers-reduced-motion:no-preference){.ilustracion{animation:capitulo .65s ease-out backwards}.tomo:nth-child(2) img{animation-delay:.09s}.tomo:nth-child(3) img{animation-delay:.18s}.tomo:nth-child(4) img{animation-delay:.27s}@keyframes capitulo{from{opacity:0;translate:0 10px}}}</style><link rel="stylesheet" href="cabeceras.css?v=1"><link rel="stylesheet" href="cursos-menu.css?v=1"><script src="cursos-menu.js?v=1" defer></script></head>
+
+@media(max-width:560px){.tomo .tomo-titulo{min-height:0}.home-header .home-bar{grid-template-columns:1fr}.home-header .home-bar nav,.home-header .home-bar .reading-tools,.home-header .home-bar .search-panel{grid-column:1;grid-row:auto;justify-content:center}.home-header .reading-panel{left:0;right:auto}.home [id]{scroll-margin-top:12rem}}
+@media(prefers-reduced-motion:no-preference){.ilustracion{animation:capitulo .65s ease-out backwards}.tomo:nth-child(2) img{animation-delay:.09s}.tomo:nth-child(3) img{animation-delay:.18s}.tomo:nth-child(4) img{animation-delay:.27s}@keyframes capitulo{from{opacity:0;translate:0 10px}}}</style><link rel="stylesheet" href="cabeceras.css?v=1"><link rel="stylesheet" href="cursos-menu.css?v=1"><script src="cursos-menu.js?v=1" defer></script><style>
+.estante > .tomo{grid-column:span 2}
+.estante > .tomo:nth-child(4){grid-column:2 / span 2}
+.estante > .tomo:nth-child(5){grid-column:4 / span 2}
+.tomo > .tomo-portada{display:block;list-style:none;padding:0;background:transparent;border:0}
+.tomo-portada::-webkit-details-marker{display:none}
+.tomo > .tomo-portada:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:.5rem}
+.tomo-portada .ilustracion{object-fit:contain}
+.tomo .tomo-titulo{position:relative;min-height:3.55rem;padding:.7rem 2.7rem;border-radius:.5rem}
+.tomo[open] .tomo-titulo{border-radius:.5rem .5rem 0 0}
+.tomo-titulo::after{content:"";position:absolute;inset-inline-end:1.05rem;width:.55rem;height:.55rem;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:translateY(-.1rem) rotate(45deg)}
+.tomo[open] .tomo-titulo::after{transform:translateY(.12rem) rotate(225deg)}
+@media(max-width:900px){
+ .estante{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .estante > .tomo:nth-child(4){grid-column:span 2}
+ .estante > .tomo:nth-child(5){grid-column:2 / span 2}
+}
+@media(max-width:560px){
+ .estante{grid-template-columns:minmax(0,1fr);max-width:28rem;margin-inline:auto}
+ .estante > .tomo:nth-child(n){grid-column:auto}
+}
+</style></head>
 <body id="inicio" class="home primero">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="home-header site-header">
@@ -54,10 +75,25 @@ body.home{color:var(--ink);background:var(--paper)}
 </div>
 </header>
 <main id="contenido" tabindex="-1" class="wrap"><div class="portadilla"><p>Lengua Castellana y Literatura</p><h1>1.º de <em>ESO</em></h1></div>
-<nav class="atajos-primero" aria-label="Apartados de 1.º de ESO"><a href="#temas-1">Ortografía</a><a href="#temas-2">Gramática</a><a href="#temas-3">Comunicación y escritura</a><a href="#temas-4">Lectura</a><a href="#temas-5">Literatura</a></nav><div class="estante"><section class="tomo" id="temas-1"><img class="ilustracion" alt="" src="mitos-img/c230dd2f6f9383.svg"><h2>Ortografía</h2><ul><li>Mayúsculas</li><li>Acentuación</li><li>Tilde diacrítica</li></ul></section>
-<section class="tomo" id="temas-2"><img class="ilustracion" alt="" src="mitos-img/56a9206a187252.svg"><h2>Gramática</h2><ul><li>El sustantivo</li><li>Los determinantes</li><li>Los pronombres</li><li>El grupo nominal</li><li>El adjetivo</li><li>El verbo</li><li>El adverbio</li><li>La preposición</li><li>La conjunción</li><li>La interjección</li></ul></section>
-<section class="tomo" id="temas-3"><img class="ilustracion" alt="" src="mitos-img/073f5f0e7610c4.svg"><h2>Comunicación y escritura</h2><ul><li>La comunicación</li><li>La noticia</li><li>El relato</li><li>Mi autobiografía</li></ul></section>
-<section class="tomo" id="temas-4"><img class="ilustracion" alt="" src="mitos-img/aae1158fba80ef.svg"><h2>Lectura</h2><ul><li><details id="mitologia" open><summary style="cursor:pointer;color:var(--red)">Mitología</summary>
-<ul><li><a href="mitos-griegos.html">Mitos griegos</a></li></ul></details></li><li>Comprensión lectora</li></ul></section>
-<section class="tomo" id="temas-5"><img class="ilustracion" alt="" src="historia-de-papel.webp" loading="lazy" decoding="async"><h2>Literatura</h2><ul><li>Materiales pendientes de publicación.</li></ul></section>
-</div></main><footer><div class="wrap"><a href="index.html#cursos">← Todos los cursos</a><a href="#inicio">Volver arriba ↑</a></div></footer></body></html>
+<nav class="atajos-primero" aria-label="Apartados de 1.º de ESO"><a href="#temas-1">Ortografía</a><a href="#temas-2">Gramática</a><a href="#temas-3">Comunicación y escritura</a><a href="#temas-4">Lectura</a><a href="#temas-5">Literatura</a></nav><div class="estante"><details class="tomo" id="temas-1"><summary class="tomo-portada"><img class="ilustracion" alt="" src="mitos-img/c230dd2f6f9383.svg"><span class="tomo-titulo">Ortografía</span></summary><ul><li>Mayúsculas</li><li>Acentuación</li><li>Tilde diacrítica</li></ul></details>
+<details class="tomo" id="temas-2"><summary class="tomo-portada"><img class="ilustracion" alt="" src="mitos-img/56a9206a187252.svg"><span class="tomo-titulo">Gramática</span></summary><ul><li>El sustantivo</li><li>Los determinantes</li><li>Los pronombres</li><li>El grupo nominal</li><li>El adjetivo</li><li>El verbo</li><li>El adverbio</li><li>La preposición</li><li>La conjunción</li><li>La interjección</li></ul></details>
+<details class="tomo" id="temas-3"><summary class="tomo-portada"><img class="ilustracion" alt="" src="mitos-img/073f5f0e7610c4.svg"><span class="tomo-titulo">Comunicación y escritura</span></summary><ul><li>La comunicación</li><li>La noticia</li><li>El relato</li><li>Mi autobiografía</li></ul></details>
+<details class="tomo" id="temas-4"><summary class="tomo-portada"><img class="ilustracion" alt="" src="mitos-img/aae1158fba80ef.svg"><span class="tomo-titulo">Lectura</span></summary><ul><li><details id="mitologia" open><summary style="cursor:pointer;color:var(--red)">Mitología</summary>
+<ul><li><a href="mitos-griegos.html">Mitos griegos</a></li></ul></details></li><li>Comprensión lectora</li></ul></details>
+<details class="tomo" id="temas-5"><summary class="tomo-portada"><img class="ilustracion" alt="" src="historia-de-papel.webp" loading="lazy" decoding="async"><span class="tomo-titulo">Literatura</span></summary><ul><li>Materiales pendientes de publicación.</li></ul></details>
+</div></main><footer><div class="wrap"><a href="index.html#cursos">← Todos los cursos</a><a href="#inicio">Volver arriba ↑</a></div></footer><script>(() => {
+  function reveal(hash) {
+    const id = hash.slice(1);
+    const target = document.getElementById(id);
+    const card = target?.closest('details.tomo');
+    if (!card) return;
+    card.open = true;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  reveal(location.hash);
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href*="#"]');
+    if (link?.pathname === location.pathname && link.origin === location.origin) reveal(link.hash);
+  });
+})();</script></body></html>
