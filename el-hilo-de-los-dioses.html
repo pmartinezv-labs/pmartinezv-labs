@@ -715,7 +715,7 @@ function openSearchSession(){
 window.addEventListener('hashchange',openSearchSession);
 const mapasVistos=new WeakSet();
 const animacionHilo=new WeakMap();
-const tiemposHilo={inicio:70,paso:210,total:2410};
+const tiemposHilo={inicio:90,paso:305,total:3260};
 const movimientoHilo=window.matchMedia('(prefers-reduced-motion: reduce)');
 function trazarHilo(recorrido,animar){
  const canvas=recorrido.querySelector('.trazo-misiones');
@@ -739,9 +739,14 @@ function trazarHilo(recorrido,animar){
  const contactos=[salida,...destinos];
  const tramos=contactos.slice(1).map((final,i)=>{
   const inicio=contactos[i];
-  const baja=Math.abs(final.y-inicio.y)>80;
-  const control=baja?{x:(inicio.x+final.x)/2+(inicio.x>ancho/2?1:-1)*Math.min(24,ancho*.035),y:(inicio.y+final.y)/2}:{x:(inicio.x+final.x)/2,y:Math.max(inicio.y,final.y)+13};
-  return {inicio,control,final};
+  const dx=final.x-inicio.x,dy=final.y-inicio.y;
+  const longitud=Math.hypot(dx,dy)||1;
+  const ondulacion=Math.min(32,longitud*.23)*(i%2===0?1:-1);
+  const curva=(fraccion,signo)=>({
+   x:Math.max(4,Math.min(ancho-4,inicio.x+dx*fraccion-signo*dy/longitud*ondulacion)),
+   y:Math.max(4,Math.min(alto-4,inicio.y+dy*fraccion+signo*dx/longitud*ondulacion))
+  });
+  return {inicio,primero:curva(.26,1),segundo:curva(.71,-1),final};
  });
  const colores=getComputedStyle(recorrido);
  const rojo=colores.getPropertyValue('--red').trim()||'#862237';
@@ -753,15 +758,17 @@ function trazarHilo(recorrido,animar){
   comienzo??=marca;
   const tiempo=animar?marca-comienzo:tiemposHilo.total;
   ctx.clearRect(0,0,ancho,alto);ctx.lineWidth=tiempo<tiemposHilo.total?3:2;ctx.lineCap='round';
-  tramos.forEach(({inicio,control,final},i)=>{
+  tramos.forEach(({inicio,primero,segundo,final},i)=>{
    const avance=Math.max(0,Math.min(1,(tiempo-tiemposHilo.inicio-i*tiemposHilo.paso)/tiemposHilo.paso));
    if(!avance)return;
-   const medio=mezclar(inicio,control,avance);
-   const punta=mezclar(medio,mezclar(control,final,avance),avance);
+   const controlA=mezclar(inicio,primero,avance);
+   const medio=mezclar(primero,segundo,avance);
+   const controlB=mezclar(controlA,medio,avance);
+   const punta=mezclar(controlB,mezclar(medio,mezclar(segundo,final,avance),avance),avance);
    const ganado=i===0||entregadas[i-1];
    ctx.strokeStyle=rojo;
    ctx.globalAlpha=ganado||tiempo<tiemposHilo.total ? .9 : .4;
-   ctx.beginPath();ctx.moveTo(inicio.x,inicio.y);ctx.quadraticCurveTo(medio.x,medio.y,punta.x,punta.y);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(inicio.x,inicio.y);ctx.bezierCurveTo(controlA.x,controlA.y,controlB.x,controlB.y,punta.x,punta.y);ctx.stroke();
    if(avance<1&&tiempo<tiemposHilo.total){
     ctx.save();ctx.globalAlpha=1;ctx.fillStyle=rojo;
     ctx.beginPath();ctx.arc(punta.x,punta.y,3.2,0,Math.PI*2);ctx.fill();ctx.restore();
