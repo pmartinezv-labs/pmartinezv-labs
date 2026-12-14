@@ -207,12 +207,10 @@ function openTeacher(event){
  else startReview();
 }
 function startReview(){
- if(demoMode){returnToTeacher();return;}
- if(!reviewer){tick();save();studentSnapshot=s}
- reviewer=true;
- s={code:'PROFE',path:rememberedTeacherPath()??0,records:{},settings:{...s.settings}};
- rememberTeacherPath(s.path);
- go('teacher');
+ go('teacher-access');
+}
+function teacherAccess(){
+ return '<section class="teacher-hero"><div><h1>Panel del docente</h1><p>El acceso con Google está pendiente de activación.</p><button type="button" onclick="openStudent()">Volver al panel del alumno</button></div>'+paperArt(0,'teacher-art')+'</section>';
 }
 function stopReview(){
  if(!reviewer)return;
@@ -422,7 +420,7 @@ function updateMissionProgress(i){
  const label=document.getElementById('progreso-tarea-texto');
  if(label)label.textContent=done+' de '+checks.length+' apartados requeridos completos';
 }
-function identity(){return `<h2>Tu código personal</h2><p>Introduce el código asignado por tu profesora. No escribas tu nombre.</p><label for="student">Código</label><input id="student" maxlength="32" value="${E(s.code)}" autocomplete="off"><button class="primary" onclick="identitySave()">Guardar</button><p id="idmsg" role="alert"></p>`}function identitySave(){if(demoMode)return;let v=document.getElementById('student').value.trim();if(v.toUpperCase()==='PROFE'){startReview();return;}if(reviewer){s=studentSnapshot;reviewer=false;studentSnapshot=null;try{sessionStorage.removeItem(teacherViewKey);}catch{}}if(!/^[\p{L}\p{N}_-]{1,32}$/u.test(v)){document.getElementById('idmsg').textContent='Usa letras, números, guiones o guiones bajos.';return}if(s.code!==v){
+function identity(){return `<h2>Tu código personal</h2><p>Introduce el código asignado por tu profesora. No escribas tu nombre.</p><label for="student">Código</label><input id="student" maxlength="32" value="${E(s.code)}" autocomplete="off"><button class="primary" onclick="identitySave()">Guardar</button><p id="idmsg" role="alert"></p>`}function identitySave(){if(demoMode)return;let v=document.getElementById('student').value.trim();if(reviewer){s=studentSnapshot;reviewer=false;studentSnapshot=null;try{sessionStorage.removeItem(teacherViewKey);}catch{}}if(!/^[\p{L}\p{N}_-]{1,32}$/u.test(v)){document.getElementById('idmsg').textContent='Usa letras, números, guiones o guiones bajos.';return}if(s.code!==v){
    if(s.code&&!confirm('Vas a cambiar de recorrido. ¿Continuar?'))return;
    save();
    s=loadProfile(v)||{records:{},settings:{...s.settings}};
@@ -440,7 +438,7 @@ function render(){apply();
  document.body.classList.toggle('vista-ensayo',demoMode);
  const teacherLink=document.querySelector('.teacher-link');
  if(teacherLink){
-   if(reviewer)teacherLink.setAttribute('aria-current','page');
+   if(reviewer||view==='teacher-access')teacherLink.setAttribute('aria-current','page');
    else teacherLink.removeAttribute('aria-current');
  }
  const currentView=/^s\d$/.test(view)?'home':view;
@@ -449,7 +447,7 @@ function render(){apply();
    button.classList.toggle('active',selected);
    if(selected)button.setAttribute('aria-current','page');
    else button.removeAttribute('aria-current');
- });main.innerHTML=view==='teacher'?teacherPanel():view==='home'?home():view==='identity'?identity():view==='access'?access():view==='book'?book():view==='expressions'?expressionLibrary():mission(+view[1]);
+ });main.innerHTML=view==='teacher-access'?teacherAccess():view==='teacher'?teacherPanel():view==='home'?home():view==='identity'?identity():view==='access'?access():view==='book'?book():view==='expressions'?expressionLibrary():mission(+view[1]);
  if(demoMode)main.innerHTML='<aside class="notice ensayo-aviso"><p><strong>Vista de alumna · Ensayo</strong> · Las respuestas se conservan mientras sigas en este ensayo.</p><button type="button" onclick="returnToTeacher()">Volver al Panel docente</button></aside>'+main.innerHTML;
  save()}setInterval(()=>{tick();if(active!==null){let el=document.getElementById('clock');if(el)el.textContent=liveTime(active);save()}},1000);document.addEventListener('visibilitychange',()=>{tick();hidden=document.hidden;if(active!==null&&!reviewer&&!R(active).sealed){if(hidden)R(active).exits++;event(hidden?'Pestaña oculta':'Pestaña visible');let el=document.getElementById('exits');if(el)el.textContent=R(active).exits}});window.addEventListener('pagehide',()=>{tick();save()});document.addEventListener('click',e=>{let el=e.target.closest('button,summary');if(el)event('Clic: '+el.textContent.trim().slice(0,100))},true);render();
 
@@ -474,7 +472,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(typeof searchIndex!=='undefined'){
    searchIndex.unshift(...titles.map((title,i)=>[title,'El hilo de los dioses · Sesión '+(i+1),'#sesion-'+(i+1)]));
  }
- if(rememberedTeacherPath()!==null&&!reviewer&&location.hash!=='#docente')startReview();
+ try{sessionStorage.removeItem(teacherViewKey);}catch{}
  openSearchSession();
 });
 const pdfSectionNames=['Recupera y comprueba','Lengua en acción','Producción','Oráculo','Revisión y reflexión','Obra final','IA integrada'];
