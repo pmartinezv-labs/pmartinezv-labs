@@ -400,3 +400,23 @@ header nav a { padding-block: .35rem; }
   .home-header .search-panel { grid-row: 3; }
   .home-header .reading-panel { inset-inline: 0 auto; }
 }
+
+/* Separa el acento de los títulos del color del hilo. */
+:root{--titulo-acento:#862a33}
+:root[data-theme="oscuro"]{--titulo-acento:#f1d49a}
+:root[data-theme="oscuro"] .home :is(.banner-title,.portadilla,#portada) h1 em,
+:root[data-theme="oscuro"] .hilo.home .hero h1 em,
+:root[data-theme="oscuro"] .home #texto h3,
+:root[data-theme="oscuro"] .home #lista .atlas .destino h3,
+:root[data-theme="oscuro"] .home #mitologia>summary{color:var(--titulo-acento)}
+.home :is(.welcome,.portadilla,#portada,.atlas-banner) h1,.home .atlas-intro h2{text-wrap:balance}
+.home :is(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.home .course-route a{border-inline-end:3px double #fff4}
+.home .course-route a:focus-visible{outline-offset:5px}
+.home.primero .tomo{padding:.75rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface);box-shadow:0 3px 0 color-mix(in srgb,var(--thread) 16%,transparent)}
+.home.primero .tomo h2{border-radius:.5rem;margin:.5rem 0 .35rem;padding:.57rem .55rem;min-height:3.75rem}
+.home.primero .tomo>ul{border:0;padding:0 .2rem;background:transparent}
+.home.primero .tomo>ul>li{padding:.58rem .1rem}
+.home.primero .tomo .ilustracion{max-height:10.1rem;object-fit:contain}
+.home.primero .estante{align-items:start}
+@media(max-width:560px){.home.primero .tomo .ilustracion{max-height:8.5rem}.home.primero .tomo h2{min-height:0}}

@@ -106,7 +106,12 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo .expression-grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}.hilo .expression-card{margin:0}.hilo .expression-card[hidden]{display:none}
 .hilo .expression-card .card-art{margin-top:.65rem}.hilo .privacy-note{font-size:.88em;color:var(--muted);margin:1rem 0}
 @media(max-width:450px){.hilo .mission-row{grid-template-columns:2.45rem minmax(0,1fr);gap:.45rem}.hilo .mission-row .card-art{width:2.45rem;height:2.45rem}.hilo .mission-row :is(button,.phase){grid-column:2;justify-self:start;text-align:start}.hilo .work-time{top:0}}
-.hilo .ensayo-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .8rem}.hilo .ensayo-aviso p{margin:0}.hilo .ensayo-sesion{margin-inline-start:.6rem}.hilo.vista-ensayo .project-nav button[onclick="go('identity')"]{display:none}</style></head><body class="hilo home"><a class="skip" href="#main">Saltar al contenido</a><header>
+.hilo .ensayo-aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .8rem}.hilo .ensayo-aviso p{margin:0}.hilo .ensayo-sesion{margin-inline-start:.6rem}.hilo.vista-ensayo .project-nav button[onclick="go('identity')"]{display:none}</style><style>.hilo.home .mission-hero{position:relative;padding-inline-start:.85rem}
+.hilo.home .mission-hero::before{content:"";position:absolute;inset:.3rem auto .7rem 0;width:2px;background:var(--thread);border-radius:2px}
+.hilo.home .mission-row,.hilo.home .next-mission,.hilo.home .progreso-panel{border-radius:.8rem}
+:root[data-theme="oscuro"] .hilo.home .card h3 small,
+:root[data-theme="oscuro"] .hilo.home .tag-extra{color:var(--titulo-acento)}
+</style></head><body class="hilo home"><a class="skip" href="#main">Saltar al contenido</a><header>
 <div class="head-inner">
 <a class="brand" href="index.html">La magia de las palabras</a>
 <div class="search-panel" role="search" aria-label="Buscar en la web">
