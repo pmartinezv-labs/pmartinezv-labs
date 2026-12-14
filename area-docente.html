@@ -43,7 +43,7 @@ const acceso = document.getElementById('acceso-docente');
 const proyectos = document.getElementById('proyectos-docentes');
 const codigo = document.getElementById('codigo-docente');
 const aviso = document.getElementById('aviso-docente');
-const permisoDocente = 'magia-revision-docente';
+const permisoDocente = 'magia-revision-docente-v2';
 
 function mostrarVista(abierta) {
   acceso.hidden = abierta;
@@ -54,7 +54,7 @@ try { mostrarVista(sessionStorage.getItem(permisoDocente) === 'si'); } catch {}
 
 acceso.addEventListener('submit', event => {
   event.preventDefault();
-  const correcto = codigo.value.trim().toUpperCase() === 'PROFE';
+  const correcto = codigo.value.trim().toUpperCase() === 'BRUMA-47-TELAR-COBRE';
   codigo.value = '';
   if (!correcto) {
     aviso.textContent = 'El código no coincide.';

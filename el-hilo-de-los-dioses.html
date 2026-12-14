@@ -208,7 +208,7 @@ function openTeacher(event){
 }
 function startReview(){
  let permitted=false;
- try{permitted=sessionStorage.getItem('magia-revision-docente')==='si';}catch{}
+ try{permitted=sessionStorage.getItem('magia-revision-docente-v2')==='si';}catch{}
  if(!permitted){go('teacher-access');return;}
  if(reviewer){go('teacher');return;}
  tick();save();studentSnapshot=s;
