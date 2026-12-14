@@ -1044,9 +1044,15 @@ body[data-panel="4"] #portada #motion{margin:0;min-height:44px}
 .home .atlas-banner,.home .lectura-resumen{border-radius:.85rem}
 :root[data-theme="oscuro"] .home .atlas-intro .marca{color:var(--titulo-acento)}
 body[data-panel="4"] .atlas-banner{border-inline-start:3px solid var(--thread)}
-</style></head>
+</style><style>
+.inicio-web{display:inline-flex;align-items:center;justify-content:center;gap:.32rem;min-block-size:44px;padding-inline:.6rem;border:1px solid var(--line);border-radius:.5rem;color:var(--ink);background:var(--surface);font:650 .9rem/1.1 var(--home-sans,system-ui,sans-serif);text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.inicio-web svg{width:1rem;height:1rem;color:var(--red)}
+.inicio-web:hover{border-color:var(--red);text-decoration:underline;text-underline-offset:.2em}
+.inicio-web:focus-visible{outline:2px solid var(--focus,var(--red));outline-offset:3px}
+footer .footer-links{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap}
+.home .mitos-inicio-links{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem}</style></head>
 <body class="home" id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="home-header"><div class="wrap home-bar"><a class="brand" href="#inicio">La magia de las palabras</a><a class="inicioCurso" href="1-eso.html#temas-4">← Inicio de 1.º de ESO</a><button id="miRuta"><i aria-hidden="true"></i>Mi progreso de lectura <span></span></button><div class="reading-tools" data-reading-tools hidden></div></div></header>
+<header class="home-header"><div class="wrap home-bar"><nav class="mitos-inicio-links" aria-label="Navegación principal"><a class="brand" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><a class="inicio-web" href="index.html#inicio"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7M5.5 10v10h13V10M10 20v-6h4v6"/></svg><span>Inicio</span></a><a class="inicioCurso" href="1-eso.html#mitologia">← Mitología</a></nav><button id="miRuta"><i aria-hidden="true"></i>Mi progreso de lectura <span></span></button><div class="reading-tools" data-reading-tools hidden></div></div></header>
 <main id="contenido" class="wrap">
 <section id="portada"><div><a class="rubrica" href="1-eso.html#temas-4">1.º ESO · Lectura · Mitología</a>
 <h1>Mitos <em>griegos</em></h1><p>¿Quién robó el fuego a los dioses? Sigue el hilo que une a los personajes de estos dieciocho relatos.</p><button id="motion">Pausar animaciones</button></div>
@@ -1054,7 +1060,7 @@ body[data-panel="4"] .atlas-banner{border-inline-start:3px solid var(--thread)}
 <nav id="indice" aria-label="Explorar mitos"><button>Personajes</button><button>Relatos</button><button>Genealogía</button><button>Glosario</button><button>Mapa</button><button>Expresiones</button><a class="hilo-tab" href="el-hilo-de-los-dioses.html">El hilo de los dioses</a></nav>
 <div class="fila"><input type="search" id="buscarMito" aria-label="Buscar" placeholder="Buscar por nombre o símbolo…"><select id="grupo" aria-label="Grupo"></select><select id="tema" aria-label="Tema"></select></div>
 <div id="cuenta" role="status" class="marca"></div><div id="lista"></div>
-</main><footer><div class="wrap"><a href="1-eso.html#temas-4">← Mitología</a><a href="#inicio">Volver arriba ↑</a></div></footer>
+</main><footer><div class="wrap"><nav class="footer-links" aria-label="Navegación al pie"><a href="index.html#inicio">Inicio de la web</a><a href="1-eso.html#mitologia">← Mitología</a><a href="#inicio">Subir al principio ↑</a></nav></div></footer>
 <dialog aria-labelledby="nombre"><div class="acciones"><button id="atras" hidden>Volver</button><button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4L6 12L14 20M6 12H21" stroke="currentColor" fill="none" stroke-width="2.4"/></svg></button><button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4L18 12L10 20M3 12H18" stroke="currentColor" fill="none" stroke-width="2.4"/></svg></button><button id="audio">Escuchar</button><button id="cerrar">Cerrar ×</button></div><article id="texto"></article></dialog>
 <script>const root = document.documentElement;
 const storageKey = 'magia-palabras-lectura';
@@ -1589,7 +1595,7 @@ function openSection(index){
 }
 sectionBack.onclick=()=>openSection(mode===7?5:mode-1);
 sectionNext.onclick=()=>openSection(mode===5?7:mode+1);
-sectionSelect.onchange=()=>{const i=Number(sectionSelect.value);if(i===6){switchTo(7);window.scrollTo(0,0)}else openSection(i)};
+sectionSelect.onchange=()=>{const i=Number(sectionSelect.value);openSection(i===6?7:i)};
 function updateSections(){
  sectionSelect.value=String(mode===7?6:mode);
  sectionBack.disabled=mode===0;
