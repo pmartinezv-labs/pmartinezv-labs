@@ -1,0 +1,43 @@
+/* Cabeceras comunes de La magia de las palabras */
+.site-header{--cab-borde:var(--line,#cbbdaf);--cab-fondo:var(--header-surface,var(--surface,#fffbf5));--cab-tinta:var(--ink,#24395a);--cab-hilo:var(--thread,var(--red,#862a33));--cab-control:var(--control-surface,var(--surface,#fffbf5))}
+body .site-header{background:var(--cab-fondo);color:var(--cab-tinta);border-bottom:1px solid var(--cab-borde)}
+.site-header :is(.inicio-web,.section-link,.inicioCurso,.theme-toggle,[data-reading-tools] summary){min-block-size:44px;display:inline-flex;align-items:center;gap:.35rem;padding:.36rem .62rem;border:1px solid var(--cab-borde);border-radius:.5rem;background:var(--cab-control);color:var(--cab-tinta);font:650 .9rem/1.2 var(--home-sans,system-ui,sans-serif);text-decoration:none;box-sizing:border-box}
+.site-header [data-reading-tools] summary::before{content:"▸";color:var(--cab-hilo)}
+.site-header [data-reading-tools] details[open]>summary::before{content:"▾"}
+.site-header [data-reading-tools]>details{margin:0;padding:0;border:0}
+.site-header .inicio-web{white-space:nowrap}
+.site-header .inicio-web svg{display:block;width:16px;height:16px;flex:0 0 16px;color:var(--cab-hilo)}
+.site-header :is(.inicio-web,.section-link,.inicioCurso,.theme-toggle,[data-reading-tools] summary):hover{border-color:var(--cab-hilo);text-decoration:underline;text-underline-offset:.2em}
+.site-header :is(.brand,button,a,summary,input):focus-visible{outline:2px solid var(--focus,var(--cab-hilo));outline-offset:3px}
+.site-header .brand{color:var(--cab-tinta);line-height:1.18}
+.site-header .search-panel{min-width:0}
+.site-header .search-panel input{min-block-size:44px}
+.home-header.site-header .home-bar{gap:.5rem .85rem;padding-block:.62rem}
+.home-header.site-header .home-bar nav{gap:.35rem .55rem;align-items:center}
+.home-header.site-header nav .brand{min-width:0;min-block-size:44px;font-size:clamp(1rem,1.8vw,1.2rem)}
+.home-header.site-header nav .brand::before{flex-basis:1.28rem;inline-size:1.28rem;block-size:1.28rem}
+.home-header.site-header .reading-tools{gap:.35rem}
+.home-header.site-header .reading-tools>details[open]{position:relative}
+.home-header.site-header .reading-panel,.course-header.site-header .reading-panel{inset:calc(100% + .35rem) 0 auto auto}
+.course-header.site-header .wrap{padding-block:.65rem;gap:.45rem 1rem}
+.course-header.site-header nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.course-header.site-header .reading-tools{position:relative;inset:auto;gap:.4rem}
+.course-header.site-header .reading-tools>details{position:relative}
+.hilo.home .site-header .project-brand .inicio-web{background:var(--cab-control);border-color:var(--cab-borde);color:var(--cab-tinta)}
+.hilo.home .site-header .project-nav{border-top:1px solid color-mix(in srgb,var(--cab-borde) 65%,transparent);padding-top:.3rem}
+.hilo.home .site-header .reading-tools details{position:relative}
+.mitos-cabecera.site-header .mitos-inicio-links{display:flex;align-items:center;gap:.35rem .55rem}
+.mitos-cabecera.site-header .home-bar{display:flex;flex-wrap:wrap}
+.mitos-cabecera.site-header #miRuta{min-block-size:44px}
+@media(max-width:700px){
+ .home-header.site-header .home-bar{display:grid;grid-template-columns:minmax(0,1fr)}
+ .home-header.site-header .home-bar>nav,.home-header.site-header .home-bar>.reading-tools,.home-header.site-header .home-bar>.search-panel{grid-area:auto;min-width:0;justify-content:flex-start}
+ .home-header.site-header .reading-tools{justify-content:flex-start}
+ .home-header.site-header .reading-panel,.course-header.site-header .reading-panel{inset:calc(100% + .35rem) auto auto 0}
+ .mitos-cabecera.site-header .home-bar{display:flex}
+ .course-header.site-header .brand{flex:1 0 100%}
+}
+@media(max-width:420px){.site-header :is(.inicio-web,.section-link,.inicioCurso,.theme-toggle,[data-reading-tools] summary){padding-inline:.43rem}.hilo.home .site-header .project-nav{gap:.26rem}}
+@media print{.site-header{display:none!important}}
+.mitos-cabecera.site-header nav .brand{display:inline-flex;align-items:center}
+@media(max-width:450px){.mitos-cabecera.site-header .mitos-inicio-links{flex-wrap:wrap}.mitos-cabecera.site-header nav .brand{flex:1 0 100%}}
