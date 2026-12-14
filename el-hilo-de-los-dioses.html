@@ -153,41 +153,81 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 @media(max-width:580px){.hilo.home .proyecto-portada{grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:.45rem}.hilo.home .proyecto-portada h1{font-size:clamp(1.55rem,6vw,2.1rem)}}
 </style><script src="revision-docente.js?v=1"></script><style>
 .hilo .mission-thread{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.25rem);
- list-style:none;padding:0;margin:1rem 0 1.6rem;
+ --map-gap:clamp(.65rem,2vw,1.35rem);
+ --map-join:color-mix(in srgb,var(--red) 73%,var(--line));
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--map-gap);
+ list-style:none;padding:var(--map-gap);margin:1rem 0 1.6rem;
+ border:1px solid var(--line);border-radius:1rem;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(33.333% - 1px),color-mix(in srgb,var(--line) 55%,transparent) 33.333%,transparent calc(33.333% + 1px)),var(--paper);
 }
 .hilo .mission-thread .mission-row{
  position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;
- align-items:start;gap:.45rem;min-width:0;padding:clamp(.55rem,1.5vw,1rem);text-align:center;
- border:1px solid var(--line);border-radius:1rem;
- background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--red) 8%,transparent),transparent 72%),var(--surface);
+ align-items:start;gap:.45rem;min-width:0;padding:clamp(.5rem,1.25vw,.85rem);text-align:center;
+ border:1px solid var(--line);border-radius:.7rem;
+ background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--red) 9%,transparent),transparent 72%),var(--surface);
+ box-shadow:0 3px 0 color-mix(in srgb,var(--line) 65%,transparent);
 }
 .hilo .mission-thread .mission-row::before{
- content:"";position:absolute;inset-inline-start:100%;inset-block-start:3.25rem;
- width:clamp(.65rem,2vw,1.25rem);border-top:2px solid var(--red);opacity:.65;pointer-events:none;
+ content:"";position:absolute;inset-inline-start:100%;inset-block-start:50%;
+ width:calc(var(--map-gap) + 2px);border-top:2px solid var(--map-join);pointer-events:none;
 }
-.hilo .mission-thread .mission-row:nth-child(3n)::before{display:none}
+.hilo .mission-thread .mission-row:last-child::before{display:none}
+.hilo .mission-thread .mission-row[data-estado=cerrada]::before{border-style:dashed}
+.hilo .mission-thread .mission-row:nth-child(4){grid-area:2/3}
+.hilo .mission-thread .mission-row:nth-child(5){grid-area:2/2}
+.hilo .mission-thread .mission-row:nth-child(6){grid-area:2/1}
+.hilo .mission-thread .mission-row:is(:nth-child(4),:nth-child(5))::before{inset-inline-start:auto;inset-inline-end:100%}
+.hilo .mission-thread .mission-row:is(:nth-child(3),:nth-child(6))::before{
+ inset-inline-start:50%;inset-block-start:100%;width:0;height:calc(var(--map-gap) + 2px);
+ border-top:0;border-inline-start:2px solid var(--map-join)
+}
 .hilo .mission-thread .mission-picture{
- width:min(100%,8.1rem);aspect-ratio:1;justify-self:center;display:grid;place-items:center;
+ position:relative;width:min(100%,9.25rem);aspect-ratio:1.28;justify-self:center;display:grid;place-items:center;isolation:isolate;
 }
-.hilo .mission-thread .mission-row .card-art{width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0}
+.hilo .mission-picture::before,.hilo .mission-picture::after{
+ content:"";position:absolute;inset:auto 10% 12%;height:28%;z-index:-1;
+ background:color-mix(in srgb,var(--line) 44%,var(--surface));border:1px solid var(--line);
+ border-radius:.3rem;transform:skewX(-19deg) rotate(-5deg);
+ box-shadow:0 3px 0 color-mix(in srgb,var(--line) 65%,transparent);
+}
+.hilo .mission-picture::after{inset-inline:21% 4%;transform:skewX(14deg) rotate(6deg);z-index:-2}
+.hilo .mission-thread .mission-row .card-art{width:85%;height:auto;aspect-ratio:1;object-fit:contain;margin:0;transform-origin:center 85%}
+.hilo .mission-pin{position:absolute;inset:.08rem auto auto 0;z-index:1;display:grid;place-items:center;width:1.65rem;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-weight:750;font-size:.81rem}
 .hilo .mission-label{min-width:0;overflow-wrap:anywhere;line-height:1.28}
 .hilo .mission-label strong{font:650 clamp(1.05rem,2.25vw,1.45rem)/1.16 var(--home-serif,Georgia,serif);margin:.2rem 0}
 .hilo .mission-status{display:inline-block;margin-top:.2rem;color:var(--muted);font-size:.87em}
 .hilo .mission-thread .mission-row[data-estado=disponible]{border-color:var(--red)}
 .hilo .mission-row[data-estado=disponible] .mission-status{font-weight:650;color:var(--ink)}
 .hilo .mission-thread button{min-height:44px;justify-self:center;padding-inline:.55rem;white-space:normal}
-.hilo .mission-thread button::after{content:"";position:absolute;inset:0;border-radius:1rem}
+.hilo .mission-thread button::after{content:"";position:absolute;inset:0;border-radius:.7rem}
 .hilo .mission-thread .mission-row:focus-within{outline:2px solid currentColor;outline-offset:3px}
-.hilo .mission-thread .mission-row:has(button:hover){border-color:var(--red);box-shadow:0 3px 0 color-mix(in srgb,var(--red) 24%,transparent)}
+@media(min-width:681px) and (prefers-reduced-motion:no-preference){
+ .hilo .mission-row:nth-child(3n+2){--paper-entry:-8deg}
+ .hilo .mission-row:nth-child(3n){--paper-entry:8deg}
+}
 @media(max-width:680px){
  .hilo .mission-thread{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hilo .mission-thread .mission-row:nth-child(n)::before{display:none}
- .hilo .mission-thread .mission-row:nth-child(odd):not(:last-child)::before{display:block}
+ .hilo .mission-thread .mission-row:nth-child(n){grid-area:auto}
+ .hilo .mission-thread .mission-row:nth-child(3){grid-area:2/2}
+ .hilo .mission-thread .mission-row:nth-child(4){grid-area:2/1}
+ .hilo .mission-thread .mission-row:nth-child(7){grid-area:4/2}
+ .hilo .mission-thread .mission-row:nth-child(8){grid-area:4/1}
+ .hilo .mission-thread .mission-row:nth-child(n)::before{inset:50% auto auto 100%;width:calc(var(--map-gap) + 2px);height:0;border:0;border-top:2px solid var(--map-join)}
+ .hilo .mission-thread .mission-row:is(:nth-child(3),:nth-child(7))::before{inset-inline: auto 100%}
+ .hilo .mission-thread .mission-row:nth-child(even)::before{inset:100% auto auto 50%;width:0;height:calc(var(--map-gap) + 2px);border:0;border-inline-start:2px solid var(--map-join)}
 }
-@media(max-width:350px){
+@media(max-width:365px){
  .hilo .mission-thread{grid-template-columns:minmax(0,1fr)}
- .hilo .mission-thread .mission-row:nth-child(n)::before{display:none}
+ .hilo .mission-thread .mission-row:nth-child(n){grid-area:auto}
+ .hilo .mission-thread .mission-row:nth-child(n)::before{inset:100% auto auto 50%;width:0;height:calc(var(--map-gap) + 2px);border:0;border-inline-start:2px solid var(--map-join)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hilo .mission-thread .card-art{transition:transform .28s ease}
+ .hilo .mission-thread .mission-row:is(:focus-within,:has(button:hover)) .card-art{transform:translateY(-.3rem) rotate(var(--paper-entry,-4deg))}
+ .hilo .mission-thread [data-recien-abierta] .card-art{animation:desplegar-escena .65s cubic-bezier(.15,.74,.3,1) .18s both}
+ .hilo .mission-thread .mission-row:has(+ [data-recien-abierta])::before{animation:avanzar-hilo .35s ease-out both}
+ @keyframes desplegar-escena{from{transform:perspective(240px) rotateX(47deg) rotate(var(--paper-entry,-4deg));opacity:.58}to{transform:none;opacity:1}}
+ @keyframes avanzar-hilo{from{opacity:0;scale:.25}to{opacity:1;scale:1}}
 }
 .hilo .next-mission-feature{display:grid;grid-template-columns:clamp(3.2rem,9vw,6rem) minmax(0,1fr) auto}
 .hilo .next-mission-feature .card-art{width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0}
@@ -346,7 +386,7 @@ let newlyOpenedMission=null;
 function missionStarted(record){
  return !!record&&(record.attempts>0||record.reading!==undefined||record.myth!==undefined||record.events?.some(([time,label])=>label.startsWith('Entrada en misión')));
 }
-function missionList(route=null){
+function missionList(route=null,highlight=null){
  const isReview=route!==null||reviewer;
  return '<ol class="mission-list mission-thread">'+titles.map((title,i)=>{
    const record=isReview?null:s.records[i], available=isReview||allowed(i);
@@ -356,19 +396,20 @@ function missionList(route=null){
    const command=route!==null?'openTeacherSession('+route+','+i+')':"go('s"+i+"')";
    const status=record?.sealed?'entregada':available?'disponible':'cerrada';
    const mark=isReview?'→':record?.sealed?'✓':available?'›':'·';
-   return '<li class="mission-row" data-estado="'+status+'"><div class="mission-picture">'+paperArt(sessionsArt[i])+'</div>'+
+   return '<li class="mission-row" data-estado="'+status+'"'+(highlight===i?' data-recien-abierta':'')+'><div class="mission-picture"><span aria-hidden="true" class="mission-pin">'+(i+1)+'</span>'+paperArt(sessionsArt[i])+'</div>'+
     '<div class="mission-label"><small>Sesión '+(i+1)+'</small><strong>'+E(title)+'</strong><span class="mission-status"><span aria-hidden="true">'+mark+'</span> '+state+'</span></div>'+
     (available?'<button type="button" aria-label="'+label+' · '+E(title)+'" onclick="'+command+'">'+label+'</button>':'')+'</li>';
  }).join('')+'</ol>';
 }
 function home(){
  const n=entregadas();
+ const highlight=!reviewer&&!demoMode&&newlyOpenedMission===nextMission()?newlyOpenedMission:null;
  return '<section class="proyecto-portada"><div><h1>El hilo de <em>los dioses</em></h1><p>Elige tu mito y un itinerario para crear tu propia obra.</p></div><div>'+art()+'</div></section>'+
  (reviewer?'<p class="notice">Itinerario en consulta · '+E(path()[1])+' <button onclick="stopReview()">Salir de la vista docente</button></p>':resumeCard())+
  (reviewer||R(0).unlocked&&s.path===undefined?'<h2 id="itinerarios-hilo" tabindex="-1">Elige tu itinerario</h2><div class="grid">'+paths.map((route,i)=>
   '<article class="card" style="--card-border:'+pathColors[i]+'">'+paperArt(pathsArt[i])+'<h3>'+E(route[1])+'</h3><p>Producto final · '+E(route[2])+'</p><button id="review-path-'+i+'" '+(reviewer?'aria-pressed="'+(s.path===i)+'" ':'')+'onclick="pickPath('+i+')">Elegir '+E(route[0])+'</button></article>'
  ).join('')+'</div>':'')+
- '<h2 id="misiones-hilo">Las nueve misiones</h2>'+(!reviewer?progressMarkup(n):'')+missionList()+'<p class="privacy-note">Las respuestas y el progreso se guardan en este navegador. En un dispositivo compartido, utiliza tu propio perfil. Entrega los PDF en Classroom.</p>';
+ '<h2 id="misiones-hilo">Mapa de las nueve misiones</h2>'+(!reviewer?progressMarkup(n):'')+missionList(null,highlight)+'<p class="privacy-note">Las respuestas y el progreso se guardan en este navegador. En un dispositivo compartido, utiliza tu propio perfil. Entrega los PDF en Classroom.</p>';
 }
 const expressionList=[["Abrir la caja de Pandora","Hacer algo que desencadena problemas difíciles de controlar. Pandora abre la caja de la que salen los males.","Al publicar aquel rumor, abrió la caja de Pandora.","Referencia mitológica",4],["El hilo de Ariadna","Pista que permite orientarse en una cuestión complicada. Ariadna entrega a Teseo un hilo de seda para encontrar la salida.","Una fecha escrita a lápiz fue el hilo de Ariadna que nos permitió ordenar las cartas.","Referencia mitológica",9],["Un caballo de Troya","Algo de apariencia inofensiva que oculta un peligro. Los troyanos introducen en su ciudad al enemigo sin saberlo.","La oferta gratuita resultó ser un caballo de Troya. Al aceptarla, nos suscribimos a un servicio de pago.","Referencia mitológica",18],["Tener el toque de Midas","Lograr que casi todo lo que se emprende produzca beneficios. El relato muestra también la parte terrible de ese poder.","Esa editora tiene el toque de Midas. Cada novela que publica acaba entre las más vendidas.","Referencia mitológica",15],["Una tarea hercúlea","Trabajo que requiere un esfuerzo extraordinario. El adjetivo remite a la fuerza de Hércules.","Clasificar los diez mil libros de la biblioteca fue una tarea hercúlea.","Referencia mitológica",7],["Quedarse de piedra","Quedarse inmóvil o sin palabras por la sorpresa. La mirada de Medusa permite imaginarlo literalmente.","Me quedé de piedra cuando anunciaron mi nombre.","En sentido figurado",16],["Dormirse en los laureles","Dejar de esforzarse por confiar demasiado en los éxitos pasados. El laurel se utilizaba para coronar a los vencedores.","Ganamos la primera ronda, pero aún no podemos dormirnos en los laureles.","En sentido figurado",6],["Armarse la de Troya","Producirse un alboroto o un enfrentamiento de grandes proporciones.","Cuando se supo que habían cambiado las reglas a mitad del partido, se armó la de Troya.","Referencia mitológica",18],["Ser un adonis","Se dice de un hombre joven de gran belleza. Adonis pertenece a otra historia de la tradición clásica. Compara esta expresión con la descripción de la belleza de Europa.","En sus cartas, mi abuela describía a su novio como un auténtico Adonis.","Ampliación cultural",8],["El talón de Aquiles","El punto débil de alguien o algo aparentemente fuerte. Aquiles pertenece a otra historia. Puedes comparar su vulnerabilidad con la de la hidra.","La ortografía era mi talón de Aquiles, así que empecé a revisar cada borrador.","Ampliación cultural",7],["Un trabajo de Sísifo","Tarea agotadora que vuelve a empezar una y otra vez sin llegar a completarse. Sísifo es otro personaje mítico. Relaciona la expresión con el tormento que se repite en el Cáucaso.","Recoger las hojas del patio en pleno vendaval parecía un trabajo de Sísifo.","Ampliación cultural",3],["Una odisea","Sucesión de peripecias y dificultades. La expresión alude al viaje de Ulises de regreso a casa, narrado en la Odisea, posterior al episodio del caballo.","Llegar a la excursión con tres transbordos y una avería fue toda una odisea.","Ampliación cultural",18],["Cantos de sirena","Promesas o propuestas atractivas que pueden conducir a un engaño. El episodio de las sirenas pertenece a la Odisea. Compara el efecto de su canto con el de Orfeo.","No te dejes llevar por los cantos de sirena de la publicidad.","Ampliación cultural",17],["Perder el hilo","Dejar de seguir el desarrollo de una conversación o explicación. El hilo de Teseo ofrece una imagen para recordar el sentido figurado.","Me distraje un momento y perdí el hilo de la explicación.","En sentido figurado",9],["Estar entre la espada y la pared","Encontrarse ante alternativas difíciles. Deucalión y Pirra creen que han de elegir entre desobedecer a Temis y faltar al respeto a los difuntos.","Me pusieron entre la espada y la pared cuando me pidieron que eligiera a uno de mis dos amigos.","En sentido figurado",5],["Poner el grito en el cielo","Protestar con gran indignación. Piensa en la reacción de Zeus cuando descubre el engaño del reparto.","Los vecinos pusieron el grito en el cielo al conocer el cierre de la biblioteca.","En sentido figurado",3],["Mover cielo y tierra","Hacer todo lo posible para conseguir algo. Orfeo llega hasta el reino de los muertos para recuperar a Eurídice.","Movimos cielo y tierra para encontrar al dueño del perro.","En sentido figurado",17],["Ir sobre ruedas","Desarrollarse sin dificultades. ¿En qué momento deja de ir sobre ruedas el plan de Dédalo?","El ensayo fue sobre ruedas hasta que se apagaron las luces.","En sentido figurado",10]];
 function nextMission(){
