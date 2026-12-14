@@ -1,4 +1,5 @@
 const searchIndex = [
+  ["Literatura", "1.º de ESO", "1-eso.html#temas-5"],
   ["El hilo de los dioses", "Lectura · 1.º de ESO", "el-hilo-de-los-dioses.html"],
   [
     "1.º de Bachillerato",
