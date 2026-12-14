@@ -172,7 +172,7 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
  width:calc(var(--map-gap) + 2px);border-top:2px solid var(--map-join);pointer-events:none;
 }
 .hilo .mission-thread .mission-row:last-child::before{display:none}
-.hilo .mission-thread .mission-row[data-estado=cerrada]::before{border-style:dashed}
+
 .hilo .mission-thread .mission-row:nth-child(4){grid-area:2/3}
 .hilo .mission-thread .mission-row:nth-child(5){grid-area:2/2}
 .hilo .mission-thread .mission-row:nth-child(6){grid-area:2/1}
@@ -258,7 +258,7 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo .mission-thread .mission-row{border:1px solid transparent;box-shadow:none;background:transparent}
 .hilo .mission-thread .mission-row[data-estado=disponible]{border-color:color-mix(in srgb,var(--red) 60%,var(--line));background:color-mix(in srgb,var(--surface) 74%,transparent)}
 .hilo .mission-thread .mission-row:not([data-estado=entregada]):not(:has(+[data-recien-abierta]))::before{
- border-color:color-mix(in srgb,var(--red) 36%,var(--line));border-style:dashed;
+ border-color:color-mix(in srgb,var(--red) 36%,var(--line));
 }
 .hilo .mission-thread .mission-picture{width:min(100%,10rem);perspective:480px}
 .hilo .mission-picture::before,.hilo .mission-picture::after{
