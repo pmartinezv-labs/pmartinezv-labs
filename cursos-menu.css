@@ -1,0 +1,16 @@
+.site-header .course-menu{position:relative;display:inline-block;margin:0;padding:0;border:0;background:none;color:var(--ink,#213248);font:inherit;text-align:start}
+.site-header .course-menu summary{cursor:pointer;list-style:none}
+.site-header .course-menu summary::-webkit-details-marker{display:none}
+.site-header .course-menu>summary{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.42rem .8rem;border:1px solid var(--red,#842737);border-radius:.58rem;background:var(--surface,var(--white,#fffaf1));color:var(--ink,#213248);font:inherit;font-weight:650;white-space:nowrap}
+.site-header .course-menu summary::after{content:"";display:inline-block;width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 .2rem .18rem auto}
+.site-header .course-menu[open]>summary::after,.site-header .course-menu-group[open]>summary::after{transform:rotate(225deg);margin-bottom:-.24rem}
+.site-header .course-menu-panel{position:absolute;z-index:200;inset-block-start:calc(100% + .45rem);inset-inline-start:0;width:min(19rem,calc(100vw - 2rem));max-height:min(65vh,28rem);overflow:auto;overscroll-behavior:contain;padding:.5rem;border:1px solid var(--line,#cfbea2);border-radius:.72rem;background:var(--surface,var(--white,#fffaf1));box-shadow:0 .65rem 1.5rem #18111a40}
+.site-header .course-menu-group{margin:0;padding:0;border:0;background:transparent}
+.site-header .course-menu-panel a,.site-header .course-menu-group>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.38rem .55rem;border:0;border-radius:.35rem;color:inherit;background:transparent;font:inherit;white-space:normal;text-decoration:none}
+.site-header .course-menu-group>summary{font-weight:650;border-top:1px solid var(--line,#cfbea2)}
+.site-header .course-menu-panel ul{display:block;list-style:none;margin:0;padding:0 0 .25rem .55rem}
+.site-header .course-menu-panel li{display:block;margin:0}
+.site-header .course-menu-panel .course-menu-sub{margin-inline-start:.55rem}
+.site-header .course-menu-panel a:hover{color:var(--red,#842737);text-decoration:underline}
+.site-header .course-menu :is(summary,a):focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(max-width:850px){.site-header .course-menu-panel{position:fixed;inset-inline:1rem;width:auto;inset-block-start:var(--course-menu-top,5rem);max-height:calc(100dvh - var(--course-menu-top,5rem) - 1rem)}}
