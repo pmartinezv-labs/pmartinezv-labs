@@ -42,7 +42,8 @@ body .topic-groups section>p{font-style:italic;font-size:.95rem}
 @media(max-width:63rem){body .topic-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:34rem){body .topic-groups{grid-template-columns:1fr}}
 /* Galería y lectura */
-.home #lista :is(.mitos-cabecera-seccion,.atlas-banner),.home .encabezado-misiones{
+.home #lista :is(.mitos-cabecera-seccion,.atlas-banner),.hilo.home main .encabezado-misiones{
+ padding:.65rem 1rem;
  background:radial-gradient(ellipse at 92% 70%,#dbac5126,transparent 48%),linear-gradient(112deg,#318f8314,transparent 55%),var(--surface);
  border:1px solid var(--line);border-radius:1rem;box-shadow:var(--papel-sombra)
 }
