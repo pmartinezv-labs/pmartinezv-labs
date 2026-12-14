@@ -21,13 +21,64 @@
 <header class="site-header course-header"><div class="wrap"><a class="brand" href="index.html">La magia de las palabras</a><nav aria-label="Principal"><a class="inicio-web" href="index.html">Inicio</a></nav><div class="reading-tools" data-reading-tools hidden></div></div></header>
 <main class="wrap docente-main" id="contenido" tabindex="-1">
 <h1>Área docente</h1>
-<p>El inicio de sesión con Google está pendiente de activación.</p>
+<form id="acceso-docente">
+ <p>Entra para revisar los proyectos sin completar las misiones.</p>
+ <label for="codigo-docente">Código docente</label>
+ <input id="codigo-docente" type="password" autocomplete="off" required>
+ <button type="submit">Entrar</button>
+ <p id="aviso-docente" role="status"></p>
+</form>
+<div id="proyectos-docentes" hidden>
+<button type="button" id="salir-docente">Cerrar la vista docente</button>
 <section aria-labelledby="primero-docente">
 <h2 id="primero-docente">1.º de ESO</h2>
 <ul class="docente-lista">
-<li class="docente-ficha"><h3>El hilo de los dioses</h3><a href="el-hilo-de-los-dioses.html#docente">Consultar el acceso al proyecto</a></li>
+<li class="docente-ficha"><h3>El hilo de los dioses</h3><a href="el-hilo-de-los-dioses.html#docente">Abrir la vista de revisión</a></li>
 </ul>
 </section>
+</div>
 </main>
+<script>
+const acceso = document.getElementById('acceso-docente');
+const proyectos = document.getElementById('proyectos-docentes');
+const codigo = document.getElementById('codigo-docente');
+const aviso = document.getElementById('aviso-docente');
+const permisoDocente = 'magia-revision-docente';
+
+function mostrarVista(abierta) {
+  acceso.hidden = abierta;
+  proyectos.hidden = !abierta;
+}
+
+try { mostrarVista(sessionStorage.getItem(permisoDocente) === 'si'); } catch {}
+
+acceso.addEventListener('submit', event => {
+  event.preventDefault();
+  const correcto = codigo.value.trim().toUpperCase() === 'PROFE';
+  codigo.value = '';
+  if (!correcto) {
+    aviso.textContent = 'El código no coincide.';
+    codigo.focus();
+    return;
+  }
+  try {
+    sessionStorage.setItem(permisoDocente, 'si');
+  } catch {
+    aviso.textContent = 'El navegador debe permitir guardar la sesión para abrir la vista docente.';
+    return;
+  }
+  aviso.textContent = '';
+  mostrarVista(true);
+  proyectos.querySelector('a').focus();
+});
+document.getElementById('salir-docente').addEventListener('click', () => {
+  try {
+    sessionStorage.removeItem(permisoDocente);
+    sessionStorage.removeItem('magia-hilo-vista-docente');
+  } catch {}
+  mostrarVista(false);
+  codigo.focus();
+});
+</script>
 </body>
 </html>

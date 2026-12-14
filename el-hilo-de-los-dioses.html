@@ -174,14 +174,14 @@ let demoMode=false,demoSession=null;
 function startStudentPreview(session=null){
  if(!reviewer)return;
  const reviewPath=s.path;
- reviewer=false;demoMode=true;demoSession=session;
+ active=null;reviewer=false;demoMode=true;demoSession=session;
  s={code:'VISTA-ENSAYO',records:{},settings:{...s.settings}};
  if(session!==null)s.path=reviewPath;
  go(session===null?'home':'s'+session);
 }
 function returnToTeacher(){
  if(!demoMode){openTeacher();return;}
- demoMode=false;demoSession=null;reviewer=true;
+ active=null;demoMode=false;demoSession=null;reviewer=true;
  s={code:'PROFE',path:rememberedTeacherPath()??0,records:{},settings:{...studentSnapshot.settings}};
  go('teacher');
 }
@@ -207,14 +207,22 @@ function openTeacher(event){
  else startReview();
 }
 function startReview(){
- go('teacher-access');
+ let permitted=false;
+ try{permitted=sessionStorage.getItem('magia-revision-docente')==='si';}catch{}
+ if(!permitted){go('teacher-access');return;}
+ if(reviewer){go('teacher');return;}
+ tick();save();studentSnapshot=s;
+ active=null;reviewer=true;
+ s={code:'PROFE',path:rememberedTeacherPath()??0,records:{},settings:{...studentSnapshot.settings}};
+ rememberTeacherPath(s.path);
+ go('teacher');
 }
 function teacherAccess(){
- return '<section class="teacher-hero"><div><h1>Panel del docente</h1><p>El acceso con Google está pendiente de activación.</p><button type="button" onclick="openStudent()">Volver al panel del alumno</button></div>'+paperArt(0,'teacher-art')+'</section>';
+ return '<section class="teacher-hero"><div><h1>Panel del docente</h1><p>Introduce tu código en el Área docente para abrir todas las misiones en modo de revisión.</p><p><a href="area-docente.html">Ir al Área docente</a></p><button type="button" onclick="openStudent()">Volver al panel del alumno</button></div>'+paperArt(0,'teacher-art')+'</section>';
 }
 function stopReview(){
  if(!reviewer)return;
- s=studentSnapshot;
+ active=null;s=studentSnapshot;
  reviewer=false;studentSnapshot=null;
  try{sessionStorage.removeItem(teacherViewKey);}catch{}
  if(location.hash==='#docente')history.replaceState(null,'',location.pathname+location.search);
@@ -420,7 +428,7 @@ function updateMissionProgress(i){
  const label=document.getElementById('progreso-tarea-texto');
  if(label)label.textContent=done+' de '+checks.length+' apartados requeridos completos';
 }
-function identity(){return `<h2>Tu código personal</h2><p>Introduce el código asignado por tu profesora. No escribas tu nombre.</p><label for="student">Código</label><input id="student" maxlength="32" value="${E(s.code)}" autocomplete="off"><button class="primary" onclick="identitySave()">Guardar</button><p id="idmsg" role="alert"></p>`}function identitySave(){if(demoMode)return;let v=document.getElementById('student').value.trim();if(reviewer){s=studentSnapshot;reviewer=false;studentSnapshot=null;try{sessionStorage.removeItem(teacherViewKey);}catch{}}if(!/^[\p{L}\p{N}_-]{1,32}$/u.test(v)){document.getElementById('idmsg').textContent='Usa letras, números, guiones o guiones bajos.';return}if(s.code!==v){
+function identity(){return `<h2>Tu código personal</h2><p>Introduce el código asignado por tu profesora. No escribas tu nombre.</p><label for="student">Código</label><input id="student" maxlength="32" value="${E(s.code)}" autocomplete="off"><button class="primary" onclick="identitySave()">Guardar</button><p id="idmsg" role="alert"></p>`}function identitySave(){if(demoMode)return;let v=document.getElementById('student').value.trim();if(reviewer){active=null;s=studentSnapshot;reviewer=false;studentSnapshot=null;try{sessionStorage.removeItem(teacherViewKey);}catch{}}if(!/^[\p{L}\p{N}_-]{1,32}$/u.test(v)){document.getElementById('idmsg').textContent='Usa letras, números, guiones o guiones bajos.';return}if(s.code!==v){
    if(s.code&&!confirm('Vas a cambiar de recorrido. ¿Continuar?'))return;
    save();
    s=loadProfile(v)||{records:{},settings:{...s.settings}};
@@ -574,7 +582,7 @@ function downloadMission(i){
 }
 function teacherPanel(){
  return '<section class="teacher-hero"><div><p class="eyebrow">Vista de consulta</p><h1>Panel docente</h1><p>Abre directamente cualquier material o cualquiera de las nueve sesiones de cada itinerario.</p></div>'+paperArt(0,'teacher-art')+'</section>'+
- '<nav class="teacher-links" aria-label="Materiales del proyecto"><a href="1-eso.html#mitologia">Índice de 1.º de ESO</a><a href="mitos-griegos.html#personajes">Personajes</a><a href="mitos-griegos.html#relatos">Relatos</a><a href="mitos-griegos.html#genealogia">Genealogía</a><a href="mitos-griegos.html#glosario">Glosario</a><a href="mitos-griegos.html#mapa">Mapa</a><a href="mitos-griegos.html#expresiones">Glosario de expresiones</a><button type="button" onclick="go(\'expressions\')">Taller de expresiones</button><button type="button" onclick="go(\'access\')">Apoyos de lectura</button><button type="button" onclick="startStudentPreview()">Probar como alumna</button><button type="button" onclick="stopReview()">Ir a la vista del alumnado</button></nav>'+
+ '<nav class="teacher-links" aria-label="Materiales del proyecto"><a href="1-eso.html#mitologia">Índice de 1.º de ESO</a><a href="mitos-griegos.html#personajes">Personajes</a><a href="mitos-griegos.html#relatos">Relatos</a><a href="mitos-griegos.html#genealogia">Genealogía</a><a href="mitos-griegos.html#glosario">Glosario</a><a href="mitos-griegos.html#mapa">Mapa</a><a href="mitos-griegos.html#expresiones">Glosario de expresiones</a><button type="button" onclick="go(\'expressions\')">Taller de expresiones</button><button type="button" onclick="go(\'access\')">Apoyos de lectura</button><button type="button" onclick="startStudentPreview()">Probar como alumna</button><button type="button" onclick="stopReview()">Ir a la vista del alumnado</button><a href="area-docente.html">Volver al Área docente</a></nav>'+
  '<div class="teacher-index">'+paths.map((route,i)=>
   '<section class="card teacher-route" style="--card-border:'+pathColors[i]+'">'+paperArt(pathsArt[i])+
   '<h2>'+E(route[1])+'</h2><p><strong>Producto final</strong> · '+E(route[2])+'</p>'+
