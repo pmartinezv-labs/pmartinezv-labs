@@ -15,7 +15,7 @@
 .docente-ficha h3{margin:0 0 .45rem}
 .docente-ficha a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
 </style>
-</head>
+<script src="revision-docente.js?v=1"></script></head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header course-header"><div class="wrap"><a class="brand" href="index.html">La magia de las palabras</a><nav aria-label="Principal"><a class="inicio-web" href="index.html">Inicio</a></nav><div class="reading-tools" data-reading-tools hidden></div></div></header>
@@ -33,7 +33,7 @@
 <section aria-labelledby="primero-docente">
 <h2 id="primero-docente">1.º de ESO</h2>
 <ul class="docente-lista">
-<li class="docente-ficha"><h3>El hilo de los dioses</h3><a href="el-hilo-de-los-dioses.html#docente">Abrir la vista de revisión</a></li>
+<li class="docente-ficha"><h3>El hilo de los dioses</h3><a href="el-hilo-de-los-dioses.html?v=revision-1#docente">Abrir la vista de revisión</a></li>
 </ul>
 </section>
 </div>
@@ -43,28 +43,22 @@ const acceso = document.getElementById('acceso-docente');
 const proyectos = document.getElementById('proyectos-docentes');
 const codigo = document.getElementById('codigo-docente');
 const aviso = document.getElementById('aviso-docente');
-const permisoDocente = 'magia-revision-docente-v2';
+
 
 function mostrarVista(abierta) {
   acceso.hidden = abierta;
   proyectos.hidden = !abierta;
 }
 
-try { mostrarVista(sessionStorage.getItem(permisoDocente) === 'si'); } catch {}
+mostrarVista(revisionDocente.activa());
 
 acceso.addEventListener('submit', event => {
   event.preventDefault();
-  const correcto = codigo.value.trim().toUpperCase() === 'BRUMA-47-TELAR-COBRE';
+  const correcto = revisionDocente.entrar(codigo.value);
   codigo.value = '';
   if (!correcto) {
     aviso.textContent = 'El código no coincide.';
     codigo.focus();
-    return;
-  }
-  try {
-    sessionStorage.setItem(permisoDocente, 'si');
-  } catch {
-    aviso.textContent = 'El navegador debe permitir guardar la sesión para abrir la vista docente.';
     return;
   }
   aviso.textContent = '';
@@ -73,7 +67,7 @@ acceso.addEventListener('submit', event => {
 });
 document.getElementById('salir-docente').addEventListener('click', () => {
   try {
-    sessionStorage.removeItem(permisoDocente);
+    revisionDocente.salir();
     sessionStorage.removeItem('magia-hilo-vista-docente');
   } catch {}
   mostrarVista(false);

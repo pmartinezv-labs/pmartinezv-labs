@@ -151,7 +151,7 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo.home .proyecto-portada .paper-group{width:min(100%,240px);min-height:0;aspect-ratio:1.55}
 .hilo.home .proyecto-portada img{filter:drop-shadow(0 3px 4px #40261844)}
 @media(max-width:580px){.hilo.home .proyecto-portada{grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:.45rem}.hilo.home .proyecto-portada h1{font-size:clamp(1.55rem,6vw,2.1rem)}}
-</style></head><body id="inicio" class="hilo home"><a class="skip" href="#main">Saltar al contenido</a><header class="site-header">
+</style><script src="revision-docente.js?v=1"></script></head><body id="inicio" class="hilo home"><a class="skip" href="#main">Saltar al contenido</a><header class="site-header">
 <div class="head-inner">
 <div class="project-brand"><a class="brand" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><a class="inicio-web" href="index.html#inicio"><svg width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7M5.5 10v10h13V10M10 20v-6h4v6"/></svg><span>Inicio</span></a><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><a href="index.html#cursos">Todos los cursos</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="1-eso.html#mitologia">Mitología</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details></div>
 <div class="search-panel" role="search" aria-label="Buscar en la web">
@@ -207,9 +207,7 @@ function openTeacher(event){
  else startReview();
 }
 function startReview(){
- let permitted=false;
- try{permitted=sessionStorage.getItem('magia-revision-docente-v2')==='si';}catch{}
- if(!permitted){go('teacher-access');return;}
+ if(!revisionDocente.activa()){go('teacher-access');return;}
  if(reviewer){go('teacher');return;}
  tick();save();studentSnapshot=s;
  active=null;reviewer=true;
@@ -218,7 +216,16 @@ function startReview(){
  go('teacher');
 }
 function teacherAccess(){
- return '<section class="teacher-hero"><div><h1>Panel del docente</h1><p>Introduce tu código en el Área docente para abrir todas las misiones en modo de revisión.</p><p><a href="area-docente.html">Ir al Área docente</a></p><button type="button" onclick="openStudent()">Volver al panel del alumno</button></div>'+paperArt(0,'teacher-art')+'</section>';
+ return '<section class="teacher-hero"><div><h1>Panel del docente</h1><form onsubmit="revisarCodigoDocente(event)"><p>Introduce tu código para abrir todas las misiones en modo de revisión.</p><label for="clave-revision">Código docente</label> <input type="password" id="clave-revision" required autocomplete="off"> <button type="submit">Entrar</button><p id="aviso-revision" role="status"></p></form><button type="button" onclick="openStudent()">Volver al panel del alumno</button></div>'+paperArt(0,'teacher-art')+'</section>';
+}
+function revisarCodigoDocente(event){
+ event.preventDefault();
+ const field=document.getElementById('clave-revision');
+ const correcto=revisionDocente.entrar(field.value);
+ field.value='';
+ if(correcto){startReview();return;}
+ document.getElementById('aviso-revision').textContent='El código no coincide.';
+ field.focus();
 }
 function stopReview(){
  if(!reviewer)return;
