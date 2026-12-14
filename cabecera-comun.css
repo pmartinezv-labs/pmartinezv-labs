@@ -43,3 +43,32 @@
 .site-header.cabecera-comun .reading-panel{
  max-height:min(65dvh,28rem);overflow:auto;overscroll-behavior:contain;
 }
+
+.site-header.cabecera-comun{position:sticky;top:0;inset-block-start:0}
+.site-header.cabecera-comun .cabecera-fila{grid-template-areas:"marca enlaces buscar lectura"}
+.site-header.cabecera-comun .cabecera-marca{grid-area:marca}
+.site-header.cabecera-comun .cabecera-enlaces{grid-area:enlaces;justify-self:start}
+.site-header.cabecera-comun .cabecera-busqueda{grid-area:buscar}
+.site-header.cabecera-comun .cabecera-lectura:not([hidden]){
+ grid-area:lectura;justify-self:end;justify-content:flex-end;align-items:center;
+ flex-wrap:nowrap;white-space:nowrap;gap:.35rem
+}
+.site-header.cabecera-comun .cabecera-lectura>details{position:relative}
+.site-header.cabecera-comun .cabecera-lectura .reading-panel{
+ inset-inline:auto 0;white-space:normal;
+}
+@media(max-width:1120px){
+ .site-header.cabecera-comun .cabecera-fila{
+  grid-template-areas:"marca lectura" "enlaces buscar";
+  grid-template-columns:max-content minmax(0,1fr)
+ }
+}
+@media(max-width:650px){
+ .site-header.cabecera-comun .cabecera-fila{
+  grid-template-areas:"marca" "lectura" "enlaces" "buscar";
+  grid-template-columns:minmax(0,1fr)
+ }
+ .site-header.cabecera-comun .cabecera-lectura:not([hidden]){
+  justify-content:flex-end;justify-self:stretch
+ }
+}
