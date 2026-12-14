@@ -387,7 +387,7 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
  width:100vw;max-width:none;margin-inline:calc(50% - 50vw);gap:0;padding:0;
  min-height:0;border:0;border-radius:0;box-shadow:none;isolation:isolate;overflow:visible;
- background:var(--surface,#f9efdc);
+ background:transparent;
 }
 .hilo.home .proyecto-portada::before{display:none}
 .hilo.home .proyecto-portada .portada-texto{
@@ -401,7 +401,10 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 .hilo.home .proyecto-portada .portada-codigo.primary{background:#812536;color:#fff8ee;border:1px solid #812536}
 .hilo.home .proyecto-portada button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .hilo.home .portada-paisaje{grid-area:1/1;width:min(62%,54rem);max-width:100%;justify-self:end;position:relative;isolation:isolate;overflow:visible}
-.hilo.home .portada-paisaje::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--surface) 0%,transparent 12%);z-index:3}
+.hilo.home .portada-paisaje{
+ mask-image:linear-gradient(90deg,transparent 0%,#000 27% 96%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 9% 87%,transparent 100%);
+ mask-composite:intersect;
+}
 .hilo.home .portada-paisaje img{display:block;width:100%;height:auto;max-width:none;margin:0;filter:none}
 .hilo.home .portada-mar{position:absolute;inset:0;pointer-events:none;mask-image:radial-gradient(ellipse 42% 14% at 29% 78%,#000 29%,#0009 70%,transparent 100%),radial-gradient(ellipse 24% 7% at 54% 66%,#000 24%,transparent 100%)}
 .hilo.home .portada-brisa{position:absolute;inset:0;pointer-events:none}
@@ -412,7 +415,7 @@ body.hilo.contrast{--hilo-paper:#fff;--hilo-page:#fff;--hilo-ink:#000;--hilo-mut
 @media(max-width:600px){
  .hilo.home .proyecto-portada .portada-texto{grid-area:1/1;width:auto;margin:0;padding:.85rem 1rem .35rem}
  .hilo.home .portada-paisaje{grid-area:2/1;width:100%}
- .hilo.home .portada-paisaje::after{background:linear-gradient(180deg,var(--surface) 0%,transparent 10%)}
+ .hilo.home .portada-paisaje{mask-image:linear-gradient(90deg,transparent 0%,#000 7% 97%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 12% 87%,transparent 100%)}
 }
 @media(prefers-reduced-motion:no-preference){
  .hilo.home .portada-mar img{animation:mar-sereno 4.4s ease-in-out 2}
