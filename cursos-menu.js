@@ -81,7 +81,7 @@ document.addEventListener('focusin', recogerPanelesFuera);
   const panel=menu.querySelector('.course-menu-panel');
   const close=document.createElement('button');
   close.type='button';close.className='cerrar-indice';close.textContent='×';close.setAttribute('aria-label','Cerrar índice');
-  close.onclick=()=>{menu.open=false;menu.firstElementChild.focus()};
+  close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();menu.open=false;menu.firstElementChild.focus({preventScroll:true})},true);
   panel.prepend(close);
   const title=document.createElement('strong');title.className='guia-indice';title.textContent='Cursos';close.after(title);
   function split(d,url){
@@ -104,7 +104,9 @@ document.addEventListener('focusin', recogerPanelesFuera);
     split(li.firstElementChild,url);
     const art=document.createElement('img');art.className='libro-indice';art.alt='';art.loading='lazy';
     art.src=bookFor(a.textContent);
-    li.querySelector('.temas-laterales').append(art);
+    const area=li.querySelector('.temas-laterales');
+    if(reading){const entry=area.querySelector('a');entry.className='entrada-mitos';entry.prepend(art)}
+    else area.prepend(art);
    }
    ul.insertAdjacentHTML('afterbegin','<li class="guia-indice">Áreas · '+group.firstElementChild.textContent+'</li>');
   });

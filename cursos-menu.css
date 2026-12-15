@@ -109,3 +109,19 @@ main :is(.temario-curso,.tomo) li[id^=tema-]{font-size:.96rem}
 .reading-panel .muestra-lectura strong::before{content:"Aa";display:inline-block;font:italic 600 1.15rem Georgia;color:var(--tinta);margin-right:.5rem}
 .reading-panel legend::before{content:"♫";margin-right:.45rem;color:var(--tinta)}
 main .temario-curso>p:only-of-type{padding:.75rem;border-radius:.5rem;background:#ab854614}
+
+@media(min-width:851px){
+ .site-header .course-menu .course-menu-panel{--arte:0px;--c:min(15rem,26vw);--b:min(17rem,30vw);--t:min(19rem,38vw);scrollbar-gutter:auto;overflow-x:hidden}
+ .site-header .course-menu .course-menu-panel:has(.nivel-curso[open]){min-height:min(24rem,100dvh - var(--course-menu-top) - 1rem)}
+ .site-header .course-menu-panel .temas-laterales .libro-indice{display:block;position:static;width:100%;height:6rem;object-fit:contain;padding:0;margin:0 auto .45rem}
+ .site-header .course-menu-panel .temas-laterales .entrada-mitos .libro-indice{height:clamp(7rem,12vw,11rem)}
+ .site-header .course-menu-panel .temas-laterales a.entrada-mitos{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:18rem;font:600 1.4rem/1.3 Lora,Georgia,serif;text-decoration:none;color:var(--ink);gap:.5rem}
+ .site-header .course-menu-panel .entrada-mitos::after{content:"Abrir colección →";font:600 .92rem/1.4 system-ui;color:var(--tinta)}
+ .site-header .course-menu-panel .entrada-mitos:hover{background:#b88a2910}
+ body:has(.course-menu[open]) main{filter:none}
+ .site-header.cabecera-comun .cabecera-fila .course-menu-panel .cerrar-indice{position:absolute;inset:.3rem auto auto calc(var(--c) - 3.65rem);display:grid;place-items:center;z-index:10;min-width:44px;width:44px;min-height:44px;cursor:pointer;background:var(--surface);color:var(--ink);border:0}
+ .site-header .course-menu-panel .nivel-curso>summary>a{border:0;margin:0}
+ .site-header.cabecera-comun .cabecera-fila .course-menu-panel details[open]>summary{background:transparent;box-shadow:none;color:var(--tinta)}
+ .site-header .course-menu-panel details[open]>summary>a{color:var(--tinta);text-decoration:underline;text-underline-offset:.35em}
+ .site-header .course-menu-panel .course-menu-group>ul{background:var(--surface)}
+}
