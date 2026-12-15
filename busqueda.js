@@ -403,3 +403,10 @@ query.addEventListener('input', () => {
 
 document.addEventListener('keydown', e => { if(e.key==='Escape'){query.value='';query.dispatchEvent(new Event('input'))} });
 document.addEventListener('click', e => { if(!e.target.closest('.search-panel')){query.value='';query.dispatchEvent(new Event('input'))} });
+
+ // Guía de estudio compartida por las páginas con buscador.
+ (() => {
+   const assistant = document.createElement('script');
+   assistant.src = new URL('auri.js', document.currentScript.src).href;
+   document.head.append(assistant);
+ })();
