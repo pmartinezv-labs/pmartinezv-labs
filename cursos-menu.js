@@ -5,6 +5,45 @@ document.querySelectorAll('.course-menu').forEach(menu => {
     menu.style.setProperty('--course-menu-top', Math.min(trigger.getBoundingClientRect().bottom + 8, window.innerHeight * .42) + 'px');
   }
   trigger.addEventListener('click', position);
+  const wide = matchMedia('(min-width:851px)');
+  let opening, closing, keyboard = false;
+  function cancelOpen(){ clearTimeout(opening); }
+  function cancelClose(){ clearTimeout(closing); }
+  menu.addEventListener('pointerover', e => {
+    if(e.pointerType !== 'mouse' || !wide.matches) return;
+    cancelClose();
+    const label = e.target.closest('summary');
+    if(!label || label.contains(e.relatedTarget)) return;
+    cancelOpen();
+    const branch = label.parentElement;
+    if(branch.open || e.buttons) return;
+    opening = setTimeout(() => {
+      if(!wide.matches || !label.matches(':hover') || (branch !== menu && !menu.open)) return;
+      if(keyboard && menu.contains(document.activeElement)) return;
+      if(branch === menu) position();
+      branch.open = true;
+    }, branch === menu ? 130 : 160);
+  });
+  menu.addEventListener('pointerout', e => {
+    const label = e.target.closest('summary');
+    if(label && !label.contains(e.relatedTarget)) cancelOpen();
+  });
+  menu.addEventListener('pointerleave', e => {
+    if(e.pointerType !== 'mouse' || !wide.matches) return;
+    cancelOpen();
+    cancelClose();
+    closing = setTimeout(() => {
+      if(!menu.matches(':hover') && !(keyboard && menu.contains(document.activeElement))) menu.open=false;
+    }, 420);
+  });
+  menu.addEventListener('pointerdown', () => { keyboard=false; cancelOpen(); cancelClose(); });
+  menu.addEventListener('keydown', () => { keyboard=true; cancelOpen(); cancelClose(); }, true);
+  menu.addEventListener('focusin', e => { keyboard=e.target.matches(':focus-visible'); });
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape' && !menu.contains(e.target)){cancelOpen();menu.open=false;}
+  });
+  document.addEventListener('pointerdown', cancelOpen);
+  menu.addEventListener('toggle', () => {if(!menu.open) keyboard=false;});
   window.addEventListener('resize', position);
   menu.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !menu.open) return;
