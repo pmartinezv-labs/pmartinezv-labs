@@ -56,3 +56,45 @@ main li[id^="tema-"]:target{background:color-mix(in srgb,currentColor 10%,transp
  .site-header .course-menu-panel .temas-laterales .ramas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
  .site-header .course-menu-panel .temas-laterales .ramas a{margin:0;padding:.3rem;font-size:.88rem}
 }
+/* Índice editorial */
+.site-header .course-menu .course-menu-panel{border-radius:1rem;box-shadow:0 12px 40px #101c3424;background:var(--surface);color:var(--ink)}
+.site-header .course-menu-panel .cerrar-indice{float:right;display:grid;place-items:center;min-height:44px;width:44px;font:1.55rem/1 Georgia;color:inherit;background:transparent;border:0;cursor:pointer;padding:0}
+.site-header .course-menu-panel .cerrar-indice:hover{background:#9971201c}
+.site-header .course-menu-panel .guia-indice,.site-header .course-menu-panel small,.site-header #resultados .grupo-busqueda{display:block;font:700 .77rem/1.45 system-ui;letter-spacing:.085em;text-transform:uppercase;padding:.78rem .55rem;color:var(--tinta,var(--ink))}
+.site-header .course-menu-panel .guia-indice{min-height:44px}
+.site-header .course-menu-panel>strong.guia-indice{margin-right:46px}
+.site-header .course-menu-panel>a{clear:both}
+.site-header .course-menu-panel details>summary:has(>a){padding:0;display:flex;gap:0;align-items:center;border:0}
+.site-header .course-menu-panel details>summary>a{flex:1;min-width:0;font:inherit;line-height:1.35;overflow-wrap:anywhere;white-space:normal;padding:.55rem .65rem}
+.site-header .course-menu-panel details>summary:has(>a)::after{margin:0 1.05rem}
+.site-header .course-menu-panel .nivel-curso .temas-laterales a{font-size:1rem;margin:0;border:0;padding:.48rem .6rem}
+.site-header .course-menu-panel a:hover{text-underline-offset:.2em}
+.libro-indice{display:none}
+@media(min-width:851px){
+ body:has(.course-menu[open]) main{filter:blur(1.6px)}
+ .site-header .course-menu .course-menu-panel{--c:min(16rem,26vw);--b:min(17rem,30vw);--t:min(21rem,38vw);--arte:0px;--total:calc(var(--c) + var(--b) + var(--t) + var(--arte))}
+ .site-header .course-menu-panel .course-menu-group>ul{background:color-mix(in srgb,var(--ink) 3%,var(--surface))}
+ .site-header .course-menu .course-menu-panel:has(.nivel-curso[open]){min-height:min(27rem,100dvh - var(--course-menu-top) - 1rem)}
+}
+@media(min-width:1160px){
+ .site-header .course-menu .course-menu-panel{--arte:min(21rem,22vw);--c:min(16rem,21vw);--b:min(17rem,22vw);--t:min(21rem,28vw)}
+ .site-header .course-menu-panel .libro-indice{display:block;position:absolute;left:100%;top:0;width:var(--arte);height:min(25rem,60vh);padding:1rem;box-sizing:border-box;object-fit:contain;filter:drop-shadow(0 8px 5px #4835191e);background:radial-gradient(ellipse,#d8b15f20,transparent 70%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .libro-indice,.temas-laterales,.temario-curso[open]>ul,.tomo[open]>ul{animation:hojaIndice .22s ease-out}
+ @keyframes hojaIndice{from{opacity:.3;translate:0 -5px}to{opacity:1;translate:0 0}}
+ .temario-curso summary h3::after{transition:transform .2s}
+}
+main :is(.temario-curso,.tomo)>ul{border-inline-start:2px solid var(--tinta);padding-inline-start:1rem;margin:.75rem .4rem}
+body.primero .estante details.tomo>ul{border-inline-start:2px solid var(--tinta);padding-inline-start:1rem}
+main :is(.temario-curso,.tomo) li>a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:.25em}
+main :is(.temario-curso,.tomo) li[id^=tema-]{font-size:.96rem}
+.site-header .reading-panel .muestra-lectura{padding:.75rem 1rem;background:#cf9c3517;border-left:3px solid var(--filo);border-radius:.5rem;margin-bottom:.6rem}
+.muestra-lectura p{margin:.4rem 0 0;color:var(--ink)}
+.site-header .reading-panel fieldset{margin:.75rem 0;border-radius:.75rem;border:1px solid var(--line);min-width:0}
+.site-header .reading-panel legend{padding-inline:.4rem;font-weight:bold}
+.site-header.cabecera-comun #resultados li a{display:flex;gap:.7rem;align-items:center;text-decoration:none;min-height:44px}
+.site-header.cabecera-comun #resultados li a:hover{background:#bd913421;text-decoration:underline}
+.site-header #resultados img{object-fit:contain;flex:none}
+.hilo.home .teacher-links{border-block:1px solid var(--line);padding-block:.8rem}
+.hilo.home .teacher-links a{border-radius:.7rem;text-underline-offset:.2em}

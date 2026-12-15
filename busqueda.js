@@ -1,22 +1,22 @@
 const searchIndex = [
-  ["Urano, Crono y Zeus","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Hermes, el astuto ladrón","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Prometeo, el ladrón del fuego","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["La caja de Pandora","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Deucalión y Pirra","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Apolo y Dafne","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Hércules y la hidra de Lerna","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["El rapto de Europa","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Teseo y el laberinto de Creta","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["El vuelo de Ícaro","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Edipo y el enigma de la Esfinge","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["El médico Asclepio","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["La cazadora Atalanta","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["El desafío de Aracne","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["El oro de Midas","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Perseo y la cabeza de Medusa","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Orfeo en el infierno","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
-  ["Ulises y el caballo de Troya","Mitos griegos · 1.º de ESO","mitos-griegos.html#relatos"],
+  ["Urano, Crono y Zeus","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-1"],
+  ["Hermes, el astuto ladrón","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-2"],
+  ["Prometeo, el ladrón del fuego","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-3"],
+  ["La caja de Pandora","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-4"],
+  ["Deucalión y Pirra","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-5"],
+  ["Apolo y Dafne","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-6"],
+  ["Hércules y la hidra de Lerna","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-7"],
+  ["El rapto de Europa","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-8"],
+  ["Teseo y el laberinto de Creta","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-9"],
+  ["El vuelo de Ícaro","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-10"],
+  ["Edipo y el enigma de la Esfinge","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-11"],
+  ["El médico Asclepio","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-12"],
+  ["La cazadora Atalanta","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-13"],
+  ["El desafío de Aracne","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-14"],
+  ["El oro de Midas","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-15"],
+  ["Perseo y la cabeza de Medusa","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-16"],
+  ["Orfeo en el infierno","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-17"],
+  ["Ulises y el caballo de Troya","Mitos griegos · 1.º de ESO","mitos-griegos.html#relato-18"],
   ["El despertar","El hilo de los dioses · Sesión 1","el-hilo-de-los-dioses.html#sesion-1"],
   ["Tras las huellas","El hilo de los dioses · Sesión 2","el-hilo-de-los-dioses.html#sesion-2"],
   ["El lenguaje secreto","El hilo de los dioses · Sesión 3","el-hilo-de-los-dioses.html#sesion-3"],
@@ -386,16 +386,26 @@ query.addEventListener('input', () => {
     const entry = normalizeSearch(title + ' ' + course);
     return terms.every(term => entry.includes(term));
   });
-  const visible = matches.slice(0, 20);
+  const groupName=([,course])=>course.startsWith('El hilo')?'El hilo de los dioses':course||'Cursos';
+  const visible = matches.sort((a,b)=>Number(normalizeSearch(b[0])===terms.join(' '))-Number(normalizeSearch(a[0])===terms.join(' '))).slice(0,20);
+  visible.sort((a,b)=>groupName(a).localeCompare(groupName(b),'es'));
+  let previous='';
   searchStatus.textContent = matches.length > visible.length
     ? `Se muestran ${visible.length} de ${matches.length} resultados. Puedes concretar la búsqueda.`
     : matches.length === 1 ? '1 resultado.' : `${matches.length} resultados.`;
   for (const [title, course, url] of visible) {
+    const group=groupName([title,course]);
+    if(previous!==group){
+      const label=document.createElement('li');label.className='grupo-busqueda';label.textContent=group;results.append(label);previous=group;
+    }
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
     link.addEventListener('click', () => { query.value=''; setTimeout(()=>query.dispatchEvent(new Event('input')),0); });
-    link.textContent = course ? `${title} · ${course}` : title;
+    link.textContent = course.startsWith('El hilo') ? title+' · '+course.split(' · ').pop() : title;
+    const art=document.createElement('img'); art.alt='';art.width=40;art.height=32;
+    art.src=bookFor(title+' '+course);link.prepend(art);
+    link.addEventListener('click',()=>{if(link.hash.startsWith('#relato-')&&link.pathname===location.pathname&&link.hash===location.hash)window.dispatchEvent(new Event('hashchange'))});
     item.append(link);
     results.append(item);
   }

@@ -1,3 +1,8 @@
+function bookFor(label){
+ const names=['c230dd2f6f9383','56a9206a187252','073f5f0e7610c4','aae1158fba80ef'];
+ const i=/Ortografía/.test(label)?0:/Gramática|Reflexión/.test(label)?1:/Comunicaci|escritura/.test(label)?2:/Lectura|Mitos|Sesión/.test(label)?3:-1;
+ return i<0?'historia-de-papel.webp':'mitos-img/'+names[i]+'.svg';
+}
 document.querySelectorAll('.course-menu').forEach(menu => {
   const trigger = menu.firstElementChild;
   function position() {
@@ -22,7 +27,7 @@ document.querySelectorAll('.course-menu').forEach(menu => {
       if(keyboard && menu.contains(document.activeElement)) return;
       if(branch === menu) position();
       branch.open = true;
-    }, branch === menu ? 130 : 160);
+    }, branch === menu ? 130 : (branch.parentElement.closest('details').querySelector('details[open]') ? 275 : 145));
   });
   menu.addEventListener('pointerout', e => {
     const label = e.target.closest('summary');
@@ -73,18 +78,35 @@ document.addEventListener('focusin', recogerPanelesFuera);
  const link=(url,title)=>'<a href="'+url+'">'+title+'</a>';
  const myths=link('mitos-griegos.html','Mitos griegos');
  document.querySelectorAll('.course-menu').forEach(menu=>{
+  const panel=menu.querySelector('.course-menu-panel');
+  const close=document.createElement('button');
+  close.type='button';close.className='cerrar-indice';close.textContent='×';close.setAttribute('aria-label','Cerrar índice');
+  close.onclick=()=>{menu.open=false;menu.firstElementChild.focus()};
+  panel.prepend(close);
+  const title=document.createElement('strong');title.className='guia-indice';title.textContent='Cursos';close.after(title);
+  function split(d,url){
+    const summary=d.firstElementChild,name=summary.textContent;
+    summary.innerHTML=link(url,name);
+    summary.setAttribute('aria-label','Desplegar '+name);
+    summary.firstElementChild.title='Ir a '+name;
+  }
   menu.querySelectorAll('.course-menu-group').forEach(group=>{
    const ul=group.querySelector('ul');
    ul.querySelector('.course-menu-sub')?.remove();
    const course=ul.querySelector('a').getAttribute('href').split('#')[0];
+   split(group,course);
    for(const li of ul.children){
     const a=li.querySelector('a'), url=a.getAttribute('href'), titles=topics[url]||[];
     const reading=url==='1-eso.html#temas-4';
     if(!reading&&!titles.length)continue;
-    li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+(reading?myths:link(url,'Ver bloque completo')+
+    li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+(reading?myths:
      (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)) .join(''))+'</div></details>';
+    split(li.firstElementChild,url);
+    const art=document.createElement('img');art.className='libro-indice';art.alt='';art.loading='lazy';
+    art.src=bookFor(a.textContent);
+    li.querySelector('.temas-laterales').append(art);
    }
-   ul.insertAdjacentHTML('afterbegin','<li>'+link(course,'Portada del curso')+'</li>');
+   ul.insertAdjacentHTML('afterbegin','<li class="guia-indice">Áreas · '+group.firstElementChild.textContent+'</li>');
   });
   menu.addEventListener('toggle',e=>{
    const d=e.target;
@@ -159,5 +181,22 @@ document.querySelectorAll('main .tomo, main .temario-curso, main details#mitolog
    if(e.key==='Escape'&&card.open){
      e.stopPropagation();cancel();card.open=false;heading.focus({preventScroll:true});
    }
+ });
+});
+
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.reading-panel').forEach(box=>{
+  const sample=document.createElement('div');
+  sample.className='muestra-lectura';
+  sample.innerHTML='<strong>Tu forma de leer</strong><p>El hilo rojo atraviesa las páginas de un libro.</p>';
+  box.prepend(sample);
+  const update=()=>{
+   const value=k=>box.querySelector('[data-pref="'+k+'"]')?.value;
+   const style=sample.lastElementChild.style;
+   style.fontFamily=value('font')==='sencilla'?'Arial,sans-serif':'Lora,Georgia,serif';
+   style.lineHeight=({normal:1.45,amplio:1.8,extra:2.1})[value('spacing')]||1.45;
+   style.fontSize=(Number(value('size'))||100)*.16+'px';
+  };
+  box.addEventListener('change',update);box.parentElement.addEventListener('toggle',update);update();
  });
 });
