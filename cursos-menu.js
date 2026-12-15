@@ -127,3 +127,38 @@ document.addEventListener('focusin', recogerPanelesFuera);
   if(d?.open){e.preventDefault();e.stopPropagation();d.open=false;if(location.hash===a.hash)history.replaceState(null,'',location.pathname+location.search)}
  }));
 })();
+/* Vista rápida de los temarios. Los apartados abiertos con teclado,
+   enlace o pulsación conservan el comportamiento nativo de details. */
+document.querySelectorAll('main .tomo, main .temario-curso, main details#mitologia').forEach(card=>{
+ const heading=card.firstElementChild;
+ let show,hide,preview=false;
+ function cancel(){clearTimeout(show);clearTimeout(hide)}
+ function leave(){
+   cancel();
+   hide=setTimeout(()=>{
+     if(preview && !card.matches(':hover,:focus-within')){
+       card.open=false;
+       preview=false;
+     }
+   },350);
+ }
+ card.addEventListener('pointerenter',e=>{
+   cancel();
+   if(e.pointerType!=='mouse'||e.buttons||card.open)return;
+   show=setTimeout(()=>{
+     if(!card.open&&card.matches(':hover')){
+       preview=true;
+       card.open=true;
+     }
+   },180);
+ });
+ card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')leave()});
+ card.addEventListener('focusout',leave);
+ card.addEventListener('toggle',()=>{if(!card.open){preview=false;cancel()}});
+ heading.addEventListener('click',()=>{cancel();preview=false});
+ card.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&card.open){
+     e.stopPropagation();cancel();card.open=false;heading.focus({preventScroll:true});
+   }
+ });
+});
