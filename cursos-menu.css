@@ -32,3 +32,27 @@ body .topic-groups section:has(.temario-curso){align-self:start}
 .temario-curso[open] h3::after{transform:rotate(225deg)}
 main li[id^="tema-"]:target{background:color-mix(in srgb,currentColor 10%,transparent);font-weight:bold}
 @media(max-width:850px){.site-header .course-menu-panel{width:auto;max-height:calc(100dvh - var(--course-menu-top,5rem) - 1rem)}}
+@media(min-width:851px){
+ .site-header .course-menu .course-menu-panel{
+  --c:min(15rem,26vw);--b:min(17rem,30vw);--t:min(21rem,38vw);
+  --total:calc(var(--c) + var(--b) + var(--t));
+  position:fixed;top:var(--course-menu-top);left:clamp(1rem,var(--indice-x),100vw - var(--total) - 1rem);
+  box-sizing:border-box;width:var(--c);padding:.5rem;max-height:calc(100dvh - var(--course-menu-top) - 1rem);overflow:auto;
+  scrollbar-width:thin;scrollbar-gutter:stable;isolation:isolate
+ }
+ .site-header .course-menu .course-menu-panel:has(.course-menu-group[open]){width:calc(var(--c) + var(--b));min-height:25rem;min-height:min(25rem,100dvh - var(--course-menu-top) - 1rem)}
+ .site-header .course-menu .course-menu-panel:has(.nivel-curso[open]){width:var(--total);min-height:min(32rem,100dvh - var(--course-menu-top) - 1rem)}
+ .site-header .course-menu-panel>:is(a,.course-menu-group){box-sizing:border-box;width:calc(var(--c) - 2rem)}
+ .site-header .course-menu-panel :is(.course-menu-group,.nivel-curso,li){position:static;overflow:visible;transform:none}
+ .site-header .course-menu-panel details[open]::details-content{display:contents;transition:none;animation:none}
+ .site-header .course-menu-panel .course-menu-group>ul,.site-header .course-menu-panel .temas-laterales{
+  position:absolute;top:0;left:var(--c);width:var(--b);box-sizing:border-box;padding:.5rem .65rem;min-height:100%;margin:0;border-left:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,var(--surface));overflow:visible
+ }
+ .site-header .course-menu-panel .temas-laterales{left:100%;width:calc(var(--t) - 1rem);background:var(--surface)}
+ .site-header .course-menu-panel details:not([open])>ul,.site-header .course-menu-panel details:not([open])>.temas-laterales{display:none}
+ .site-header .course-menu-panel details>summary::after{transform:rotate(-45deg)!important;flex:none}
+ .site-header .course-menu-panel :is(summary,a){white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+ .site-header .course-menu-panel details[open]>summary{box-shadow:inset 3px 0 var(--tinta);font-weight:700}
+ .site-header .course-menu-panel .temas-laterales .ramas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+ .site-header .course-menu-panel .temas-laterales .ramas a{margin:0;padding:.3rem;font-size:.88rem}
+}

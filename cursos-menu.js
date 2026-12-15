@@ -1,6 +1,7 @@
 document.querySelectorAll('.course-menu').forEach(menu => {
   const trigger = menu.firstElementChild;
   function position() {
+    menu.style.setProperty('--indice-x',trigger.getBoundingClientRect().left+'px');
     menu.style.setProperty('--course-menu-top', Math.min(trigger.getBoundingClientRect().bottom + 8, window.innerHeight * .42) + 'px');
   }
   trigger.addEventListener('click', position);
@@ -42,8 +43,8 @@ document.addEventListener('focusin', recogerPanelesFuera);
     const a=li.querySelector('a'), url=a.getAttribute('href'), titles=topics[url]||[];
     const reading=url==='1-eso.html#temas-4';
     if(!reading&&!titles.length)continue;
-    li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary>'+link(url,'Ver bloque completo')+(reading?myths:'')+
-     (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)).join('')+'</details>';
+    li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+link(url,'Ver bloque completo')+(reading?myths:'')+
+     (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)).join('')+'</div></details>';
    }
    ul.insertAdjacentHTML('afterbegin','<li>'+link(course,'Portada del curso')+'</li>');
   });
@@ -53,6 +54,7 @@ document.addEventListener('focusin', recogerPanelesFuera);
    if(d===menu)return;
    const box=d.parentElement.closest('details');
    box.querySelectorAll('details[open]').forEach(x=>{if(x!==d&&x.parentElement.closest('details')===box)x.open=false});
+   if(matchMedia('(min-width: 851px)').matches){menu.querySelector('.course-menu-panel').scrollTop=0;return}
    requestAnimationFrame(()=>{const panel=menu.querySelector('.course-menu-panel'),r=panel.getBoundingClientRect(),y=d.getBoundingClientRect().top;if(y<r.top||y>r.bottom-140)panel.scrollTop+=y-r.top-6});
   },true);
   menu.addEventListener('keydown',e=>{const d=e.target.closest('details[open]');if(e.key==='Escape'&&d&&d!==menu){e.stopImmediatePropagation();e.preventDefault();d.open=false;d.firstElementChild.focus()}},true);
