@@ -71,8 +71,7 @@ document.addEventListener('focusin', recogerPanelesFuera);
 (()=>{
  const topics={"1-eso.html#temas-1":["Mayúsculas","Acentuación","Tilde diacrítica"],"1-eso.html#temas-2":["El sustantivo","Los determinantes","Los pronombres","El grupo nominal","El adjetivo","El verbo","El adverbio","La preposición","La conjunción","La interjección"],"1-eso.html#temas-3":["La comunicación","La noticia","El relato","Mi autobiografía"],"1-eso.html#temas-4":["Comprensión lectora"],"2-eso.html#temas-1":["Clases de palabras","Grupos sintácticos","Sujeto y predicado"],"2-eso.html#temas-2":["Narración y descripción","El diálogo","Redacciones de autoconocimiento"],"2-eso.html#temas-3":["El cuento y la moraleja","El conde Lucanor"],"3-eso.html#temas-1":["Contexto de la Edad Media","Lírica popular: jarchas, cantigas y villancicos","Mester de juglaría y Cantar de mio Cid","Mester de clerecía: Berceo y el Arcipreste de Hita","Don Juan Manuel y El conde Lucanor","Jorge Manrique y las Coplas","La Celestina"],"3-eso.html#temas-2":["El texto explicativo","Planificación, redacción y revisión"],"3-eso.html#temas-3":["Relatos fantásticos y de terror","Rebeldes"],"4-eso.html#temas-1":["La oración simple","La oración compuesta","Léxico y formación de palabras"],"4-eso.html#temas-2":["El texto argumentativo","Cohesión y conectores","Comentario de texto"],"4-eso.html#temas-3":["Romanticismo y Realismo","Modernismo y Generación del 98","Generación del 27","Literatura contemporánea"]};
  const link=(url,title)=>'<a href="'+url+'">'+title+'</a>';
- const branches=['Personajes','Relatos','Genealogía','Glosario','Mapa','Expresiones'];
- const myths=link('mitos-griegos.html','Mitos griegos')+'<div class="ramas">'+branches.map((t,i)=>link('mitos-griegos.html#'+['personajes','relatos','genealogia','glosario','mapa','expresiones'][i],t)).join('')+'</div>'+link('el-hilo-de-los-dioses.html','El hilo de los dioses');
+ const myths=link('mitos-griegos.html','Mitos griegos');
  document.querySelectorAll('.course-menu').forEach(menu=>{
   menu.querySelectorAll('.course-menu-group').forEach(group=>{
    const ul=group.querySelector('ul');
@@ -82,8 +81,8 @@ document.addEventListener('focusin', recogerPanelesFuera);
     const a=li.querySelector('a'), url=a.getAttribute('href'), titles=topics[url]||[];
     const reading=url==='1-eso.html#temas-4';
     if(!reading&&!titles.length)continue;
-    li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+link(url,'Ver bloque completo')+(reading?myths:'')+
-     (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)).join('')+'</div></details>';
+    li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+(reading?myths:link(url,'Ver bloque completo')+
+     (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)) .join(''))+'</div></details>';
    }
    ul.insertAdjacentHTML('afterbegin','<li>'+link(course,'Portada del curso')+'</li>');
   });
