@@ -33,7 +33,29 @@ header{gap:3px;padding:6px 8px}header button{padding:9px 6px;font-size:14px;min-
 header button:first-child{font-size:clamp(16px,5vw,21px)}
 #back[hidden]{display:none}
 @media(max-width:365px){header button{padding:6px 4px;font-size:13px}header button:first-child{font-size:16px}}
-</style><button id="owl" aria-label="Abrir Atenea y Auri" title="Atenea y Auri · Ayuda para estudiar"></button><dialog aria-label="Atenea y Auri"><header><button title="Inicio">Atenea y Auri</button><button id="back" hidden>← Atrás</button><button id="home">Inicio</button><button aria-label="Cerrar">✕</button></header><main tabindex="-1"></main><form><input aria-label="Consulta" maxlength="240" placeholder="¿Qué quieres aprender hoy?" required><button class="primary" aria-label="Enviar">➜</button></form></dialog>`;
+.grid,.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.grid button,.answers button{font-size:.94em;line-height:1.24;min-height:54px;text-align:center;padding:8px;overflow-wrap:anywhere}
+.grid button{border-color:#d4ad7e;background:#fffdf8}
+.grid button:hover,.answers button:hover{background:#ffedce}
+.grid button:nth-child(4n+2),.grid button:nth-child(4n+3){color:#761d2b}
+dialog{height:min(805px,96dvh);max-height:96dvh}
+nav{display:flex;justify-content:flex-end;gap:8px;padding:3px 12px;border-bottom:1px solid #e6d6bd}
+nav button{font-size:14px;width:auto;border:0;background:transparent;padding:5px 8px}
+nav button:first-child:before{content:'◖)) ';color:#835422}
+button.primary{text-align:center}h3{margin:6px 0 0;color:#74182c}
+progress{display:block;width:100%;accent-color:#004b47}
+article p{margin:5px 0}article:empty{display:none}
+main:focus{outline:none}
+main{min-height:0}
+form input{font-size:16px}
+.welcome{width:clamp(125px,24dvh,204px);margin:0 auto}
+.large main{font-size:19px;line-height:1.65;letter-spacing:.025em}
+.large small{font-size:16px}.large .answers,.large .grid{grid-template-columns:1fr}
+.quiet .art{display:none}.quiet,.quiet *,:host([data-quiet]) #owl{animation:none!important;transition:none!important}
+:host([data-quiet]) #owl:hover{transform:none}
+@media(max-width:350px){.grid,.answers{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.welcome{animation:look .4s ease-out}#owl:hover{transform:translateY(-3px) rotate(-6deg)}}
+</style><button id="owl" aria-label="Abrir Atenea y Auri" title="Atenea y Auri · Ayuda para estudiar"></button><dialog aria-label="Atenea y Auri"><header><button title="Inicio">Atenea y Auri</button><button id="back" hidden>← Atrás</button><button id="home">Inicio</button><button aria-label="Cerrar">✕</button></header><nav aria-label="Lectura"><button id="read">Leer</button><button id="settings">Opciones de lectura</button></nav><main tabindex="-1"></main><form><input aria-label="Consulta" maxlength="240" placeholder="¿Qué quieres aprender hoy?" required><button class="primary" aria-label="Enviar">➜</button></form></dialog>`;
 const $=s=>root.querySelector(s),box=$('dialog'),main=$('main'),input=$('input');
 const sources={"Personajes":[["Gea","Primordial · La Tierra. Surge del Caos. Engendra a Urano. Primero pide a sus hijos que la libren de Urano. Años después, cuando la guerra entre Zeus y los titanes vuelve a desgarrarla, es ella quien recuerda a Zeus que todavía hay gigantes cautivos. Las dos veces cambia el curso de la lucha. Símbolos: La Tierra y sus profundidades."],["Urano","Primordial · El Cielo estrellado. Hijo de Gea. Crono se atreve a desafiarlo. Cuando pierde el poder, Urano anuncia que un hijo de Crono acabará haciendo con él lo que acaba de hacerle a su padre. Su amenaza condiciona incluso la vida de los nietos que aún no han nacido. Símbolos: El cielo, las estrellas."],["Crono","Titán · El titán que temía a sus hijos. Hijo de Gea y Urano. Esposo de Rea. Tras vencer a Urano libera a los titanes, pero mantiene encerrados a los cíclopes y a los hecatónquiros. Mientras los humanos viven felices en la Edad de Oro, él se traga a sus propios hijos para impedir que se cumpla la amenaza de su padre. Símbolos: La hoz y la piedra envuelta en pañales."],["Prometeo","Titán · El aliado de los humanos. Hermano de Epimeteo y padre de Deucalión. Deja que Zeus elija y consigue reservar la carne para los mortales. Luego devuelve el fuego a la Tierra ocultando una astilla en una cáscara de nuez. Ni siquiera encadenado en el Cáucaso deja de ayudar. Allí advierte a Deucalión del diluvio. Símbolos: La astilla, la cáscara de nuez y el águila."],["Zeus","Rey del Olimpo · El soberano del Olimpo. Hijo de Crono y Rea. Libera a sus hermanos y a los gigantes. Más adelante, cuando Prometeo lo engaña, su enfado recae también sobre los seres humanos. En otras historias utiliza su poder para cambiar de aspecto y acercarse a los mortales. Símbolos: El rayo y el monte Olimpo."],["Hera","Reina del Olimpo · La diosa del matrimonio. Hija de Crono y Rea. Hermana y esposa de Zeus. El libro la presenta también como protectora de los partos. En el episodio de Tebas muestra su lado vengativo. Envía a la Esfinge para castigar un crimen y los viajeros sufren las consecuencias de una ofensa cometida en la ciudad. Símbolos: La Esfinge como instrumento del castigo."],["Poseidón","Dios Olímpico · El señor del mar. Hijo de Crono y Rea. En el relato de Perseo conocemos el alcance de su cólera por boca de Andrómeda. Poseidón se ha enfadado con la madre de la joven, pero es la hija quien espera encadenada a que llegue el monstruo marino. Símbolos: El tridente y el mar."],["Atenea","Diosa Olímpica · La inteligencia y la estrategia. Hija de Zeus. Ayuda a Hércules a distinguir la cabeza de oro y a Ulises a encontrar la forma de entrar en Troya. A Perseo le entrega el escudo de bronce. Frente a Aracne, en cambio, la diosa que sabe reconocer una obra perfecta se enfurece al verla. Símbolos: El casco, la lechuza y el escudo."],["Apolo","Dios Olímpico · La música, la poesía y la medicina. Hijo de Zeus y padre de Asclepio. Su victoria sobre Pitón lo vuelve tan orgulloso que se burla de Eros. En la historia de Asclepio aparece como un padre que enseña a curar y que conoce, por su propia experiencia con Corónide, los límites de su poder. Símbolos: La lira, el arco y el laurel."],["Ártemis","Diosa Olímpica · La protectora de Atalanta. Protege a Atalanta y a Hipólito. Ártemis protege a la niña, a la que amamanta una osa. Ella misma la instruye en el arte de la caza. También acude a Asclepio para pedir que devuelva la vida a Hipólito, un príncipe que le era muy devoto. Símbolos: La caza y el bosque."],["Hermes","Dios Olímpico · El mensajero de los dioses. Hijo de Zeus y de la ninfa Maya. Sabe inventar, negociar y encontrar una salida cuando lo descubren. Más tarde conduce a Pandora hasta Epimeteo y proporciona a Perseo unas sandalias aladas, una hoz y un zurrón. Símbolos: La lira y las sandalias aladas."],["Afrodita","Diosa Olímpica · La diosa del amor. Benefactora de Hipómenes antes de su ingratitud. En la carrera de Atalanta, Afrodita escucha la petición de Hipómenes. Le entrega las manzanas y aumenta el peso de la última. Cuando el vencedor asegura que todo se debe a su propio talento, la diosa decide vengarse. Símbolos: Las tres manzanas de oro."],["Hefesto","Dios Olímpico · El herrero de Lemnos. Hijo de Zeus en «La caja de Pandora». Modela a Pandora. Zeus le encarga modelar a Pandora. El herrero se encariña tanto con su creación que introduce a escondidas en la caja un regalo propio. Gracias a él, lo último que reciben los seres humanos es la esperanza. Símbolos: La fragua, la arcilla y la esperanza."],["Dionisos","Dios Olímpico · El dios de la fiesta. Compañero de Sileno y benefactor de Midas. Para agradecer al rey su hospitalidad, Dionisos le permite elegir una recompensa. Antes de concederle el don, le pregunta si está seguro. Cuando Midas regresa desesperado, le explica cómo deshacer el efecto del regalo. Símbolos: El séquito y el río Pactolo."],["Eros","Dios del amor · El Amor. En el primer relato surge del Caos junto con Gea. Para demostrar su poder utiliza dos flechas. La de oro, con punta de diamante, despierta el amor en Apolo. La de hierro, con punta de plomo, provoca el efecto contrario en Dafne. Ninguno siente el impacto. Símbolos: Dos flechas de efectos opuestos."],["Hades","Rey de los muertos · El rey de los muertos. Hijo de Crono y Rea. Como rey de los muertos, se indigna cuando Asclepio devuelve la vida a sus súbditos. En cambio, la música de Orfeo lo conmueve y le permite llevarse a Eurídice bajo una condición. Símbolos: El casco que lo hace invisible y el inframundo."],["Temis","Diosa de la justicia · La diosa de la justicia. Diosa consultada por Deucalión y Pirra. La respuesta de Temis parece exigir una falta de respeto a los difuntos. La confianza de Deucalión en la justicia de la diosa lo lleva a pensar que las palabras deben de tener otro sentido. Símbolos: Las piedras y el oráculo."],["Peneo","Dios Fluvial · El río y el padre de Dafne. Padre de Dafne. A Peneo le disgustaba que su hija no quisiera casarse ni darle nietos. Aun así, cuando ella pide ayuda, utiliza su poder para ponerla a salvo. La ninfa se transforma en el primer laurel. Símbolos: El agua del río y el laurel."],["Caronte","Barquero Infernal · El barquero del Aqueronte. Conduce a Orfeo a la orilla de los muertos. Orfeo le canta una canción que evoca un paseo al sol. Al escucharla, el anciano recuerda a su madre y se echa a llorar. Ese recuerdo explica por qué hace una excepción y acepta al músico en su barca. Símbolos: La barca y el río Aqueronte."],["Hidra de Lerna","Monstruo Acuático · La criatura de Lerna. Nacida en los infiernos, según el relato. Por cada cabeza que pierde le brotan tres. Solo una le concede la inmortalidad. Atenea revela el secreto, pero es un cambio de posición frente al sol lo que permite a Hércules distinguir el oro. Símbolos: La cabeza central de oro y el pantano."],["El Minotauro","Monstruo Híbrido · El prisionero de Cnosos. Hijo de Pasífae y de un toro blanco. El rey recuerda el viaje de Europa y teme que el toro de Pasífae sea un dios disfrazado. Encierra al Minotauro en el laberinto. Nueve años después, Teseo se enfrenta a él con una espada cuya hoja de oro lo deslumbra. Símbolos: Los cuernos y el laberinto."],["La Esfinge","Monstruo Alado · La guardiana del desfiladero. Procede de África y actúa por orden de Hera. Hera la ha enviado para castigar a la ciudad. Cuando los viajeros dejan de pasar, la criatura vuela hasta las murallas. Solo Edipo consigue concentrarse lo suficiente para resolver todas las partes del acertijo. Símbolos: Las alas de águila, la cola de serpiente y el enigma."],["Medusa","Gorgona · La mirada que petrifica. Aparece en las historias de Perseo y Asclepio. Incluso después de su muerte conserva su poder. La cabeza guardada en el zurrón salva a Andrómeda y acaba con Polidectes. En otra narración, Atenea entrega a Asclepio dos frascos con sangre de Medusa. Símbolos: Las serpientes y el reflejo en el bronce."],["Can Cerbero","Guardián · El guardián de las puertas del Hades. Guardián del reino de Hades. Cerbero debe impedir que los vivos pasen al mundo de los muertos. El músico sigue cantando mientras se adentra en el Tártaro. Su voz consigue amansar al guardián y así puede presentarse ante Hades. Símbolos: Las tres cabezas y el umbral del inframundo."],["Centauro Quirón","Centauro Sabio · El maestro de Asclepio. Hijo de Crono y de la ninfa Filira, según la nota del libro. Cuando Asclepio ha aprendido cuanto puede enseñarle su padre, se convierte en discípulo de Quirón. El centauro le enseña a tratar heridas y a cuidar de las personas. Le pide que nunca cobre por ayudarlas. Símbolos: La medicina y la enseñanza."],["Cíclopes y Hecatónquiros","Gigantes · Los gigantes cautivos. Hijos de Gea y Urano. Crono los mantiene prisioneros. Cuando Zeus los libera, los cíclopes fabrican los regalos de los tres hermanos y los hecatónquiros arrojan una lluvia de piedras sobre los titanes. Símbolos: El ojo de los cíclopes y los cien brazos de los hecatónquiros."],["Monstruo marino","Bestia Marina · La amenaza de Andrómeda. Enviado por Poseidón contra el reino de Andrómeda. La criatura nada a gran velocidad. Sus escamas resisten incluso la hoz de Perseo. Cuando el héroe le muestra la cabeza de Medusa, la bestia se transforma en una montaña de coral. Símbolos: Las escamas y el coral."]],"Relatos":[["Urano, Crono y Zeus","Urano encierra a sus hijos. Crono lo destrona y, por miedo a perder el poder, se traga a los suyos. Rea salva a Zeus, que libera a sus hermanos y vence con ayuda de los gigantes."],["Hermes, el astuto ladrón","Hermes roba las vacas de Apolo. Bato da una pista al dueño del rebaño. Ante Zeus, el pequeño consigue intercambiar la lira por las vacas y termina convertido en mensajero."],["Prometeo, el ladrón del fuego","Prometeo consigue que Zeus escoja los huesos y deje la carne a los humanos. Cuando el dios les quita el fuego, el titán lo devuelve oculto en una cáscara de nuez. Zeus lo condena al tormento del Cáucaso."],["La caja de Pandora","Zeus da a Pandora la curiosidad y una caja que le prohíbe abrir. Al abrirla, los males se extienden por el mundo. Al final sale también la esperanza que Hefesto había escondido."],["Deucalión y Pirra","Deucalión y Pirra sobreviven al diluvio y llegan al monte Athos. Comprenden que los huesos de la madre común son piedras. Al arrojarlas, dan origen a una nueva humanidad."],["Apolo y Dafne","Eros enamora a Apolo y provoca en Dafne el rechazo al amor. Apolo la persigue a pesar de su negativa. Su padre, el río Peneo, la convierte en laurel para protegerla."],["Hércules y la hidra de Lerna","De cada cuello cortado brotan tres cabezas. Atenea revela el secreto de la cabeza de oro. Un reflejo del sol permite a Hércules localizarla, cortarla y enterrarla."],["El rapto de Europa","Zeus se convierte en toro para ganarse la confianza de Europa y se la lleva a Creta. La joven permanece allí. El dios deja en el cielo el recuerdo del encuentro en forma de constelación."],["Teseo y el laberinto de Creta","Ariadna consigue la ayuda de Dédalo. Una espada de oro permite a Teseo vencer al Minotauro y un hilo de seda le señala el camino de regreso. Ariadna y él zarpan hacia Atenas."],["El vuelo de Ícaro","Minos encierra a Dédalo e Ícaro. Consiguen escapar con alas de cañas, cera y plumas. Ícaro vuela tan alto que el calor deshace sus alas y cae al mar."],["Edipo y el enigma de la Esfinge","Edipo descifra el enigma de las edades del ser humano y libera a Tebas. Los habitantes lo hacen rey. Sin embargo, él mismo desconoce parte de su historia."],["El médico Asclepio","Asclepio aprende a curar y, con ayuda de Atenea, consigue resucitar a los muertos. Zeus lo fulmina, pero termina reconociendo sus buenas obras y lo convierte en dios."],["La cazadora Atalanta","Hipómenes vence a Atalanta gracias a las manzanas de Afrodita. Su ingratitud provoca la venganza de la diosa. Tras profanar un templo, Cibeles los transforma en leones."],["El desafío de Aracne","Atenea representa el poder divino. Aracne borda acciones vergonzosas de los dioses. La diosa destruye la obra de su rival y termina convirtiéndola en araña."],["El oro de Midas","Dionisos recompensa la hospitalidad de Midas. Su deseo convierte en oro incluso a su perro y a su hija. El rey recurre al dios y recupera a la joven gracias al agua del Pactolo."],["Perseo y la cabeza de Medusa","Polidectes pide a Perseo la cabeza de Medusa. Un escudo le permite verla sin mirarla directamente. El héroe salva a Andrómeda y entrega el zurrón al rey, que acaba petrificado."],["Orfeo en el infierno","El canto de Orfeo le permite llegar ante Hades. Pierde a Eurídice al volverse durante el ascenso. Solo al terminar su propia vida vuelve a reunirse con ella."],["Ulises y el caballo de Troya","Atenea inspira la estratagema de Ulises. Los troyanos desoyen a Casandra y llevan el caballo al templo. Ulises y veinte compañeros salen de su interior y abren las puertas al ejército."]],"Glosario":[["Aljaba o carcaj","Estuche en el que se llevan las flechas. En el relato, Apolo cuelga su aljaba del laurel. También podemos llamarla carcaj."],["Ambrosía","Alimento de los dioses en la mitología griega. En este relato se asocia a la inmortalidad, junto con el néctar."],["Antídoto","Sustancia que neutraliza o contrarresta los efectos de un veneno."],["Arca","En esta historia, embarcación que permite a Deucalión y Pirra sobrevivir al diluvio."],["Argonautas","Héroes que acompañan a Jasón en la expedición en busca del vellocino de oro."],["Artimaña","Truco hábil que se emplea para engañar a alguien o conseguir algo."],["Asedio","Cerco de una población o fortaleza para tomarla o conseguir que se rinda."],["Astilla","Fragmento delgado que se desprende de la madera. Prometeo esconde una astilla encendida en una cáscara de nuez."],["Atalaya","Lugar elevado desde el que se puede vigilar una extensión de terreno. Imagina la vista de los centinelas de Troya desde la muralla."],["Brasa","Materia combustible, por ejemplo madera o carbón, que permanece incandescente después de perder la llama. Se relaciona aquí con el fuego de Prometeo."],["Centauro","Ser mítico con cabeza y torso humanos unidos al cuerpo de un caballo. Quirón es uno de ellos."],["Cíclope","En la versión que leemos, gigante con un solo ojo en el centro de la frente. Los tres cíclopes forjan los regalos de Zeus y sus hermanos."],["Cítara","Instrumento de cuerda de la antigua Grecia emparentado con la lira."],["Desfiladero","Paso estrecho entre elevaciones del terreno. La Esfinge se instala en uno para cerrar el paso a los viajeros."],["Enigma","Problema formulado de manera que la solución queda oculta y exige interpretar pistas."],["Fragua","Lugar donde se calienta el metal para darle forma. Es también el nombre del taller de un herrero."],["Gorgona","En la tradición griega, cada una de tres hermanas de aspecto monstruoso. Medusa es una de ellas. Es un término de ampliación."],["Hecatónquiro","Gigante de cien brazos. El relato atribuye también cincuenta cabezas a cada uno de los tres hermanos."],["Hibris","Desmesura o arrogancia que lleva a sobrepasar los límites que se consideran propios del ser humano. Es un concepto para interpretar el relato."],["Inframundo","Mundo de los muertos. En la historia de Orfeo lo gobierna Hades."],["Laberinto","Lugar con caminos o pasillos entrecruzados en el que resulta difícil orientarse y hallar la salida."],["Lanzadera","Pieza del telar que lleva el hilo de la trama de un lado al otro, entre los hilos de la urdimbre."],["Lira","Instrumento de cuerdas tensadas entre una caja de resonancia y un travesaño sostenido por dos brazos. Se toca pulsando las cuerdas."],["Metamorfosis","Transformación de un ser en otro o cambio de su forma. Dafne adquiere la forma de un laurel."],["Ninfa","Divinidad femenina asociada a un lugar o elemento de la naturaleza, como un bosque o un río."],["Ofrenda","Don que se presenta a una divinidad como muestra de veneración, petición o agradecimiento."],["Oráculo","Respuesta que se atribuye a una divinidad tras una consulta. La palabra también puede designar el lugar donde se consulta."],["Presagio","Señal que se interpreta como anuncio de algo futuro. La nodriza interpreta el trigo como un anuncio de riqueza."],["Profecía","Anuncio de un hecho futuro que se atribuye a un conocimiento sobrenatural."],["Púrpura","En el relato de Aracne, tinte de gran valor obtenido de ciertos moluscos marinos."],["Sacrilegio","Acción que profana algo considerado sagrado, como un templo."],["Soberbia","Actitud de quien se considera superior a los demás y confía en exceso en sus cualidades."],["Telar","Máquina con la que se forman tejidos al entrecruzar hilos."],["Titán","En la primera historia, cada uno de los seis hijos varones de Gea y Urano que pertenecen a la misma generación que las seis titánides. Crono es uno de ellos."],["Tributo","Prestación que una autoridad exige a quienes están bajo su dominio. Aquí Minos exige la entrega de jóvenes."],["Vaticinio","Predicción de un suceso futuro. Casandra anuncia la destrucción de Troya."],["Vellocino","Lana de una oveja o de un carnero que se obtiene junta al esquilarlo. El vellocino de oro es el objeto de la expedición de los argonautas."],["Zurrón","Bolsa grande, tradicionalmente de piel. Perseo guarda en ella la cabeza de Medusa."]],"Expresiones":[["Abrir la caja de Pandora","Hacer algo que desencadena problemas difíciles de controlar. Pandora abre la caja de la que salen los males. Ejemplo: «Al publicar aquel rumor, abrió la caja de Pandora.»"],["El hilo de Ariadna","Pista que permite orientarse en una cuestión complicada. Ariadna entrega a Teseo un hilo de seda para encontrar la salida. Ejemplo: «Una fecha escrita a lápiz fue el hilo de Ariadna que nos permitió ordenar las cartas.»"],["Un caballo de Troya","Algo de apariencia inofensiva que oculta un peligro. Los troyanos introducen en su ciudad al enemigo sin saberlo. Ejemplo: «La oferta gratuita resultó ser un caballo de Troya. Al aceptarla, nos suscribimos a un servicio de pago.»"],["Tener el toque de Midas","Lograr que casi todo lo que se emprende produzca beneficios. El relato muestra también la parte terrible de ese poder. Ejemplo: «Esa editora tiene el toque de Midas. Cada novela que publica acaba entre las más vendidas.»"],["Una tarea hercúlea","Trabajo que requiere un esfuerzo extraordinario. El adjetivo remite a la fuerza de Hércules. Ejemplo: «Clasificar los diez mil libros de la biblioteca fue una tarea hercúlea.»"],["Quedarse de piedra","Quedarse inmóvil o sin palabras por la sorpresa. La mirada de Medusa permite imaginarlo literalmente. Ejemplo: «Me quedé de piedra cuando anunciaron mi nombre.»"],["Dormirse en los laureles","Dejar de esforzarse por confiar demasiado en los éxitos pasados. El laurel se utilizaba para coronar a los vencedores. Ejemplo: «Ganamos la primera ronda, pero aún no podemos dormirnos en los laureles.»"],["Armarse la de Troya","Producirse un alboroto o un enfrentamiento de grandes proporciones. Ejemplo: «Cuando se supo que habían cambiado las reglas a mitad del partido, se armó la de Troya.»"],["Ser un adonis","Se dice de un hombre joven de gran belleza. Adonis pertenece a otra historia de la tradición clásica. Compara esta expresión con la descripción de la belleza de Europa. Ejemplo: «En sus cartas, mi abuela describía a su novio como un auténtico Adonis.»"],["El talón de Aquiles","El punto débil de alguien o algo aparentemente fuerte. Aquiles pertenece a otra historia. Puedes comparar su vulnerabilidad con la de la hidra. Ejemplo: «La ortografía era mi talón de Aquiles, así que empecé a revisar cada borrador.»"],["Un trabajo de Sísifo","Tarea agotadora que vuelve a empezar una y otra vez sin llegar a completarse. Sísifo es otro personaje mítico. Relaciona la expresión con el tormento que se repite en el Cáucaso. Ejemplo: «Recoger las hojas del patio en pleno vendaval parecía un trabajo de Sísifo.»"],["Una odisea","Sucesión de peripecias y dificultades. La expresión alude al viaje de Ulises de regreso a casa, narrado en la Odisea, posterior al episodio del caballo. Ejemplo: «Llegar a la excursión con tres transbordos y una avería fue toda una odisea.»"],["Cantos de sirena","Promesas o propuestas atractivas que pueden conducir a un engaño. El episodio de las sirenas pertenece a la Odisea. Compara el efecto de su canto con el de Orfeo. Ejemplo: «No te dejes llevar por los cantos de sirena de la publicidad.»"],["Perder el hilo","Dejar de seguir el desarrollo de una conversación o explicación. El hilo de Teseo ofrece una imagen para recordar el sentido figurado. Ejemplo: «Me distraje un momento y perdí el hilo de la explicación.»"],["Estar entre la espada y la pared","Encontrarse ante alternativas difíciles. Deucalión y Pirra creen que han de elegir entre desobedecer a Temis y faltar al respeto a los difuntos. Ejemplo: «Me pusieron entre la espada y la pared cuando me pidieron que eligiera a uno de mis dos amigos.»"],["Poner el grito en el cielo","Protestar con gran indignación. Piensa en la reacción de Zeus cuando descubre el engaño del reparto. Ejemplo: «Los vecinos pusieron el grito en el cielo al conocer el cierre de la biblioteca.»"],["Mover cielo y tierra","Hacer todo lo posible para conseguir algo. Orfeo llega hasta el reino de los muertos para recuperar a Eurídice. Ejemplo: «Movimos cielo y tierra para encontrar al dueño del perro.»"],["Ir sobre ruedas","Desarrollarse sin dificultades. ¿En qué momento deja de ir sobre ruedas el plan de Dédalo? Ejemplo: «El ensayo fue sobre ruedas hasta que se apagaron las luces.»"]]};
 const urlFor=k=>'mitos-griegos.html#'+norm(k);
@@ -56,14 +78,14 @@ function remember(){
  back.hidden=false;
 }
 back.onclick=()=>{
- const page=trail.pop();
+ stopVoice();const page=trail.pop();
  if(!page)return home();
  main.replaceChildren(...page.nodes);
  main.focus();main.scrollTop=page.top;
  back.hidden=!trail.length;
 };
 function start(t,save=true){
- if(save)remember();
+ stopVoice();if(save)remember();
  main.replaceChildren();main.focus();main.scrollTop=0;add('h2',t)}
 function card([term,def]){let a=add('article');add('strong',term,a);add('p',def,a)}
 
@@ -71,53 +93,242 @@ function pose(state){
  let art=main.querySelector('.art');if(!art){art=document.createElement('div');main.prepend(art)}
  art.className='art '+state;
 }
+const tales=[["Urano, Crono y Zeus","Gea, Urano, Crono, Prometeo, Zeus, Hera, Poseidón, Eros, Hades, Cíclopes y Hecatónquiros, Zeus, Metis","¿Qué decisión toma Zeus respecto a los cautivos del Tártaro que sus predecesores no habían tomado?"],["Hermes, el astuto ladrón","Zeus, Apolo, Hermes, Zeus, Maya","¿Qué nos enseña sobre Hermes el momento en que cuenta a los dioses presentes?"],["Prometeo, el ladrón del fuego","Prometeo, Zeus, Hermes","¿Qué observa Hermes en la mirada de Prometeo? ¿Cómo interpreta Zeus ese gesto?"],["La caja de Pandora","Prometeo, Zeus, Hermes, Afrodita, Hefesto, Zeus, Epimeteo, Pandora","¿Cómo cambia el desenlace el regalo secreto del herrero?"],["Deucalión y Pirra","Prometeo, Zeus, Temis, Deucalión, Pirra","¿Por qué la confianza en la justicia de Temis ayuda a Deucalión a resolver el enigma?"],["Apolo y Dafne","Apolo, Eros, Peneo, Dafne","¿Qué quiere Dafne? Compara la reacción de Apolo con la de Peneo ante su voluntad."],["Hércules y la hidra de Lerna","Atenea, Hidra de Lerna, Hércules","¿Qué aporta Atenea y qué descubre el propio héroe gracias al sol?"],["El rapto de Europa","Zeus, Zeus, Minos, Europa","¿En qué momento se da cuenta Europa de que el juego se ha convertido en un engaño?"],["Teseo y el laberinto de Creta","El Minotauro, Pasífae, Toro blanco, Minos, Europa, Ariadna, Teseo","¿Por qué necesita Teseo tanto el hilo como la espada? ¿Quién ha hecho posible su victoria?"],["El vuelo de Ícaro","Ícaro, Dédalo","¿En qué cambia la descripción del vuelo cuando seguimos la mirada de Dédalo en lugar de la de Ícaro?"],["Edipo y el enigma de la Esfinge","Hera, La Esfinge","¿Por qué la última pista del enigma es especialmente importante para entender a Edipo?"],["El médico Asclepio","Zeus, Atenea, Apolo, Ártemis, Hades, Medusa, Centauro Quirón, Cíclopes y Hecatónquiros, Filira, Minos, Asclepio, Corónide, Glauco","¿Qué dos límites distintos traspasa Asclepio cuando acepta la petición de Ártemis?"],["La cazadora Atalanta","Ártemis, Afrodita, Atalanta","¿En qué momento de la carrera resulta decisiva la intervención directa de Afrodita?"],["El desafío de Aracne","Crono, Zeus, Poseidón, Atenea, Apolo, Hermes, Afrodita, Eros, Aracne","¿Qué relatos anteriores reconoces en el velo y qué critica Aracne al reunirlos?"],["El oro de Midas","Dionisos, Midas","¿Cómo cambia el valor que da Midas al oro cuando pasa del jardín a los seres que quiere?"],["Perseo y la cabeza de Medusa","Zeus, Poseidón, Atenea, Hermes, Medusa, Monstruo marino, Zeus, Perseo, Dánae, Andrómeda","¿Qué une el anillo de Dánae, el escudo de bronce y la escena de la vejez de Perseo?"],["Orfeo en el infierno","Apolo, Hades, Caronte, Can Cerbero, Orfeo, Eurídice","¿Por qué pierde importancia el miedo a mirar atrás en el último párrafo?"],["Ulises y el caballo de Troya","Atenea, Helena, Ulises","¿Por qué interpretan de manera tan distinta el caballo Casandra y su hermano Deífobo?"]];
+const brief=[
+'Crono teme que sus hijos le quiten el poder. Zeus se salva y libera a sus hermanos.',
+'Hermes roba el ganado de Apolo. La música de la lira ayuda a resolver la disputa.',
+'Prometeo devuelve a los humanos el fuego que Zeus les había quitado. Zeus lo castiga.',
+'Pandora abre la caja por curiosidad. Salen los males y, al final, la esperanza.',
+'Tras el diluvio, Deucalión y Pirra arrojan piedras y de ellas nace una nueva humanidad.',
+'Dafne no quiere que Apolo la persiga. Su padre la protege transformándola en laurel.',
+'A Hércules no le basta con cortar cabezas. Tiene que encontrar la de oro.',
+'Zeus se transforma en toro para acercarse a Europa y llevársela a Creta.',
+'Teseo vence al Minotauro con una espada. El hilo le sirve para encontrar la salida.',
+'Ícaro sube demasiado. El calor deshace sus alas y cae al mar.',
+'Edipo resuelve el enigma y salva Tebas, pero aún ignora parte de su propia historia.',
+'Asclepio aprende incluso a devolver la vida. Zeus primero lo castiga y después lo convierte en dios.',
+'Las manzanas de Afrodita ayudan a Hipómenes a ganar. Olvidarse de dar las gracias tiene consecuencias.',
+'Aracne muestra en su bordado los abusos de los dioses. Atenea acaba transformándola en araña.',
+'Midas descubre que convertir todo en oro también pone en peligro a quienes quiere.',
+'Perseo usa el escudo para mirar a Medusa de forma indirecta y evitar quedar convertido en piedra.',
+'Orfeo consigue llegar hasta Hades, pero al mirar atrás pierde a Eurídice.',
+'Los troyanos introducen el caballo en la ciudad sin saber que dentro se ocultan sus enemigos.'
+];
+const all=Object.values(bank).flat();
+const category=x=>Object.keys(bank).find(k=>bank[k].includes(x));
+const keyOf=x=>category(x)+'|'+x[0];
+const storageKey='auri.estudio.v1';
+let records={},persistent=true;
+try{
+ const data=JSON.parse(localStorage.getItem(storageKey)||'{}');
+ for(const x of all){
+ const id=keyOf(x),v=data[id];
+ if(v&&[v.good,v.total,v.box,v.due].every(n=>Number.isSafeInteger(n)&&n>=0)&&v.box<=5&&v.good<=v.total)records[id]=v;
+ }
+}catch{persistent=false}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(records));persistent=true}catch{persistent=false}
+}
+function record(x,ok){
+ const id=keyOf(x),v=records[id]||{good:0,total:0,box:0};
+ v.total++;v.good+=Number(ok);v.failed=!ok;
+ v.box=ok?Math.min(5,v.box+1):0;
+ const date=new Date();date.setDate(date.getDate()+[0,1,3,7,14,30][v.box]);date.setHours(0,0,0,0);
+ v.due=date.getTime();records[id]=v;save()
+}
+function shuffle(items){
+ const a=items.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const failures=()=>all.filter(x=>records[keyOf(x)]?.failed);
+const due=()=>all.filter(x=>records[keyOf(x)]?.due<=Date.now());
+function priority(items){
+ return shuffle(items).sort((a,b)=>(records[keyOf(a)]?.due??Date.now())-(records[keyOf(b)]?.due??Date.now()))
+}
+function quick(){
+ const queue=[...new Set([...shuffle(failures()),...shuffle(due()),...priority(all)])];
+ run('5 minutos','Repaso mixto',queue.slice(0,5))
+}
+function progress(){
+ start('Mi progreso');const list=Object.values(records);
+ const total=list.reduce((n,x)=>n+x.total,0),ok=list.reduce((n,x)=>n+x.good,0);
+ add('p',total?ok+' aciertos en '+total+' respuestas · '+list.length+' fichas practicadas.':'Tu primer repaso aparecerá aquí. Empieza con cinco preguntas.');
+ add('small','Incluye tus autoevaluaciones con tarjetas. Estos datos son personales y orientativos.');
+ btn('Tengo 5 minutos',quick,main,'primary');
+ if(due().length)btn('Repasar hoy · '+due().length,()=>run('Tarjetas','Pendientes',priority(due())));
+ for(const [k,items] of Object.entries(bank)){
+ const vs=items.map(x=>records[keyOf(x)]).filter(Boolean);
+ const attempts=vs.reduce((n,v)=>n+v.total,0),hits=vs.reduce((n,v)=>n+v.good,0);
+ const a=add('article');add('strong',k,a);add('p',attempts?hits+' de '+attempts+' aciertos · '+vs.length+' de '+items.length+' fichas vistas.':'Sin practicar',a);
+ const bar=add('progress','',a);bar.max=items.length;bar.value=vs.length;bar.setAttribute('aria-label','Fichas vistas de '+k)
+ }
+ add('h3','Cuaderno de errores');
+ if(failures().length){
+ btn('Practicar mis errores',()=>run('Ejercicios','Mis errores',shuffle(failures())));
+ failures().forEach(x=>btn(x[0],()=>lesson(x)))
+ }else add('p','No tienes errores pendientes.');
+ const next=list.filter(x=>x.due>Date.now()).sort((a,b)=>a.due-b.due)[0];
+ if(next)add('p','Próximo repaso programado para el '+new Date(next.due).toLocaleDateString('es-ES')+'.');
+ add('small','Cada acierto aplaza la ficha 1, 3, 7, 14 o 30 días. Si fallas, vuelve al repaso de hoy.');
+ add('small',persistent?'Solo en este navegador. Si compartes el equipo, otras personas pueden ver tu progreso.':'El navegador no permite guardar el progreso. Solo estará disponible en esta página.');
+ if(total)btn('Borrar mi progreso',()=>{
+ start('¿Borrar el progreso en este navegador?');add('p','Se perderán las estadísticas y el cuaderno de errores.');
+ btn('Cancelar',back.onclick);btn('Sí, borrar',()=>{records={};save();home();if(!persistent)add('p','No se pudo actualizar el almacenamiento del navegador.')})
+ })
+}
+function guidance(){
+ start('Aprender a estudiar');
+ add('p','Empieza sin mirar los apuntes. Después comprueba qué has recordado y qué necesitas volver a practicar.');
+ btn('Tengo 5 minutos',quick,main,'primary');
+ btn('Explicarlo con mis palabras',()=>lesson(priority(all)[0]));
+ btn('Preparar un plan de estudio',()=>{
+ start('Mi plan de estudio');const label=add('label','¿Qué día tienes el examen?');const date=add('input','',label);date.type='date';
+ const now=new Date();now.setHours(0,0,0,0);const out=add('section');
+ btn('Organizar mis repasos',()=>{
+ out.replaceChildren();const n=Math.round((new Date(date.value+'T00:00:00')-now)/86400000);
+ if(!Number.isFinite(n)||n<0)return add('p','Elige hoy o una fecha posterior.',out);
+ const stages=['Explica sin mirar tres ideas y compruébalas con el resumen.','Mezcla tarjetas de dos temas. Marca las que te cueste recordar.','Haz un simulacro sin pistas. Revisa solo los fallos.','Recupera de memoria las ideas difíciles y descansa.'];
+ stages.forEach((v,i)=>{const d=new Date(now);d.setDate(d.getDate()+Math.round(n*[0,.4,.8,1][i]));add('strong',d.toLocaleDateString('es-ES')+' · '+(i+1),out);add('p',v,out)})
+ })
+ });
+ card(['Recupera','Cierra la ficha y explica qué ocurre, por qué ocurre y qué cambia al final.']);
+ card(['Compara','Alterna dos relatos. Busca una semejanza y una diferencia entre sus protagonistas.']);
+ card(['Comprueba','Vuelve a tu ficha, localiza una idea que te faltaba y repítela mañana sin mirar.']);
+ btn('Mi progreso',progress)
+}
+function writing(){
+ start('Mejorar mi escritura');add('p','Pega un borrador sin datos personales. Solo se analiza en esta pantalla y no se guarda en el progreso.');
+ const text=add('textarea');text.maxLength=8000;text.setAttribute('aria-label','Borrador');text.placeholder='Escribe aquí tu texto…';
+ btn('Revisar mi borrador',()=>{const s=text.value.trim();out.replaceChildren();
+ if(!s)return add('p','Escribe una frase para empezar.',out);
+ const sentences=s.split(/[.!?\n]+/).filter(x=>x.trim());
+ const repeats=s.match(/\b([a-záéíóúñ]+)\s+\1\b/gi)||[];
+ const long=sentences.filter(x=>x.trim().split(/\s+/).length>28);
+ add('strong',s.split(/\s+/).length+' palabras',out);
+ if(repeats.length)add('p','Revisa estas repeticiones: '+repeats.slice(0,5).join(', '),out);
+ if(long.length)add('p','Prueba a separar las ideas de esta frase: «'+long[0].trim()+'».',out);
+ if(!/[.!?…»”]$/.test(s))add('p','Comprueba si falta un signo de cierre al final.',out);
+ if(/^[a-záéíóúñ]/.test(s))add('p','Comprueba la mayúscula inicial.',out);
+ add('p','¿Cada párrafo desarrolla una idea? Si explicas una causa, prueba con «porque». Si señalas el resultado, prueba con «por eso».',out);
+ add('small','Revisión orientativa de forma. No detecta todos los errores ni evalúa el contenido.',out);
+ out.scrollIntoView({block:'nearest'})
+ },main,'primary');const out=add('article');out.setAttribute('aria-live','polite');text.oninput=()=>out.replaceChildren();
+ btn('Vaciar borrador',()=>{text.value='';out.replaceChildren();text.focus()})
+}
+function simple(x){
+ const i=bank.Relatos.indexOf(x);
+ if(i>=0)return brief[i];
+ return x[1].split(/(?<=[.!?])\s+/).slice(0,category(x)==='Personajes'?2:1).join(' ')
+}
+function lesson(x){
+ const k=category(x),story=tales[bank.Relatos.indexOf(x)];
+ start(x[0]);pose('study');add('small','Mitos griegos · '+k);
+ add('article',simple(x));
+ const more=btn('Quiero saber más',()=>{more.remove();body.textContent=x[1];simplify(body,x[1])});
+ const body=add('section');
+ if(story)card(['Personajes',story[1]]);
+ if(x[1].includes('Ejemplo:'))btn('Ver un ejemplo',()=>{body.textContent=x[1].split('Ejemplo:')[1]});
+ add('strong','Explícalo con tus palabras');
+ add('p',story?story[2]:'¿Cómo se lo explicarías a alguien que no conoce «'+x[0]+'»?');
+ const answer=add('textarea');answer.placeholder='Ensaya una respuesta o hazlo en voz alta…';answer.setAttribute('aria-label','Respuesta personal');answer.maxLength=2000;
+ const hints=add('section');let turn=0;
+ const steps=story?['Elige un personaje. ¿Qué intenta conseguir?','Busca el momento en que cambia su situación. ¿Qué lo provoca?']:['Busca la palabra que mejor describe la idea.','Piensa en una escena o una situación en la que puedas usarla.'];
+ const hint=btn('Dame una pista',()=>{add('p',steps[turn++],hints);if(turn===steps.length)hint.remove();else hint.textContent='Otra pista'});
+ btn('Comparar con la ficha',()=>{
+ start('Comprueba tu explicación');pose('found');if(answer.value.trim())card(['Tu respuesta',answer.value]);card(x);
+ add('p','¿Qué idea has explicado bien? ¿Qué detalle podrías añadir? Tú decides si necesitas volver a practicar.');
+ const r=row();for(const ok of [false,true])btn(ok?'Lo entiendo':'Repasar',()=>{record(x,ok);home();progress()},r)
+ });
+ btn('Practicar este tema',()=>run('Ejercicios',k,[x,...shuffle(bank[k].filter(y=>y!==x)).slice(0,4)]));
+ const link=add('a','Fuente · '+k);link.href=urlFor(k);link.onclick=()=>box.close()
+}
+function context(){
+ const name=document.querySelector('dialog.ficha-mitos[open] #nombre')?.textContent?.trim();
+ const item=all.find(x=>x[0]===name);
+ if(item){btn('Repasar «'+name+'»',()=>lesson(item),main,'primary');return}
+ if(location.pathname.endsWith('mitos-griegos.html')){
+ const k=Object.keys(bank).find(k=>'#'+norm(k)===location.hash)||'Relatos';
+ btn('Mitos griegos · '+k,()=>run('Resumen',k),main,'primary')
+ }else if(location.pathname.endsWith('el-hilo-de-los-dioses.html')){
+ btn('El hilo de los dioses · Practicar expresiones',()=>run('Ejercicios','Expresiones'),main,'primary')
+ }else{
+ const m=location.pathname.match(/(\d)-(eso|bachillerato)\.html$/);
+ if(m)btn('Ver temas de '+m[1]+'.º de '+(m[2]==='eso'?'ESO':'Bachillerato'),()=>{
+ start('Temas de este curso');
+ const topics=[...document.querySelectorAll('section[id^="temas-"]')];
+ for(const el of topics){const a=add('a',el.querySelector('h3')?.textContent||el.id);a.href='#'+el.id;a.onclick=()=>box.close()}
+ if(!topics.length)add('p','Consulta los apartados disponibles en tu página de curso.')
+ })
+ }
+}
 function home(){
- trail.length=0;back.hidden=true;start('¿Qué necesitas hoy?',false);main.prepend(add('div','',main,'art'));
- btn('Resolver una duda o buscar →',()=>{start('Consulta los temas y el índice');pose('study');add('p','Escribe tu pregunta abajo. Prueba con «¿Qué significa abrir la caja de Pandora?»');input.focus()});
- let r=row();btn('Simulacro',()=>choose('Examen'),r);btn('Ejercicios',()=>choose('Ejercicios'),r);
- r=row();btn('Resumen',()=>choose('Resumen'),r);btn('Tarjetas',()=>choose('Tarjetas'),r);
- btn('Explorar el glosario',()=>run('Resumen','Glosario'));
- add('small','Busco en esta web. Puedes estudiar los mitos griegos o localizar otros materiales.');
+ trail.length=0;back.hidden=true;start('¿Qué necesitas hoy?',false);main.prepend(add('div','',main,'art welcome'));
+ context();
+ const grid=add('section','',main,'grid');
+ const choices=[
+ ['Resolver una duda',()=>{start('¿Qué quieres entender?');pose('study');add('p','Pregunta abajo o elige una consulta de ejemplo.');for(const q of ['¿Por qué cayó Ícaro?','¿Qué significa abrir la caja de Pandora?','¿Quién era Atenea?'])btn(q,()=>ask(q));input.focus()}],
+ ['Preparar un examen',()=>choose('Examen')],['Practicar',()=>choose('Ejercicios')],['Tarjetas',()=>choose('Tarjetas')],
+ ['Resumir y organizar',()=>choose('Resumen')],['Mejorar mi escritura',writing],['Aprender a estudiar',guidance],['Mi progreso',progress]
+ ];
+ choices.forEach(([label,action])=>btn(label,action,grid));
+ btn('Tengo 5 minutos'+(due().length?' · '+due().length+' pendientes':''),quick,main,'primary');
+ add('small','Actividades de Mitos griegos · Búsqueda en toda la web. El progreso se guarda en este navegador.');
 }
 function choose(mode){
- start(mode);pose('study');add('p','Elige el tema que quieres repasar.');
+ start(mode);pose('study');add('p','Mitos griegos · Elige un tema.');
  for(let k in bank)btn(k,()=>run(mode,k));
- 
+ if(mode==='Examen'||mode==='Ejercicios')btn('Mezclar los cuatro temas',()=>run(mode,'Repaso mixto',shuffle(Object.values(bank).flatMap(arr=>shuffle(arr).slice(0,2)))));
+ if(failures().length&&mode!=='Resumen')btn('Practicar mis errores',()=>run(mode,'Mis errores',shuffle(failures()).slice(0,10)))
 }
-function run(mode,k){
- let list=bank[k];start(mode+' · '+k);
- const source=()=>{let a=add('a','Fuente · Mitos griegos · '+k);a.href=urlFor(k);a.onclick=()=>box.close()};
- if(mode==='Resumen'){pose('study');source();
- list.forEach(card);btn('Repasar con tarjetas',()=>run('Tarjetas',k));return
+function run(mode,k,custom){
+ start(mode+' · '+k);
+ if(mode==='Resumen'){
+ pose('study');add('p','Elige una ficha para profundizar o explicarla con tus palabras.');
+ btn('Repasar con tarjetas',()=>run('Tarjetas',k),main,'primary');
+ for(const x of bank[k]){const a=add('article');btn(x[0]+' ↗',()=>lesson(x),a);add('p',simple(x),a)}
+ return
  }
- let deck=[...list];for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
- if(mode==='Examen')deck=deck.slice(0,5);else if(mode==='Ejercicios')deck=deck.slice(0,8);
- let i=0,miss=[];
+ const exam=mode==='Examen',flash=mode==='Tarjetas',mini=mode==='5 minutos';
+ let deck=custom||(flash?priority(bank[k]):shuffle(bank[k]).slice(0,exam?5:8)),i=0,miss=[],used=false;
  function step(){
  start(mode+' · '+k,false);
- pose(i===deck.length&&!miss.length?'found':'study');if(i===deck.length){
+ pose(i===deck.length&&!miss.length?'found':'study');
+ if(i===deck.length){
  add('p','Aciertos: '+(i-miss.length)+' de '+i+' · '+((i-miss.length)*10/i).toFixed(1)+'/10');
- if(miss.length){add('strong','Para repasar');miss.forEach(card);btn('Repetir los fallos',()=>{deck=miss;miss=[];i=0;step()})}
+ if(miss.length){add('strong','Para repasar');btn('Repetir los fallos',()=>{deck=miss;miss=[];i=0;step()});miss.forEach(card)}
  else add('p','¡Muy bien! Has completado el repaso.');
- source();btn('Volver a empezar',()=>run(mode,k));return
+ add('p','Antes de terminar, ¿qué te ha ayudado a recordar la respuesta?');
+ btn('Ver mi progreso',progress);btn('Otra ronda',()=>run(mode,k,custom&&shuffle(custom)));return
  }
- const item=deck[i],flash=mode==='Tarjetas';
- add('small',(i+1)+' de '+deck.length);
+ const item=deck[i],topic=category(item);
+ add('small',topic+' · '+(i+1)+' de '+deck.length+(mini?' · Un minuto por pregunta, sin límite de tiempo':''));
  add('article',flash?item[0]:item[2]);
  function advance(ok){if(!ok)miss.push(item);i++;step()}
+ function mark(ok){if(!used)record(item,ok);used=false;advance(ok)}
  if(flash){
- let show=btn('Ver respuesta',()=>{show.remove();pose('found');card(item);let r=row();btn('Repasar',()=>advance(false),r);btn('Lo sabía',()=>advance(true),r,'primary')});
- add('small','Autoevaluación · responde mentalmente antes de mirar.');return
+ let show=btn('Ver respuesta',()=>{show.remove();pose('found');card(item);let r=row();btn('Repasar',()=>mark(false),r);btn('Lo sabía',()=>mark(true),r,'primary')});
+ add('small','Responde mentalmente antes de mirar.');return
  }
- const answers=add('section');const wrong=list.filter(x=>x!==item);let opts=[item];while(opts.length<4)opts.splice(Math.floor(Math.random()*(opts.length+1)),0,wrong.splice(Math.floor(Math.random()*wrong.length),1)[0]);for(let opt of opts)btn(opt[0],()=>{
- let ok=opt===item;
- if(mode==='Examen')return advance(ok);
- pose(ok?'found':'study');answers.remove();add('p',ok?'¡Correcto!':'La respuesta es…');card(item);source();btn('Continuar',()=>advance(ok),main,'primary')
- },answers).style.marginBottom='7px'
+ const answers=add('section','',main,'answers');
+ const opts=shuffle([item,...shuffle(bank[topic].filter(x=>x!==item)).slice(0,3)]);
+ const help=add('section');
+ if(!exam){
+ const hint=btn('Dame una pista',()=>{
+ const wrong=[...answers.children].filter((b,j)=>opts[j]!==item&&!b.disabled);
+ if(wrong.length>1){wrong[0].disabled=true;hint.textContent='Otra pista';if(wrong.length===2)hint.remove()}
+ },help)
+ }
+ for(const opt of opts)btn(opt[0],()=>{
+ const ok=opt===item;
+ if(exam)return mark(ok);
+ record(item,ok);used=true;pose(ok?'found':'study');answers.remove();help.remove();add('p',ok?'¡Correcto!':'Elegiste «'+opt[0]+'». La respuesta es…');card(item);
+ btn('Continuar',()=>mark(ok),main,'primary');btn('Ver explicación y pistas',()=>lesson(item));
+ main.scrollTop=main.scrollHeight;
+ },answers)
  }
  step()
 }
-
 const stop=new Set('el la los las un una unos unas de del a al en y o es son era fue eran quien quienes que como cuando donde para por me mi se su sus hay cual cuales significa significado quiere decir explica explicame dime sobre puedes necesito saber hazme hacer dame quiero prepara preparame cuento historia mito mitos griegos resumen resumeme ejercicios ejercicio examen simulacro tarjetas practica practicar'.split(' '));
 const alias={cayo:'cae',cayera:'cae',caida:'cae',caer:'cae',robo:'ladron',roba:'ladron',robar:'ladron',padre:'padre',convirtio:'convierte',vencio:'vencer',mato:'vencer',abrio:'abrir',abrió:'abrir',vuelo:'vuelo',volo:'vuela',ayudo:'ayuda',hizo:'',paso:'',ocurrio:'',sucedio:'',le:'',lo:'',las:'',fueron:'',tambien:'',sus:'',quiere:'',contar:'',cuentame:'',trata:'',mitologia:'',griega:''};
 const words=s=>norm(s).split(/\s+/).filter(w=>w&&!stop.has(w)).map(w=>Object.hasOwn(alias,w)?alias[w]:w).filter(Boolean);
@@ -190,11 +401,15 @@ function ask(q){
  if(!main.children.length)home();
  q=reformulate(q);
  const hits=findAnswer(q),s=norm(q);
+ if(/5 minutos|cinco minutos/.test(s))return quick();
+ if(/mis errores|mi progreso/.test(s))return progress();
+ if(/revisar mi texto|mejorar mi escritura/.test(s))return writing();
+ if(/plan de estudio|aprender a estudiar/.test(s))return guidance();
  const mode=/examen|simulacro/.test(s)?'Examen':/tarjeta/.test(s)?'Tarjetas':/ejercicio|practica/.test(s)?'Ejercicios':'';
- if(mode){choose(mode);add('small',q);return}if(/resum/.test(s)&&!hits.length&&!words(q).length)return choose('Resumen');
+ if(mode){const k=Object.keys(bank).find(k=>s.includes(norm(k)));if(k)return run(mode,k);choose(mode);add('small',q);return}if(/resum/.test(s)&&!hits.length&&!words(q).length)return choose('Resumen');
  start('Tu consulta');pose(hits.length?'found':'study');add('p',q);
  if(!hits.length){add('p','No encuentro una explicación en las fichas publicadas. Prueba con otra palabra clave.');btn('Ver temas',()=>choose('Resumen'))}
- else{show(hits[0],main);btn('Practicar · '+hits[0].k,()=>run('Ejercicios',hits[0].k));hits.slice(1,3).forEach(e=>show(e,main))}
+ else{const item=bank[hits[0].k].find(x=>x[0]===hits[0].t);if(item){if(hits[0].k==='Relatos')add('article',simple(item));btn('Explorar paso a paso',()=>lesson(item),main,'primary')}show(hits[0],main);btn('Practicar · '+hits[0].k,()=>run('Ejercicios',hits[0].k));hits.slice(1,3).forEach(e=>show(e,main))}
  for(let [t,c,url] of links(q)){let a=add('a',t+' · '+c,main);a.href=url;a.onclick=()=>box.close()}
 }
 const style=document.createElement('style');
@@ -219,7 +434,50 @@ query.addEventListener('input',answerBar);
 query.addEventListener('keydown',e=>{if(e.key==='Enter'&&query.value.trim()&&!e.isComposing&&(findAnswer(query.value).length||!results.children.length||/[¿?]/.test(query.value))){e.preventDefault();const q=query.value.trim();query.value='';query.dispatchEvent(new Event('input'));box.showModal();ask(q)}});
 if(query.value)answerBar();
 $('form').onsubmit=e=>{e.preventDefault();let q=input.value.trim();if(q){input.value='';ask(q)}};
-$('#owl').onclick=()=>{box.showModal();if(!main.children.length)home();else main.focus()};
+const prefsKey='auri.lectura.v1';
+let prefs={};try{const saved=JSON.parse(localStorage.getItem(prefsKey)||'{}');prefs={quiet:!!saved?.quiet,large:!!saved?.large}}catch{}
+function apply(){
+ box.classList.toggle('large',!!prefs.large);box.classList.toggle('quiet',!!prefs.quiet);
+ host.toggleAttribute('data-quiet',!!prefs.quiet)
+}
+apply();
+function settings(){
+ start('Opciones de lectura');
+ for(const [key,title] of [['large','Ampliar letra y espaciado'],['quiet','Reducir movimiento y ocultar ilustraciones']]){
+ const b=btn(title,()=>{prefs[key]=!prefs[key];apply();sync();try{localStorage.setItem(prefsKey,JSON.stringify(prefs))}catch{}});
+ function sync(){b.textContent=(prefs[key]?'✓ ':'')+title;b.setAttribute('aria-pressed',String(!!prefs[key]))}sync()
+ }
+ add('p','Pulsa «Leer» en cualquier pantalla para escucharla con una voz local en español, si tu dispositivo dispone de ella. Pulsa de nuevo para detenerla.');
+ add('small','Puedes responder en voz alta durante el repaso. No se graba audio.')
+}
+let speaking=null;
+const read=$('#read');
+function stopVoice(){if(speaking){speaking=null;window.speechSynthesis?.cancel();read.textContent='Leer'}}
+read.onclick=()=>{
+ if(speaking)return stopVoice();
+ const synth=window.speechSynthesis;
+ const voice=synth?.getVoices().find(v=>v.localService&&/^es/i.test(v.lang));
+ if(!voice){read.textContent='Sin voz local';return}
+ const speech=new SpeechSynthesisUtterance(main.innerText);speech.voice=voice;speech.lang=voice.lang;speech.rate=.93;
+ speaking=speech;read.textContent='Parar';speech.onend=speech.onerror=()=>{if(speaking===speech){speaking=null;read.textContent='Leer'}};synth.speak(speech)
+};
+window.speechSynthesis?.getVoices();
+box.onclose=stopVoice;
+$('#settings').onclick=settings;
+const reading=document.querySelector('dialog.ficha-mitos');
+if(reading){
+ const attach=()=>{
+ const title=reading.querySelector('#nombre');
+ if(!title||reading.querySelector('[data-auri]'))return;
+ const control=document.createElement('button');control.type='button';control.dataset.auri='1';control.textContent='Repasar con Atenea y Auri';
+ control.style.cssText='display:block;margin:12px auto;border:1px solid #bf9559;border-radius:22px;background:#004b47;color:white;padding:10px 18px;font:600 16px system-ui;cursor:pointer';
+ control.onclick=()=>{box.showModal();home();const x=all.find(x=>x[0]===title.textContent.trim());if(x)lesson(x)};
+ title.parentElement.after(control)
+ };
+ new MutationObserver(attach).observe(reading,{subtree:true,childList:true});attach()
+}
+
+$('#owl').onclick=()=>{box.showModal();if(!main.children.length||!trail.length)home();else main.focus()};
 $('header button').onclick=$('#home').onclick=home;
 $('header button:last-child').onclick=()=>box.close();
 box.onkeydown=e=>e.stopPropagation();
