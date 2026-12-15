@@ -47,17 +47,17 @@ const searchIndex = [
   [
     "Mayúsculas",
     "1.º de ESO",
-    "1-eso.html#temas-1"
+    "1-eso.html#tema-1-1"
   ],
   [
     "Acentuación",
     "1.º de ESO",
-    "1-eso.html#temas-1"
+    "1-eso.html#tema-1-2"
   ],
   [
     "Tilde diacrítica",
     "1.º de ESO",
-    "1-eso.html#temas-1"
+    "1-eso.html#tema-1-3"
   ],
   [
     "Gramática",
@@ -67,52 +67,52 @@ const searchIndex = [
   [
     "El sustantivo",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-1"
   ],
   [
     "Los determinantes",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-2"
   ],
   [
     "Los pronombres",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-3"
   ],
   [
     "El grupo nominal",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-4"
   ],
   [
     "El adjetivo",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-5"
   ],
   [
     "El verbo",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-6"
   ],
   [
     "El adverbio",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-7"
   ],
   [
     "La preposición",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-8"
   ],
   [
     "La conjunción",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-9"
   ],
   [
     "La interjección",
     "1.º de ESO",
-    "1-eso.html#temas-2"
+    "1-eso.html#tema-2-10"
   ],
   [
     "Comunicación y escritura",
@@ -122,22 +122,22 @@ const searchIndex = [
   [
     "La comunicación",
     "1.º de ESO",
-    "1-eso.html#temas-3"
+    "1-eso.html#tema-3-1"
   ],
   [
     "La noticia",
     "1.º de ESO",
-    "1-eso.html#temas-3"
+    "1-eso.html#tema-3-2"
   ],
   [
     "El relato",
     "1.º de ESO",
-    "1-eso.html#temas-3"
+    "1-eso.html#tema-3-3"
   ],
   [
     "Mi autobiografía",
     "1.º de ESO",
-    "1-eso.html#temas-3"
+    "1-eso.html#tema-3-4"
   ],
   [
     "Lectura",
@@ -145,7 +145,7 @@ const searchIndex = [
     "1-eso.html#temas-4"
   ],
   [
-    "Mitología", "1.º de ESO · Lectura", "1-eso.html#mitologia"
+    "Mitología", "1.º de ESO · Lectura", "mitos-griegos.html"
   ],
   [
     "Mitos griegos", "1.º de ESO · Mitología", "mitos-griegos.html"
@@ -153,7 +153,7 @@ const searchIndex = [
   [
     "Comprensión lectora",
     "1.º de ESO",
-    "1-eso.html#temas-4"
+    "1-eso.html#tema-4-1"
   ],
   [
     "2.º de Bachillerato",
@@ -173,17 +173,17 @@ const searchIndex = [
   [
     "Clases de palabras",
     "2.º de ESO",
-    "2-eso.html#temas-1"
+    "2-eso.html#tema-1-1"
   ],
   [
     "Grupos sintácticos",
     "2.º de ESO",
-    "2-eso.html#temas-1"
+    "2-eso.html#tema-1-2"
   ],
   [
     "Sujeto y predicado",
     "2.º de ESO",
-    "2-eso.html#temas-1"
+    "2-eso.html#tema-1-3"
   ],
   [
     "Comunicación y escritura",
@@ -193,17 +193,17 @@ const searchIndex = [
   [
     "Narración y descripción",
     "2.º de ESO",
-    "2-eso.html#temas-2"
+    "2-eso.html#tema-2-1"
   ],
   [
     "El diálogo",
     "2.º de ESO",
-    "2-eso.html#temas-2"
+    "2-eso.html#tema-2-2"
   ],
   [
     "Redacciones de autoconocimiento",
     "2.º de ESO",
-    "2-eso.html#temas-2"
+    "2-eso.html#tema-2-3"
   ],
   [
     "Lectura y literatura",
@@ -213,12 +213,12 @@ const searchIndex = [
   [
     "El cuento y la moraleja",
     "2.º de ESO",
-    "2-eso.html#temas-3"
+    "2-eso.html#tema-3-1"
   ],
   [
     "El conde Lucanor",
     "2.º de ESO",
-    "2-eso.html#temas-3"
+    "2-eso.html#tema-3-2"
   ],
   [
     "3.º de ESO",
@@ -233,37 +233,37 @@ const searchIndex = [
   [
     "Contexto de la Edad Media",
     "3.º de ESO",
-    "3-eso.html#temas-1"
+    "3-eso.html#tema-1-1"
   ],
   [
     "Lírica popular: jarchas, cantigas y villancicos",
     "3.º de ESO",
-    "3-eso.html#temas-1"
+    "3-eso.html#tema-1-2"
   ],
   [
     "Mester de juglaría y Cantar de mio Cid",
     "3.º de ESO",
-    "3-eso.html#temas-1"
+    "3-eso.html#tema-1-3"
   ],
   [
     "Mester de clerecía: Berceo y el Arcipreste de Hita",
     "3.º de ESO",
-    "3-eso.html#temas-1"
+    "3-eso.html#tema-1-4"
   ],
   [
     "Don Juan Manuel y El conde Lucanor",
     "3.º de ESO",
-    "3-eso.html#temas-1"
+    "3-eso.html#tema-1-5"
   ],
   [
     "Jorge Manrique y las Coplas",
     "3.º de ESO",
-    "3-eso.html#temas-1"
+    "3-eso.html#tema-1-6"
   ],
   [
     "La Celestina",
     "3.º de ESO",
-    "3-eso.html#temas-1"
+    "3-eso.html#tema-1-7"
   ],
   [
     "Comunicación y escritura",
@@ -273,12 +273,12 @@ const searchIndex = [
   [
     "El texto explicativo",
     "3.º de ESO",
-    "3-eso.html#temas-2"
+    "3-eso.html#tema-2-1"
   ],
   [
     "Planificación, redacción y revisión",
     "3.º de ESO",
-    "3-eso.html#temas-2"
+    "3-eso.html#tema-2-2"
   ],
   [
     "Lecturas",
@@ -288,12 +288,12 @@ const searchIndex = [
   [
     "Relatos fantásticos y de terror",
     "3.º de ESO",
-    "3-eso.html#temas-3"
+    "3-eso.html#tema-3-1"
   ],
   [
     "Rebeldes",
     "3.º de ESO",
-    "3-eso.html#temas-3"
+    "3-eso.html#tema-3-2"
   ],
   [
     "4.º de ESO",
@@ -308,17 +308,17 @@ const searchIndex = [
   [
     "La oración simple",
     "4.º de ESO",
-    "4-eso.html#temas-1"
+    "4-eso.html#tema-1-1"
   ],
   [
     "La oración compuesta",
     "4.º de ESO",
-    "4-eso.html#temas-1"
+    "4-eso.html#tema-1-2"
   ],
   [
     "Léxico y formación de palabras",
     "4.º de ESO",
-    "4-eso.html#temas-1"
+    "4-eso.html#tema-1-3"
   ],
   [
     "Comunicación y escritura",
@@ -328,17 +328,17 @@ const searchIndex = [
   [
     "El texto argumentativo",
     "4.º de ESO",
-    "4-eso.html#temas-2"
+    "4-eso.html#tema-2-1"
   ],
   [
     "Cohesión y conectores",
     "4.º de ESO",
-    "4-eso.html#temas-2"
+    "4-eso.html#tema-2-2"
   ],
   [
     "Comentario de texto",
     "4.º de ESO",
-    "4-eso.html#temas-2"
+    "4-eso.html#tema-2-3"
   ],
   [
     "Literatura",
@@ -348,22 +348,22 @@ const searchIndex = [
   [
     "Romanticismo y Realismo",
     "4.º de ESO",
-    "4-eso.html#temas-3"
+    "4-eso.html#tema-3-1"
   ],
   [
     "Modernismo y Generación del 98",
     "4.º de ESO",
-    "4-eso.html#temas-3"
+    "4-eso.html#tema-3-2"
   ],
   [
     "Generación del 27",
     "4.º de ESO",
-    "4-eso.html#temas-3"
+    "4-eso.html#tema-3-3"
   ],
   [
     "Literatura contemporánea",
     "4.º de ESO",
-    "4-eso.html#temas-3"
+    "4-eso.html#tema-3-4"
   ]
 ];
 
