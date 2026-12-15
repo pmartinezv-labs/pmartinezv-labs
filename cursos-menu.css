@@ -125,3 +125,11 @@ main .temario-curso>p:only-of-type{padding:.75rem;border-radius:.5rem;background
  .site-header .course-menu-panel details[open]>summary>a{color:var(--tinta);text-decoration:underline;text-underline-offset:.35em}
  .site-header .course-menu-panel .course-menu-group>ul{background:var(--surface)}
 }
+
+.site-header .course-menu-panel .accesos-indice{display:grid;grid-template-columns:1fr;margin:0 0 .4rem;padding:0 0 .45rem;border-bottom:1px solid var(--line);gap:0;clear:both}
+.site-header .course-menu-panel .accesos-indice a{font-size:.94rem;font-weight:600;gap:.7rem;padding:.4rem .65rem;color:var(--ink)}
+.site-header .accesos-indice svg{color:var(--tinta);flex:none}
+.site-header .course-menu-panel .course-menu-group li>a.area-directa{display:flex;align-items:center;font-weight:650;font-size:1rem;line-height:1.35;min-height:44px;margin:0;padding:.55rem .65rem;color:var(--ink)}
+.site-header .course-menu-panel .area-directa::after{content:"→";margin-inline-start:auto;padding-inline:.15rem;font-size:1.15em}
+.site-header .course-menu-panel .course-menu-group li>a.area-directa:is(:hover,:focus-visible){color:var(--tinta);text-underline-offset:.35em}
+@media(min-width:851px){.site-header .course-menu-panel .accesos-indice{width:calc(var(--c) - 2rem)}}

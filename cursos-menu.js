@@ -82,7 +82,14 @@ document.addEventListener('focusin', recogerPanelesFuera);
   const close=document.createElement('button');
   close.type='button';close.className='cerrar-indice';close.textContent='×';close.setAttribute('aria-label','Cerrar índice');
   close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();menu.open=false;menu.firstElementChild.focus({preventScroll:true})},true);
-  panel.prepend(close);
+  const shortcuts=document.createElement('nav');
+  shortcuts.className='accesos-indice';shortcuts.setAttribute('aria-label','Accesos generales');
+  const icons=['M3 11 12 3 21 11 M5 10V21H10V14H14V21H19V10','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z'];
+  panel.querySelectorAll(':scope > a').forEach((a,i)=>{
+   a.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'+(i?'Todos los cursos':'Inicio');
+   shortcuts.append(a);
+  });
+  panel.prepend(close,shortcuts);
   const title=document.createElement('strong');title.className='guia-indice';title.textContent='Cursos';close.after(title);
   function split(d,url){
     const summary=d.firstElementChild,name=summary.textContent;
@@ -98,7 +105,15 @@ document.addEventListener('focusin', recogerPanelesFuera);
    for(const li of ul.children){
     const a=li.querySelector('a'), url=a.getAttribute('href'), titles=topics[url]||[];
     const reading=url==='1-eso.html#temas-4';
-    if(!reading&&!titles.length)continue;
+    if(!reading&&!titles.length){
+      a.className='area-directa';
+      let reset;
+      const collapse=()=>ul.querySelectorAll('.nivel-curso[open]').forEach(d=>d.open=false);
+      a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')reset=setTimeout(collapse,150)});
+      a.addEventListener('pointerleave',()=>clearTimeout(reset));
+      a.addEventListener('focus',collapse);
+      continue;
+    }
     li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+(reading?myths:
      (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)) .join(''))+'</div></details>';
     split(li.firstElementChild,url);
