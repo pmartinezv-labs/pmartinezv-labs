@@ -102,7 +102,8 @@ document.addEventListener('focusin', recogerPanelesFuera);
     li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+(reading?myths:
      (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)) .join(''))+'</div></details>';
     split(li.firstElementChild,url);
-    const art=document.createElement('img');art.className='libro-indice';art.alt='';art.loading='lazy';
+    if(!reading)continue;
+    const art=document.createElement('img');art.className='libro-indice';art.alt='';art.style.animation='none';
     art.src=bookFor(a.textContent);
     const area=li.querySelector('.temas-laterales');
     if(reading){const entry=area.querySelector('a');entry.className='entrada-mitos';entry.prepend(art)}
