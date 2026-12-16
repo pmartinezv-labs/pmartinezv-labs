@@ -417,6 +417,6 @@ document.addEventListener('click', e => { if(!e.target.closest('.search-panel'))
  // Guía de estudio compartida por las páginas con buscador.
  (() => {
    const assistant = document.createElement('script');
-   assistant.src = new URL('auri.js?v=5292593d', document.currentScript?.src || document.baseURI).href;
+   assistant.src = new URL('auri.js?v=84a884ab', document.currentScript?.src || document.baseURI).href;
    document.head.append(assistant);
  })();
