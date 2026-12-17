@@ -419,7 +419,52 @@ function tomorrow(title='Tengo un examen mañana'){
 }
 let pauseStudyClock=()=>{};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseStudyClock()});
+// Redistribute only future minutes. Keep the final reflection and each task.
+function lighterPlan(remaining,limit){
+ const result=[];
+ function rest(min){
+ const last=result.at(-1);
+ if(last?.type==='Pausa')last.min+=min;
+ else result.push({type:'Pausa',min})
+ }
+ for(const {type,min} of remaining){
+ if(type==='Pausa'){rest(min);continue}
+ if(type==='Cierre'){result.push({type,min});continue}
+ let left=min;
+ if(left>=3){rest(1);left--}
+ while(left>limit){
+ const part=Math.min(limit,Math.ceil((left-1)/2));
+ result.push({type,min:part});rest(1);left-=part+1
+ }
+ result.push({type,min:left})
+ }
+ return result
+}
 function studySession(topic,blocks,total){
+ let sinceCheck=0,checks=0;
+ function checkIn(){
+ sinceCheck=0;checks++;
+ start('¿Cómo llevas el estudio?',false);pose('study');
+ add('p','Elige cómo seguir. Tu respuesta no se guarda ni afecta a tus aciertos.');
+ const remaining=blocks.slice(i+1);
+ function apply(plan){
+ blocks=blocks.slice(0,i+1).concat(plan);i++;screen()
+ }
+ btn('🟢 Estoy bien · Mantener el ritmo',()=>apply(remaining));
+ const shorter=lighterPlan(remaining,4);
+ btn('🟡 Me cuesta concentrarme · Acortar las tareas',()=>apply(shorter));
+ add('small','Harás tareas de hasta 4 minutos y tendrás más tiempo para descansar dentro del plan.');
+ btn('🔴 Necesito desconectar · Parar ahora',()=>{
+ start('Tómate un descanso',false);pose('study');
+ add('p','Deja la pantalla y descansa el tiempo que necesites. Si prefieres parar aquí, conservarás tus respuestas.');
+ const light=lighterPlan(remaining,3);
+ if(light[0]?.type==='Pausa')light.shift();
+ add('small','Esta pausa sustituye al descanso previsto. El reloj está parado. Si vuelves, las tareas durarán como máximo 3 minutos.');
+ btn('Volver a un ritmo suave',()=>apply(light),main,'primary');
+ btn('Terminar por hoy',()=>{i=blocks.length;screen()})
+ });
+ btn('Omitir esta pregunta',()=>apply(remaining))
+ }
  const pool=topic==='Mixto'?all:bank[topic];
  const deck=priority(pool),missed=new Set(),seen=new Set();
  let i=0,index=0,attempts=0,correct=0;
@@ -434,7 +479,7 @@ function studySession(topic,blocks,total){
  btn('Mi progreso',progress);btn('Volver a Inicio',home);return
  }
  const {type,min}=block;
- add('small',topic+' · '+total+' min · Paso '+(i+1)+' de '+blocks.length);
+ add('small',topic+' · Plan inicial de '+total+' min · Paso '+(i+1)+' de '+blocks.length);
  const bar=add('progress');bar.max=blocks.length;bar.value=i+1;bar.setAttribute('aria-label','Paso actual');
  const controls=row(),clock=add('strong','',controls);
  let left=min*60000,until=0,timer=null;
@@ -485,7 +530,11 @@ function studySession(topic,blocks,total){
  },area)
  }
  task();
- btn('Siguiente paso · '+blocks[i+1].type,next,main,'primary');
+ const askNow=total>5 && checks<2 && (checks===0||sinceCheck+min>=10) && blocks[i+1]?.type==='Pausa' && blocks.slice(i+1).some(b=>b.type!=='Pausa'&&b.type!=='Cierre');
+ btn(askNow?'Siguiente · Ajustar el ritmo':'Siguiente paso · '+blocks[i+1].type,()=>{
+ sinceCheck+=min;
+ if(askNow)checkIn();else next()
+ },main,'primary');
  btn('Necesito una pausa',()=>{
  pause();start('Pausa libre');add('p','Tómate el tiempo que necesites. Esta pausa adicional no cuenta en el plan. Al volver, reanuda el reloj si lo estabas usando.');
  btn('Volver a mi tarea',()=>back.onclick(),main,'primary')
