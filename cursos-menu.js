@@ -156,7 +156,7 @@ document.addEventListener('focusin', recogerPanelesFuera);
   const card=item.closest('.tomo,.topic-groups section');if(!card)return;
   const d=card.matches('details')?card:card.querySelector('details');
   d.open=true;if(item.id==='mitologia')item.open=true;
-  const target=item.matches('li')?item:item.querySelector('summary');
+  const target=item.matches('li')?item:(item.querySelector('summary')||item);
   requestAnimationFrame(()=>{target.focus({preventScroll:true});target.scrollIntoView({block:'center'})});
  }
  window.addEventListener('hashchange',reveal);reveal();
@@ -218,3 +218,79 @@ document.addEventListener('DOMContentLoaded',()=>{
   box.addEventListener('change',update);box.parentElement.addEventListener('toggle',update);update();
  });
 });
+/* Orientación antes de abrir cada bloque. */
+(()=>{
+ const css=document.createElement('style');
+ css.textContent=`
+ main summary .estado-tema{display:block;text-align:center;padding:.5rem .15rem .25rem;font:500 .9rem/1.4 var(--home-sans,system-ui);letter-spacing:normal;color:var(--ink);text-transform:none}
+ main summary .estado-tema.disponible{font-weight:700;color:var(--tinta,var(--red))}
+ main summary .estado-tema.pendiente{font-style:italic;color:var(--muted,var(--ink))}
+ main .tomo li .acceso-mitos{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;color:var(--tinta,var(--red))}
+ main .tomo li .acceso-mitos::after{content:"→"}
+ .reading-panel .movimiento-web{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer}
+ .reading-panel .movimiento-web input{width:1.15rem;height:1.15rem;flex:none;accent-color:var(--red)}
+ html[data-quiet] *,html[data-quiet] *::before,html[data-quiet] *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+ html[data-quiet] .replay{display:none!important}
+ @media(max-width:650px){body header.site-header.cabecera-comun .cabecera-fila .cabecera-lectura:not([hidden]){flex-wrap:wrap;white-space:normal}
+ header.site-header.cabecera-comun .cabecera-fila .cabecera-enlaces{flex-wrap:wrap}
+ body .cabecera-comun .cabecera-fila .cabecera-lectura .reading-panel{position:fixed!important;inset:10vh 3vw auto!important;width:94vw!important;max-height:76vh!important;overflow:auto}}
+ @media(max-height:520px){body header.site-header.cabecera-comun{position:relative}}
+ `;
+ document.head.append(css);
+ for(const card of document.querySelectorAll('main .tomo,main .temario-curso')){
+  const entry=card.querySelector('a[href="mitos-griegos.html"]');
+  const label=document.createElement('span');
+  label.className='estado-tema';
+  if(entry){
+   label.textContent='Disponible · Mitos griegos';
+   label.classList.add('disponible');
+   const group=entry.closest('details#mitologia');
+   if(group){
+    const row=group.parentElement;
+    group.removeAttribute('id');row.id='mitologia';row.tabIndex=-1;
+    entry.classList.add('acceso-mitos');group.replaceWith(entry);
+   }
+  }else if(card.textContent.includes('Materiales pendientes')){
+   label.textContent='Próximamente';label.classList.add('pendiente')
+  }else{
+   const count=card.querySelectorAll('li[id^="tema-"]').length;
+   label.textContent=count?'Temario · '+count+(count===1?' tema':' temas'):'Temario';
+  }
+  card.firstElementChild.append(label);
+ }
+ function quiet(value){
+  document.documentElement.toggleAttribute('data-quiet',value);
+  if(value){
+   document.documentElement.classList.remove('preparing');
+   if(document.querySelector('.replay')&&typeof finishBook==='function')finishBook();
+  }
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  let paused=false;
+  try{paused=localStorage.getItem('mitos-movimiento')==='no'}catch{}
+  const motion=document.getElementById('motion');
+  const hilo=document.getElementById('tabs')&&typeof toggle==='function'&&typeof o!=='undefined';
+  const panel=document.querySelector('[data-reading-tools] .reading-panel');
+  if(hilo){
+   try{if(localStorage.getItem('mitos-movimiento')!==null){o.still=paused;document.body.classList.toggle('still',paused)}}catch{}
+   paused=!!o.still;
+   document.addEventListener('click',e=>{
+    if(!e.target.closest?.('[data-pref="still"]'))return;
+    quiet(!!o.still);
+    try{localStorage.setItem('mitos-movimiento',o.still?'no':'si')}catch{}
+   });
+  }
+  quiet(paused);
+  if(!panel)return;
+  const label=document.createElement('label');
+  label.className='movimiento-web';
+  const check=document.createElement('input');check.type='checkbox';check.checked=paused;
+  label.append(check,'Reducir movimiento');panel.append(label);
+  check.addEventListener('change',()=>{
+   if(motion&&!motion.disabled)motion.click();
+   quiet(check.checked);
+   try{localStorage.setItem('mitos-movimiento',check.checked?'no':'si')}catch{}
+  });
+  motion?.addEventListener('click',()=>{check.checked=!document.body.classList.contains('animar');quiet(check.checked)});
+ });
+})();
