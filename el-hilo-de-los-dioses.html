@@ -227,6 +227,56 @@ body:not(.dark) article.home{background:transparent}
 body:not(.dark) :is(blockquote,fieldset label:not(.chosen),details[open]:not(.course-menu),#places button:hover){background-color:#edf2f7}
 body:not(.dark) #sheet .banner:before{filter:saturate(.95);mix-blend-mode:normal}
 }
+
+@media screen{
+#sheet .art.scene,#places .island .art.scene{
+ border-radius:0;--edge:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);
+ -webkit-mask-image:var(--edge);-webkit-mask-composite:source-in;mask-image:var(--edge);mask-composite:intersect}
+#sheet aside .art.face{border-radius:50%;clip-path:circle(42.4%);-webkit-mask:none;mask:none}
+#sheet:not(.home) aside{width:clamp(115px,16vw,154px);margin:0 0 .75rem 1.15rem;filter:drop-shadow(0 5px 4px #182b441c)}
+#sheet:not(.home) aside .art{animation:none}
+#sheet:not(.home) aside:hover .art{transform:translateY(-3px) rotate(1deg);transition:transform .35s}
+#sheet:not(.home){border-top:0;border-radius:1rem;overflow-wrap:anywhere;--chapter:var(--wine)}
+#sheet[data-kind="5"],#sheet[data-kind="6"]{--chapter:var(--sea)}
+.chapterHead{display:flow-root;padding:.35rem 0 .6rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+#sheet .chapterHead aside{margin-bottom:0;width:clamp(88px,11vw,124px)}
+#sheet .chapterHead h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.14;margin:.45rem 0}
+#sheet .chapterHead small{font-weight:700;color:var(--chapter);letter-spacing:.08em;font-size:.81rem}
+.chapterHead .duration{font-size:.92rem;color:var(--ink);margin:0}
+#task{clear:both;max-width:49rem;margin:auto}
+#task h2{font-size:clamp(1.32rem,2.1vw,1.66rem);margin:.7rem 0}
+#task p,#task li{line-height:1.65}
+#task ol{padding-left:1.6rem}
+#task li{margin-block:.45rem;padding-left:.3rem}
+#task li::marker{font-weight:700;color:var(--chapter)}
+#task label:has(textarea),#task label:has(select){display:block;font-weight:650;margin-block:1.15rem}
+#task :is(textarea,select){display:block;margin-top:.5rem;border-radius:.65rem;width:100%;max-width:100%;font-size:1rem;scroll-margin-block-start:var(--top,12rem)}
+#task textarea{resize:vertical;min-height:8rem;background:color-mix(in srgb,var(--paper) 97%,var(--ink));border-color:color-mix(in srgb,var(--ink) 52%,var(--paper))}
+#task textarea:is([name=my],[name=revision],[name=work]){min-height:15rem}
+#task fieldset{min-width:0;border:1px solid var(--line);border-radius:.85rem}
+#task fieldset label{display:flex;align-items:center;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:.6rem}
+#task fieldset label:has(:checked){background:var(--soft);border:2px solid var(--sea);font-weight:650}
+#task input[type=radio]{flex:none;width:1.16rem;height:1.16rem;accent-color:var(--sea)}
+#task summary{border-radius:.6rem;color:var(--ink)}
+#task .note{border-left:3px solid var(--sea);padding:.8rem 1rem}
+#task .checkpoint{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.85rem;margin-top:1.2rem;color:var(--sea);font-size:.94rem;font-weight:650}
+#task .checkpoint button{color:var(--ink);text-decoration:underline;text-underline-offset:.2rem;background:transparent;border:0}
+#task .checkpoint button[hidden]{display:none}
+#task>footer{margin-top:.7rem}
+#task :focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+#task .missing{border-left:4px solid var(--wine)}
+@media(max-width:720px){
+ #sheet .chapterHead aside{width:23%;margin-left:.5rem}
+ #sheet .chapterHead small{letter-spacing:.03em}
+ #sheet .chapterHead h1{font-size:1.55rem}
+ #task fieldset,#task label,#task footer>*{min-width:0}
+ #task .pair{display:block}
+ #task fieldset{margin:.75rem 0}
+ #task footer button{white-space:normal;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){#sheet:not(.home) aside:hover .art{transform:none}}
+body.still #sheet:not(.home) aside:hover .art{transform:none}
+}
 </style>
 <script src="revision-docente.js?v=1"></script><link rel="stylesheet" href="cursos-menu.css?v=indice12"><header class="site-header cabecera-comun"><div class="cabecera-fila"><a class="brand cabecera-marca" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><nav class="cabecera-enlaces" aria-label="Navegación principal"><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="mitos-griegos.html">Mitos griegos</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details><button class="teacher area-docente-cabecera" onclick="accessPreview()">Área docente</button></nav><div class="cabecera-busqueda"><button id=find aria-label="Buscar en la web o preguntar a Auri" onclick="webSearch()">Buscar o preguntar a Auri…</button></div><div class="reading-tools cabecera-lectura"><button class="theme-toggle" onclick="toggle('dark')" id=mode>Modo oscuro</button><button onclick="dua()">Opciones DUA</button></div></div><nav id=tabs class="cabecera-local" aria-label="Secciones del proyecto"><button onclick="home()" id=panel>Misiones</button><button onclick="guide()" id=manual>Guía</button><button onclick="notebook()">Mi cuaderno</button><button onclick="showExpressions()">Expresiones</button><a href="https://pmartinezv-labs.github.io/pmartinezv-labs/mitos-griegos.html"><span aria-hidden="true">←</span> Mitos griegos</a></nav></header>
 <dialog id=globalSearch class=search-panel aria-label="Buscar en la web"><button onclick="$('globalSearch').close()">Cerrar ×</button><label>Buscar en la web<input id=consulta type=search autocomplete=off placeholder="Cursos, mitos y misiones…"></label><button onclick="$('globalSearch').close();searchAll()">Buscar en mis actividades</button><div class=search-results><p id=resultados-estado role=status></p><ul id=resultados></ul></div></dialog><div id=snapshot></div><main><div id=teacherSteps hidden class=note></div><div id=tools><button onclick="menu()">☰ Índice</button><button id=clock onclick="toggle('hide')" aria-label="Mostrar u ocultar el tiempo"></button></div><div class="row missionProgress"><b>01 · El despertar</b><progress id=bar max=100 aria-label="Avance de El despertar"></progress><span id=count></span><span id=step></span></div><article id=sheet></article><p id=notice role=status></p><div class=row><button onclick="profile()">Mi código</button><a href="el-hilo-anterior.html">Cuadernos anteriores</a></div><p>Usa un código anónimo. El progreso se conserva solo en este navegador si permite almacenamiento. No introduzcas datos personales.</p></main><dialog id=pop></dialog>
@@ -237,7 +287,7 @@ function filled(k){let v=(a[k]||'').trim();return !!v&&(k!=='txt'||v!==draft.tri
 function stateOf(i){let keys=groups[i],n=keys.filter(filled).length;return i===5?'Opcional · '+(Number(filled('idiomExtra'))+extras.filter((_,j)=>filled('e'+j)).length)+' extras':i===7?(s.done?'Finalizada':'Pendiente de confirmar'):n===keys.length?'Respondida':n+' de '+keys.length}
 function stats(){let fields=groups.flat(),n=fields.filter(filled).length;return {n,total:fields.length,pct:Math.round(100*(n+Number(!!s.done))/(fields.length+1))}}
 function meter(){let {n,total,pct}=stats();return '<div class="meter"><b>'+missions[+second]+' · '+pct+' %</b>　'+n+' de '+total+' respuestas · '+(s.done?'Finalizada':n===total?'Falta confirmar':n?'En curso':'Sin empezar')+'<progress max=100 value="'+pct+'" aria-label="Progreso de la misión"></progress></div>'}
-function progressNow(){let {n,total,pct}=stats();$('bar').setAttribute('aria-valuetext',n+' de '+total+' respuestas. '+(s.done?'Finalizada':n===total?'Falta confirmar':'En curso'));$('bar').value=pct;$('count').textContent=n+'/'+total+' respuestas · '+(s.done?'Finalizada':n===total?'Falta confirmar':'En curso');$('step').textContent='Pantalla '+(s.i+1)+'/8';}
+function progressNow(){pageStatus();let {n,total,pct}=stats();$('bar').setAttribute('aria-valuetext',n+' de '+total+' respuestas. '+(s.done?'Finalizada':n===total?'Falta confirmar':'En curso'));$('bar').value=pct;$('count').textContent=n+'/'+total+' respuestas · '+(s.done?'Finalizada':n===total?'Falta confirmar':'En curso');$('step').textContent='Pantalla '+(s.i+1)+'/8';}
 function save(msg=''){progressNow();if(previewSession){$('notice').textContent=msg?'Ensayo docente · Los cambios son temporales.':'';return}try{if(code)localStorage.setItem(K+'book:'+code,JSON.stringify(book));localStorage.setItem(K+'-prefs',JSON.stringify(o));$('notice').textContent=msg}catch{$('notice').textContent='Sin almacenamiento local. Mantén abierta la pestaña y guarda tu PDF al terminar.'}}
 function tick(){$('clock').setAttribute('aria-label',o.hide?'Mostrar el tiempo':'Ocultar el tiempo · '+Math.floor(s.t/60)+' minutos y '+s.t%60+' segundos');$('clock').textContent=o.hide?'Tiempo':Math.floor(s.t/60)+'∶'+String(s.t%60).padStart(2,'0')}
 setInterval(()=>{if(!readingGuide&&!document.hidden&&!s.done&&!$('pop').open){s.t++;tick();if(s.t%10===0)save()}},1000);onpagehide=()=>save()
@@ -300,9 +350,52 @@ Object.assign(labels,{q:'¿Qué se llevó Hermes?',r:'¿Quién quería recuperar
 checks.forEach((v,i)=>labels['c'+i]=v)
 function report(v){return Object.entries(labels).filter(([k])=>v[k]?.trim()).map(([k,t])=>'<section><b>'+t+'</b><br>'+(second===8&&/^e[0-3]$/.test(k)?'<p>'+star9[Number(k[1])].join(' ')+'</p>':second===7&&/^e[0-3]$/.test(k)?'<p>'+star8[Number(k[1])].join(' ')+'</p>':second===6&&/^e[0-3]$/.test(k)?'<p>'+star7[Number(k[1])].join(' ')+'</p>':second===5&&/^e[0-3]$/.test(k)?'<p>'+star6[Number(k[1])].join(' ')+'</p>':second===4&&/^e[0-3]$/.test(k)?'<p>'+star5[Number(k[1])].join(' ')+'</p>':second===3&&k==='seed'&&v.voice?'<p>'+lens[voices.indexOf(v.voice)][3]+'</p>':second===3&&/^e[0-3]$/.test(k)?'<p>'+star4[Number(k[1])].join(' ')+'</p>':second===2&&/^e[0-3]$/.test(k)?'<p>'+star3[Number(k[1])].join(' ')+'</p>':'')+(k==='my'&&v.level?'<p>'+(second===8?paths9:second===7?paths8:second===6?paths7:second===5?paths6:second===4?paths5:second===3?paths4:second===2?paths3:second?options2:guides)[levels.indexOf(v.level)].join(' ')+'</p>':'')+esc(v[k])+'</section>').join('\n\n')}
 const deals=['Trato cerrado','Solo una propuesta'],draft='El dios hermes tocó la lira ante apolo. Después, zeus dejó que los hermanos cerraran los dos tratos.'
+
+function remainingFields(){
+ const seen=new Set()
+ return Array.from($('task').querySelectorAll('[required]')).filter(el=>{
+  if(el.disabled||el.closest('[hidden]')||!el.name||seen.has(el.name))return false
+  seen.add(el.name)
+  if(el.type==='radio')return !el.closest('fieldset').querySelector('input:checked')
+  return !el.value.trim()||(el.name==='txt'&&el.value.trim()===draft.trim())
+ })
+}
+function pageStatus(){
+ const status=$('pageStatus')
+ if(!status)return
+ const n=remainingFields().length
+ const msg=n?(n===1?'Queda una respuesta en esta pantalla':'Quedan '+n+' respuestas en esta pantalla'):'Puedes revisar tus respuestas y continuar'
+ if(status.textContent!==msg)status.textContent=msg
+ $('findBlank').hidden=!n
+}
+function pageDesign(i){
+ const form=$('task'),sheet=$('sheet')
+ sheet.dataset.kind=i
+ const head=document.createElement('div')
+ head.className='chapterHead'
+ const caption=sheet.querySelector('small'),title=sheet.querySelector('h1')
+ const time=caption.textContent.split(' · ').pop()
+ caption.textContent='MISIÓN '+String(+second+1).padStart(2,'0')+' · '+(s.done?'ENTREGA':i===5?'OPCIONAL':i===7?'REVISIÓN':'PASO '+(i+1)+' DE 8')
+ const info=document.createElement('p');info.className='duration'
+ info.textContent=(s.done?'':time.toLowerCase()+' aprox. · ')+(previewSession?'Ensayo docente':'Código '+code)
+ head.append(sheet.querySelector('aside'),caption,title,info);form.before(head)
+ if(s.done||i===7)return
+ const bar=document.createElement('div');bar.className='checkpoint'
+ if(i===5)bar.textContent='Los extras son voluntarios. Puedes seguir sin responder.'
+ else{
+  bar.innerHTML='<span role="status" id="pageStatus"></span><button type="button" id="findBlank">Ir a la primera pendiente ↑</button>'
+  bar.lastChild.onclick=()=>{
+   const control=remainingFields()[0];if(!control)return
+   for(let p=control.parentElement;p&&p!==form;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
+   control.focus({preventScroll:true});control.scrollIntoView({block:'center'})
+  }
+ }
+ form.querySelector('footer').before(bar);pageStatus()
+}
+
 function render(){labels.idiomExtra='Extra · Taller de expresiones';
 if(s.assigned&&s.i===3&&!s.done&&a.level!==s.assigned){a.level=s.assigned;a.my=s.borradores?.[a.level]||''}
-let i=s.i,art=second===8?(s.done?'s19':['s1','s'+titles.indexOf(a.myth),'s13','s19','s1','s13','f7','s19'][i]):second===7?(s.done?'s3':['s3','s'+titles.indexOf(a.myth),'s8','s13','s1','s13','f7','s3'][i]):second===6?(s.done?'s9':['s9','s9','s9','s9','s'+titles.indexOf(a.myth),'s13','f7','s9'][i]):second===5?(s.done?'s9':['s9','s'+titles.indexOf(a.myth),'s'+titles.indexOf(a.other),'s9','s1','s13','f7','s9'][i]):second===4?(s.done?'f7':['f7','s'+titles.indexOf(a.myth),'f10','s9','s8','s13','f7','s1'][i]):second===3?(s.done?'s8':['s8','s'+titles.indexOf(a.myth),'f10','s'+titles.indexOf(a.myth),'s1','s13','f7','s8'][i]):second===2?(s.done?'s16':['s3','s8','s13','f8','s'+titles.indexOf(a.myth),'s1','f7','s16'][i]):second?(s.done?'f10':['s'+titles.indexOf(a.myth),'s'+titles.indexOf(a.myth),'s11','f7','s1','s13','f7','s'+titles.indexOf(a.myth)][i]):['f10','s16','f4','f8','s8','s13','f7','s1','f3'][s.done?8:i],n=+art.slice(1),face=art[0]=='f',wrong=a.l!==deals[0]||a.f!==deals[1],pages=[
+let i=s.i,art=second===8?(s.done?'s19':['s1','s'+titles.indexOf(a.myth),'s13','s19','s1','s13','f7','s19'][i]):second===7?(s.done?'s3':['s3','s'+titles.indexOf(a.myth),'s8','s13','s1','s13','f7','s3'][i]):second===6?(s.done?'s9':['s9','s9','s9','s9','s'+titles.indexOf(a.myth),'s13','f7','s9'][i]):second===5?(s.done?'s9':['s9','s'+titles.indexOf(a.myth),'s'+titles.indexOf(a.other),'s9','s1','s13','f7','s9'][i]):second===4?(s.done?'f7':['f7','s'+titles.indexOf(a.myth),'f10','s9','s8','s13','f7','s1'][i]):second===3?(s.done?'s8':['s8','s'+titles.indexOf(a.myth),'f10','s'+titles.indexOf(a.myth),'s1','s13','f7','s8'][i]):second===2?(s.done?'s16':['s3','s8','s13','f8','s'+titles.indexOf(a.myth),'s1','f7','s16'][i]):second?(s.done?'f10':['s'+titles.indexOf(a.myth),'s'+titles.indexOf(a.myth),'s11','f7','s1','s13','f7','s'+titles.indexOf(a.myth)][i]):['f10','s16','f4','f8','s8','s13','f7','s1','f3'][s.done?8:i],n=Math.max(0,+art.slice(1)),face=art[0]=='f',wrong=a.l!==deals[0]||a.f!==deals[1],pages=[
 ()=>'<section class=intro><h2>¿Qué trato cerraron los dioses?</h2><p>En la Biblioteca del Olimpo se han mezclado dos etiquetas. Una dice «Trato cerrado» y la otra, «Solo una propuesta». ¿Cuál corresponde a la lira y cuál a la flauta?</p></section><div class=note>Piensa en «Hermes, el astuto ladrón». Sin abrir el libro, marca una opción en cada pregunta. Si no lo recuerdas, elige «Necesito volver al relato». Después pulsa «Continuar». Este paso no cuenta para la nota.</div><div class=pair>'+radio('q',['Unas vacas','Un rayo','Un instrumento','Necesito volver al relato'])+radio('r',['Zeus','Apolo','Hermes','Necesito volver al relato'])+'</div>',
 ()=>'<h2>¿Qué intercambios se acordaron?</h2><p><b>1 · Lee</b> el final de «Hermes, el astuto ladrón» o abre el resumen.</p>'+scene+'<p><b>2 · Decide.</b> Si los dos aceptan el cambio, marca «Trato cerrado». Si uno hace una oferta y el otro no llega a aceptarla, marca «Solo una propuesta».</p><p><b>3 · Explica.</b> Debajo de cada elección, cuenta con tus palabras qué pasó. Escribe una frase por intercambio.</p>'+demo('Marta ofrece un bocadillo a Leo a cambio de una manzana. Leo dice «De acuerdo». Marco «Trato cerrado». Escribo «He elegido esta opción porque Leo ha dicho que acepta el cambio».')+radio('l',deals)+field('lp')+radio('f',deals)+field('fp')+'<div class=note>Antes de continuar, comprueba que has marcado una opción en cada intercambio y escrito dos frases en total.</div>',
 ()=>'<h2>¿Publicarías este cartel?</h2><p>El museo necesita una versión que cuente lo ocurrido con precisión y esté bien escrita. Tú haces la última revisión.</p><h3>1 · Lee como editor</h3><p>Compara el borrador con el relato. Pregúntate qué afirmaciones puedes demostrar. Luego relee el texto despacio para detectar errores de escritura.</p><blockquote>'+draft+'</blockquote>'+scene+'<h3>2 · Prepara la versión final</h3><p>Corrige dentro del recuadro lo que consideres necesario. Conserva la información que sea correcta. El visitante debe entender qué pasó aunque no conozca el mito.</p>'+field('txt','Cartel listo para publicar',draft)+'<h3>3 · Defiende tus cambios</h3><p>Elige una corrección de escritura y explica qué regla has aplicado. Después justifica un cambio de contenido con una acción del relato.</p>'+help('Necesito ayuda para organizar mi respuesta','Puedes empezar así. «He cambiado … por … porque la norma dice que …». Después añade «He corregido … porque en el relato …».')+field('why','Escribe las dos explicaciones en este recuadro.')+'<div class=note>Antes de continuar, comprueba que has explicado tanto la norma como el hecho del relato que respalda tu revisión.</div>',
@@ -312,6 +405,7 @@ let i=s.i,art=second===8?(s.done?'s19':['s1','s'+titles.indexOf(a.myth),'s13','s
 ()=>'<h2>¿Cómo te ha ido?</h2><p>En esta actividad, «mirarte en el espejo» significa pensar en cómo has trabajado. No hay respuestas correctas o incorrectas.</p><h3>1 · Revisa lo que has hecho</h3>'+help('Volver a leer mis respuestas sin salir de aquí',report({lp:a.lp,fp:a.fp,txt:a.txt,my:a.my}))+'<h3>2 · Elige una opción en cada pregunta</h3><p>Piensa en lo que puedes hacer ahora, aunque hayas usado ayudas. Por ejemplo, si encuentras una pista pero te cuesta explicarla, selecciona «En parte» en la segunda pregunta.</p>'+checks.map((t,j)=>pick('c'+j,['Todavía no sé hacerlo','En parte, aún tengo dudas','Sí, sé hacerlo','Sí, y podría enseñarlo'],(j+1)+'. '+t)).join('')+'<h3>3 · Escribe una sola frase</h3><p>Elige una de las cuatro preguntas. Cuenta algo que ahora sabes hacer o algo que todavía necesitas practicar.</p>'+demo('«Ahora sé reconocer al narrador porque me fijo en quién cuenta la historia».')+field('ref','Empieza por «Ahora sé… porque…» o por «Necesito practicar… porque…».')+'<div class=note>¿Has elegido cuatro opciones y escrito una frase? Ya puedes pasar a la revisión final.</div>',
 ()=>s.done?'<h2>Has recuperado la llama de Prometeo</h2><p>Las vacas y Apolo eran las claves del recuerdo inicial. La lira y las vacas sí se intercambian. Zeus interrumpe la negociación de la flauta antes de que Apolo acepte.</p><p>Etiquetas acertadas · '+(+(a.l===deals[0])+(a.f===deals[1]))+' de 2. Tu profesora revisará tus textos. Al terminar, pulsa «Guardar PDF» y selecciona «Guardar como PDF». Entrega el archivo en Classroom cuando te lo indiquen.</p>'+(wrong&&!a.practice?'<h3>El consejo de Atenea</h3><p>Lee esta oración inventada. «Iris iba a firmar cuando cerró la biblioteca».</p><p>1. Busca las palabras «iba a firmar». Indican una intención.</p><p>2. Cambia esas palabras para que quede claro que Iris terminó la acción antes del cierre.</p><p>3. Escribe la oración entera en el recuadro.</p>'+field('practice','Escribe la oración completa y pulsa «Guardar práctica». No cambia tu resultado inicial.',s.practiceDraft)+help('Pista','Cambia «iba a firmar» por un verbo que exprese una acción terminada.')+'<button type=button onclick="advance()">Guardar práctica</button>':'<p>Llave conseguida · Tras las huellas. Las sandalias de Hermes te esperan.</p><button type=button class=primary onclick="openTwo()">Empezar misión 2 →</button><p></p>')+'<div id=report>'+s.v.map((v,j)=>'<h2>El despertar · '+code+' · V'+(j+1)+'</h2>'+v.date+'\n'+(j?'Cambios · '+v.changes+'\n':'')+report(v.a)).join('')+(a.practice?'\nPráctica posterior · '+esc(a.practice):'')+'</div>':'<p>Lee tu entrega de principio a fin. Si quieres cambiar algo, abre «Índice» y elige la pantalla. Cuando termines, vuelve aquí y pulsa «Finalizar misión». Después podrás editar los textos, pero las respuestas del test quedarán cerradas.</p><div id=report>'+report(a)+'</div>']
 $('bar').value=i+1;$('count').textContent=(i+1)+' / 8';$('sheet').innerHTML='<aside aria-hidden=true><div class="art '+(face?'face':'scene')+'" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*100/(face?3:4)+'%"></div></aside><small>BIBLIOTECA DEL OLIMPO · '+code+' · '+(s.done?'ENTREGA': [3,8,7,14,3,5,3,2][i]+' MIN')+'</small><h1 tabindex=-1>'+(s.done?'Misión completada':names[i])+'</h1><form id=task novalidate>'+(second===8?legacy():second===7?studio():second===6?oracle():second===5?mirror():second===4?debate():second===3?crossing():second===2?language():second?investigation():pages[i]())+(!s.done&&i===5?extraExpression():'')+(!s.done&&i<7?help('✦  Una pista de Auri',second===8?aids9[i]:second===7?aids8[i]:second===6?aids7[i]:second===5?aids6[i]:second===4?aids5[i]:second===3?aids4[i]:second===2?aids3[i]:second?['¿Podrías grabarlo con una cámara o estás imaginando lo que siente Leo?','Busca un cambio. ¿Qué ocurre antes y después?','Prueba con un posesivo o un demostrativo. Lee en voz alta el resultado.','Une idea y prueba con «Lo creo porque…».','Tu pregunta inicial puede seguir abierta. Explica qué necesitas comprobar.','Puedes seguir sin elegir ninguna estrella.','Compara tus pistas. ¿Cuál cambiaría más tu respuesta si faltara?'][i]:['Puedes marcar que necesitas volver al relato.','¿Quién habla justo después de cada propuesta?','Revisa una oración cada vez. ¿Qué significa cada palabra? ¿Qué parte del relato te permite comprobar lo que dice?','Busca lo que siente Apolo al escuchar la música.','Prueba con «¿Qué habría ocurrido si…?»','Puedes seguir sin elegir ninguna estrella.','Compara tu primer recuerdo con lo que leíste.'][i]):'')+'<div id=error role=alert></div><footer>'+(s.done?'<button type=button onclick="edit()">Editar textos</button>'+(second===8?'':'<button type=button class=primary onclick="window.print()">Guardar PDF</button>'):'<button type=button '+(!i?'disabled':'')+' onclick="go('+(i-1)+')">← Atrás</button><button type=button onclick="save(\'Guardado en este navegador\')">Guardar</button><button type=button onclick="advance()" class=primary id=next>'+(i===7?'Finalizar misión':i===5?((a.idiomExtra?.trim()||extras.some((_,j)=>a['e'+j]?.trim()))?'Guardar extras y continuar':'Continuar sin extras'):'Continuar →')+'</button>')+'</footer></form>'
+pageDesign(i)
 if(i===3&&!s.done){
 let selectLevel=$('task').elements.level
 let control=document.createElement('button');control.type='button';control.id='activityChoice';control.onclick=activityPrompt
