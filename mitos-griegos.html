@@ -1130,10 +1130,43 @@ body:not([data-panel="4"]) #portada .paisaje{width:min(100%,210px);margin:auto}
  body:not([data-panel="4"]) #portada .rubrica{letter-spacing:.04em}
  #indice .hilo-tab{flex-basis:100%}
 }
-</style><link rel="stylesheet" href="cabecera-comun.css?v=papel7"><script src="busqueda.js?v=indice13" defer></script><link rel="stylesheet" href="edicion.css?v=1"><link rel="stylesheet" href="capitulos.css?v=1"></head>
+</style><link rel="stylesheet" href="cabecera-comun.css?v=papel7"><script src="busqueda.js?v=indice13" defer></script><link rel="stylesheet" href="edicion.css?v=1"><link rel="stylesheet" href="capitulos.css?v=1"><style>
+#olimpo[hidden]{display:none!important}
+body.enOlimpo #contenido.wrap{margin:0 auto;padding:0;width:96%;max-width:90rem}
+body.enOlimpo #contenido>:not(#olimpo),body.enOlimpo>footer,body.enOlimpo #subir{display:none!important}
+#olimpo{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:calc(100vh - var(--altoMenu));min-height:calc(100dvh - var(--altoMenu));gap:clamp(.3rem,1.3vh,.9rem);padding:.75rem 0 1.15rem;color:var(--ink)}
+#olimpo h1{font:650 clamp(2.5rem,min(6vw,7.8vh),5.2rem)/1.08 var(--home-serif,Georgia,serif);letter-spacing:-.04em;margin:0;color:var(--ink)}
+#olimpo em{color:var(--tinta,var(--red));font-weight:500}
+#olimpo p{font:500 clamp(1rem,2.4vh,1.27rem)/1.35 var(--home-serif,Georgia,serif);margin:0;max-width:40ch;text-wrap:balance}
+#olimpo img{width:min(96%,55rem);height:clamp(9rem,calc(100vh - var(--altoMenu) - 14rem),58vh);height:clamp(9rem,calc(100dvh - var(--altoMenu) - 14rem),58dvh);object-fit:contain;filter:drop-shadow(0 .55rem .55rem #172e481a)}
+#olimpo .entradas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.65rem;margin-top:.4rem}
+#olimpo .entradas>*{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem 1.3rem;border:1px solid var(--line);border-radius:.7rem;font:650 1rem/1.3 var(--home-sans,system-ui);background:var(--surface);color:var(--ink);text-decoration:none}
+#olimpo #leerOlimpo{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+#olimpo .entradas>*:hover{text-decoration:underline;text-underline-offset:.2em}
+#olimpo .rubrica{font-size:.77rem;letter-spacing:.13em;color:var(--tinta,var(--red));text-decoration:none}
+#olimpo .rubrica:hover{text-decoration:underline}
+@media(max-width:600px){
+ #olimpo{gap:.45rem;padding:.65rem .25rem 1rem}
+ #olimpo h1{font-size:clamp(2rem,10vw,2.65rem)}
+ #olimpo img{width:93%;height:clamp(7rem,calc(100vh - var(--altoMenu) - 16rem),64vw);height:clamp(7rem,calc(100dvh - var(--altoMenu) - 16rem),64vw)}
+ #olimpo .entradas{gap:.35rem}
+ #olimpo .entradas>*{font-size:.92rem;padding:.55rem .75rem}
+ #olimpo .rubrica{letter-spacing:.06em}
+}
+@media(max-height:540px) and (min-width:601px){#olimpo p,#olimpo .rubrica{display:none}#olimpo img{height:clamp(6rem,calc(100vh - var(--altoMenu) - 9.5rem),21rem)}}
+#olimpo{min-height:0;height:var(--dispo);justify-content:flex-start}#olimpo img{height:0;flex:1 1 0;min-height:5rem;max-height:62vh}#olimpo .rubrica{margin-top:auto}#olimpo .entradas{margin-bottom:auto} 
+@media(max-width:380px) and (max-height:720px){#olimpo .rubrica,#olimpo p{display:none}#olimpo h1{margin-top:auto}}
+</style></head>
 <body class="home" id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header cabecera-comun"><div class="cabecera-fila"><a class="brand cabecera-marca" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><nav class="cabecera-enlaces" aria-label="Navegación principal"><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="mitos-griegos.html">Mitos griegos</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details><a class="area-docente-cabecera" href="el-hilo-de-los-dioses.html?v=libros8#docente">Área docente</a></nav><div class="search-panel cabecera-busqueda" role="search" aria-label="Buscar en la web"><label class="cabecera-oculto" for="consulta">Buscar en la web</label><input id="consulta" type="search" placeholder="Buscar cursos, mitos y misiones…" autocomplete="off"><div class="search-results"><p id="resultados-estado" role="status"></p><ul id="resultados"></ul></div></div><div class="reading-tools cabecera-lectura" data-reading-tools hidden></div></div><nav class="cabecera-local" aria-label="Navegación de Mitos griegos"><nav id="indice" aria-label="Explorar mitos"><button>Personajes</button><button>Relatos</button><button>Genealogía</button><button>Glosario</button><button>Mapa</button><button>Expresiones</button><a class="hilo-tab" href="el-hilo-de-los-dioses.html">El hilo de los dioses</a></nav><button id="miRuta"><i aria-hidden="true"></i>Mi progreso de lectura <span></span></button></nav></header>
 <main id="contenido" class="wrap">
+<section id="olimpo" hidden aria-labelledby="tituloOlimpo">
+<a class="rubrica" href="1-eso.html#temas-4">1.º ESO · Lectura</a>
+<h1 id="tituloOlimpo">Mitos <em>griegos</em></h1>
+<img src="mitos-img/olimpo-de-papel.svg" width="1536" height="1024" alt="Pegaso vuela junto a los templos del Olimpo, entre las nubes y el rayo de Zeus.">
+<p>¿Qué historias se cuentan en la cima del Olimpo?</p>
+<div class="entradas"><button id="leerOlimpo">Empezar a leer</button><a href="el-hilo-de-los-dioses.html">El hilo de los dioses →</a></div>
+</section>
 <section id="portada"><div><a class="rubrica" href="1-eso.html#temas-4">← Mitología · Mitos griegos</a>
 <h1>Mitos <em>griegos</em></h1><p>Dieciocho relatos para seguir el hilo entre dioses, héroes y criaturas.</p><button id="motion">Pausar animaciones</button></div>
 <div class="paisaje" data-nuevo-arte="portada" aria-hidden="true"><svg class="cielo" viewBox="0 0 300 200" fill="#ecaa25"><path class="luna" d="M234 12A14 14 0 1 1 218 32A13 13 0 0 0 234 12"/><path class="astros" d="M53 29l2 8 7 2-7 2-2 8-2-8-7-2 7-2ZM74 14l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM254 46l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/></svg><img src="mitos-img/cc89229ea375ab.webp" alt="" width="400" height="400"></div></section>
@@ -1331,6 +1364,9 @@ const key=x=>x.id||'m'+x.number,find=k=>[...E,...M,...nodes].find(x=>key(x)===k)
 function options(el,label,pairs){el.textContent='';el.append(new Option(label,''),...pairs.map(([v,t])=>new Option(t,v)))}
 const filtros=new Map();
 function switchTo(i){
+ document.body.classList.remove('enOlimpo');
+ $('#olimpo').hidden=true;
+ $('#irOlimpo')?.setAttribute('aria-pressed','false');
  if(q&&mode!==6)filtros.set(mode,[q.value,group.value,theme.value]);
  const restaurar=()=>{const v=filtros.get(i);if(v){q.value=v[0];if(!group.hidden)group.value=v[1];if(!theme.hidden)theme.value=v[2]}};
  mode=i;
@@ -1630,7 +1666,7 @@ function renderExtra(){
  $('#cuenta').textContent=['Diccionario del lector','Geografía de los mitos','Mitología cotidiana','Comprensión lectora','Mi cuaderno'][mode-3];
  if(mode===3||mode===5){
  const a=(mode===3?terms:sayings).filter(t=>norm(t.join(' ')).includes(norm(q.value)));
- list.innerHTML=sectionBanner(mode)+(mode===5?'<p>Las referencias mitológicas aluden a un mito. En las comparaciones de sentido figurado, el relato ayuda a recordar el significado, sin que eso indique el origen de la expresión. Los ejemplos son de elaboración propia.</p><p><a class="hilo-tab" href="el-hilo-de-los-dioses.html#expresiones">Practicar en el taller de El hilo de los dioses →</a></p>':'<p>Abre cada palabra para leer su significado y visitar un relato relacionado. Las explicaciones están redactadas para esta guía.</p>')+'<div class="biblioteca '+(mode===5?'giros':'')+'">'+a.map(t=>'<details class="palabra"><summary>'+scene(M[t.at(-1)-1])+'<span>'+t[0]+'</span></summary><p>'+t[1]+'</p>'+(mode===5?'<div class="marca">'+t[3]+'</div><blockquote>«'+t[2]+'»</blockquote>':'')+openStory(t.at(-1))+'</details>').join('')+'</div>'+(a.length?'':'<p>Prueba con otra palabra.</p>');return}
+ list.innerHTML=sectionBanner(mode)+(mode===5?'<p>Las referencias mitológicas aluden a un mito. En las comparaciones de sentido figurado, el relato ayuda a recordar el significado, sin que eso indique el origen de la expresión. Los ejemplos son de elaboración propia.</p><p><a class="hilo-tab" href="el-hilo-de-los-dioses.html#expresiones">Practicar en el taller de El hilo de los dioses →</a></p>':'<p>Abre cada palabra para leer su significado y visitar un relato relacionado. Las explicaciones están redactadas para esta guía.</p>')+'<div class="biblioteca '+(mode===5?'giros':'')+'">'+a.map(t=>'<details class="palabra"><summary>'+scene(M[t[t.length-1]-1])+'<span>'+t[0]+'</span></summary><p>'+t[1]+'</p>'+(mode===5?'<div class="marca">'+t[3]+'</div><blockquote>«'+t[2]+'»</blockquote>':'')+openStory(t[t.length-1])+'</details>').join('')+'</div>'+(a.length?'':'<p>Prueba con otra palabra.</p>');return}
  if(mode===4){mountAtlas();return}
 
  const total=progress.read.length;
@@ -1718,8 +1754,30 @@ function updateSections(){
 new MutationObserver(updateSections).observe(document.body,{attributes:true,attributeFilter:['data-panel']});
 updateSections();
 
+const inicioO=document.createElement('button');
+inicioO.id='irOlimpo';inicioO.textContent='Portada';$('#indice').prepend(inicioO);
+function alturaO(){
+ const h=document.querySelector('header.site-header').getBoundingClientRect().height;
+ document.body.style.setProperty('--altoMenu',Math.ceil(h)+'px');document.body.style.setProperty('--dispo',Math.max(0,window.innerHeight-Math.ceil(h)-2)+'px')
+}
+alturaO();window.addEventListener('resize',alturaO);
+if(window.ResizeObserver)new ResizeObserver(alturaO).observe(document.querySelector('header.site-header'));
+function entradaO(){
+ document.body.classList.add('enOlimpo');$('#olimpo').hidden=false;
+ tabs.forEach(b=>b.setAttribute('aria-pressed','false'));inicioO.setAttribute('aria-pressed','true');
+ $('#indice').scrollLeft=0;
+ const seguir=M[lastRead?.id-1],siguiente=M.find(m=>!progress.read.includes(m.number));
+ const leer=$('#leerOlimpo');
+ leer.textContent=seguir?'Continuar leyendo':!siguiente?'Volver a los relatos':progress.read.length?'Siguiente relato':'Empezar a leer';
+ leer.title=(seguir||siguiente)?.title||'Ver los 18 relatos';
+ leer.onclick=()=>{switchTo(1);window.scrollTo(0,0);if(seguir){resume.click();return}if(siguiente){trail=[];show(siguiente,M)}};
+ alturaO();window.scrollTo(0,0)
+}
+inicioO.onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);entradaO()};
 switchTo(0);
 function abrirSeccionDesdeEnlace(){
+ if(!location.hash||location.hash==='#portada'||location.hash==='#inicio'){entradaO();return}
+
  const storyId=Number(location.hash.match(/^#relato-(\d+)$/)?.[1]);
  if(storyId && M[storyId-1]){switchTo(1);trail=[];show(M[storyId-1],M);return}
  const sections=['personajes','relatos','genealogia','glosario','mapa','expresiones'];
