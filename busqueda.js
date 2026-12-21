@@ -378,7 +378,7 @@ function normalizeSearch(text) {
 
 query.addEventListener('input', () => {
   const terms = normalizeSearch(query.value).split(/\s+/).filter(Boolean);
-  results.replaceChildren();
+  results.textContent='';
   searchStatus.textContent = '';
   if (!terms.length) return;
 
