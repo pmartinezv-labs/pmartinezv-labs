@@ -1882,6 +1882,7 @@ function abrirSeccionDesdeEnlace(){
 
  const storyId=Number(location.hash.match(/^#relato-(\d+)$/)?.[1]);
  if(storyId && M[storyId-1]){switchTo(1);trail=[];show(M[storyId-1],M);return}
+ if(location.hash==='#progreso'){switchTo(7);window.scrollTo(0,0);return}
  const sections=['personajes','relatos','genealogia','glosario','mapa','expresiones'];
  const section=sections.indexOf(location.hash.slice(1));
  if(section<0)return;
