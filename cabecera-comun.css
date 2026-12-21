@@ -127,3 +127,11 @@ body header.site-header.cabecera-comun #miRuta{font-size:.87rem;background:trans
 body header.site-header.cabecera-comun #miRuta:is(:hover,[aria-pressed=true]){border-color:var(--line)}
 @media(max-width:760px){body header.site-header.cabecera-comun :is(#indice,#tabs) :is(button,a){font-size:.96rem;padding-inline:.46rem}}
 }
+@media screen and (max-width:650px){
+ body.home#inicio header.site-header.cabecera-comun .cabecera-fila .cabecera-marca{font-size:1rem}
+ body header.site-header.cabecera-comun .cabecera-fila{padding-block:.16rem;row-gap:.1rem}
+ body.home header.site-header.cabecera-comun #indice{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;position:static}
+ body.home header.site-header.cabecera-comun #indice :is(button,a){white-space:nowrap;flex:none}
+ body.home header.site-header.cabecera-comun .cabecera-local{gap:0}
+}
+@media(max-width:650px){body.home[data-panel] main#contenido #portada .paisaje img:not(:only-child){width:39%;margin-inline:-4%}}
