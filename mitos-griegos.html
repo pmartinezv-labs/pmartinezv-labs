@@ -1131,6 +1131,12 @@ body:not([data-panel="4"]) #portada .paisaje{width:min(100%,210px);margin:auto}
  #indice .hilo-tab{flex-basis:100%}
 }
 </style><link rel="stylesheet" href="cabecera-comun.css?v=papel7"><script src="busqueda.js?v=indice13" defer></script><link rel="stylesheet" href="edicion.css?v=1"><link rel="stylesheet" href="capitulos.css?v=1"><style>
+@media(min-width:601px) and (min-height:541px){
+body #olimpo{gap:clamp(.24rem,.65vh,.55rem);padding:.5rem 0 .85rem}
+body #olimpo img{width:min(99%,69rem);max-height:68vh}
+body #olimpo .entradas{margin-top:.25rem}
+}
+@media(max-width:600px){body #olimpo img{width:100%}}
 #olimpo[hidden]{display:none!important}
 body.enOlimpo #contenido.wrap{margin:0 auto;padding:0;width:96%;max-width:90rem}
 body.enOlimpo #contenido>:not(#olimpo),body.enOlimpo>footer,body.enOlimpo #subir{display:none!important}
