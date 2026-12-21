@@ -277,6 +277,48 @@ body:not(.dark) #sheet .banner:before{filter:saturate(.95);mix-blend-mode:normal
 @media(prefers-reduced-motion:reduce){#sheet:not(.home) aside:hover .art{transform:none}}
 body.still #sheet:not(.home) aside:hover .art{transform:none}
 }
+@media screen{
+main:has(#places){margin-block:0 .5rem}
+#sheet.home{margin:0 auto;padding:0;max-width:68rem}
+#sheet.home .rutaHead{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding:clamp(.65rem,2vh,1.3rem) .5rem .65rem}
+.rutaHead h1{font:650 clamp(2rem,4.4vh,3rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0}
+.rutaHead h1 i{color:var(--wine);font-weight:500}
+.rutaHead .avance{text-align:right;font-size:.94rem;color:var(--ink);font-weight:600}
+.rutaHead .puntos{display:flex;gap:4px;margin-top:.4rem}
+.rutaHead .puntos i{flex:1;background:var(--line);height:5px;border-radius:4px}
+.rutaHead .puntos i.hecha{background:var(--sea)}
+#sheet.home #places{gap:12px .6rem;padding:.2rem 0 .4rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+#sheet.home #places button{gap:2px;min-width:0;padding:2px .2rem 4px;justify-content:flex-start;border-radius:.9rem;line-height:1.2}
+#sheet.home #places .island{width:clamp(72px,calc((100vh - var(--top,125px) - 325px)/3),158px);max-width:80%;flex:none}
+#sheet.home #places strong{font:600 clamp(1rem,1.35vw,1.19rem)/1.18 Georgia,serif;margin:0;color:var(--ink);text-wrap:balance}
+#sheet.home #places em{display:inline-flex;align-items:center;gap:.28rem;background:transparent;min-height:1.5rem;padding:.12rem .5rem;border:0;color:var(--ink);font-size:.84rem;font-style:normal;font-weight:500;line-height:1.2}
+#sheet.home #places .rest em::before{content:'';width:.92rem;height:.92rem;background:currentColor;clip-path:polygon(15% 40%,24% 40%,24% 24%,31% 10%,44% 4%,56% 4%,69% 10%,76% 24%,76% 40%,65% 40%,65% 25%,59% 17%,50% 15%,41% 17%,35% 25%,35% 40%,85% 40%,85% 94%,15% 94%)}
+#sheet.home #places button:not(.rest):not(.finished) em{background:var(--sea);color:var(--paper);font-weight:650;padding-inline:.85rem}
+#sheet.home #places button.finished em{color:var(--sea);font-weight:bold}
+#sheet.home #places button.finished em:before{content:none}
+#sheet.home #places button.rest .island{filter:saturate(.83)}
+#sheet.home #places button:hover em,#sheet.home #places button:focus-visible em{text-decoration:underline;text-underline-offset:3px}
+#sheet.home #places button:focus-visible{outline:3px solid var(--sea);outline-offset:1px}
+#sheet.home #places svg{display:block}
+#sheet.home #places path{stroke-width:1.7;opacity:.73}
+#sheet.home #places .island .art{animation:mapColor .7s ease var(--delay,0s) backwards}
+@keyframes mapColor{from{filter:grayscale(.85);opacity:.84}to{filter:none;opacity:1}}
+#sheet.home #places button:hover .art,#sheet.home #places button:focus-visible .art{animation:none}
+#sheet.home~.row{justify-content:center;gap:1.25rem;font-size:.9rem;border-top:1px solid var(--line);padding:.5rem 0}
+#sheet.home~.row button{background:transparent;border:0;text-decoration:underline;color:var(--wine);padding:.35rem}
+#sheet.home~p:last-child{margin:.25rem auto;text-align:center}
+#sheet.home+#notice:empty{margin:0}
+@media(max-width:720px){
+ #sheet.home .rutaHead{justify-content:center;text-align:center}
+ .rutaHead .avance{text-align:center;width:min(17rem,85%)}
+ #sheet.home #places{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .25rem}
+ #sheet.home #places .island{width:min(30vw,124px)}
+ #sheet.home #places strong{font-size:1.03rem}
+ #sheet.home #places em{font-size:.8rem}
+ #sheet.home #places button:last-child{grid-column:1/-1;width:50%;justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){#sheet.home #places .island .art,#sheet.home #places path{animation:none}}
+}
 </style>
 <script src="revision-docente.js?v=1"></script><link rel="stylesheet" href="cursos-menu.css?v=indice12"><header class="site-header cabecera-comun"><div class="cabecera-fila"><a class="brand cabecera-marca" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><nav class="cabecera-enlaces" aria-label="Navegación principal"><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="mitos-griegos.html">Mitos griegos</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details><button class="teacher area-docente-cabecera" onclick="accessPreview()">Área docente</button></nav><div class="cabecera-busqueda"><button id=find aria-label="Buscar en la web o preguntar a Auri" onclick="webSearch()">Buscar o preguntar a Auri…</button></div><div class="reading-tools cabecera-lectura"><button class="theme-toggle" onclick="toggle('dark')" id=mode>Modo oscuro</button><button onclick="dua()">Opciones DUA</button></div></div><nav id=tabs class="cabecera-local" aria-label="Secciones del proyecto"><button onclick="home()" id=panel>Misiones</button><button onclick="guide()" id=manual>Guía</button><button onclick="notebook()">Mi cuaderno</button><button onclick="showExpressions()">Expresiones</button><a href="https://pmartinezv-labs.github.io/pmartinezv-labs/mitos-griegos.html"><span aria-hidden="true">←</span> Mitos griegos</a></nav></header>
 <dialog id=globalSearch class=search-panel aria-label="Buscar en la web"><button onclick="$('globalSearch').close()">Cerrar ×</button><label>Buscar en la web<input id=consulta type=search autocomplete=off placeholder="Cursos, mitos y misiones…"></label><button onclick="$('globalSearch').close();searchAll()">Buscar en mis actividades</button><div class=search-results><p id=resultados-estado role=status></p><ul id=resultados></ul></div></dialog><div id=snapshot></div><main><div id=teacherSteps hidden class=note></div><div id=tools><button onclick="menu()">☰ Índice</button><button id=clock onclick="toggle('hide')" aria-label="Mostrar u ocultar el tiempo"></button></div><div class="row missionProgress"><b>01 · El despertar</b><progress id=bar max=100 aria-label="Avance de El despertar"></progress><span id=count></span><span id=step></span></div><article id=sheet></article><p id=notice role=status></p><div class=row><button onclick="profile()">Mi código</button><a href="el-hilo-anterior.html">Cuadernos anteriores</a></div><p>Usa un código anónimo. El progreso se conserva solo en este navegador si permite almacenamiento. No introduzcas datos personales.</p></main><dialog id=pop></dialog>
@@ -450,8 +492,7 @@ function enter(){if(!code)return guide();if(previewSession)return teacherMenu();
 function peek(i){if(!code&&!previewSession&&i)return profile(()=>peek(i));if(previewSession)return sampleMission(i);if(!i)return openOne();if(i===1)return openTwo();if(i===2)return openThree();if(i===3)return openFour();if(i===4)return openFive();if(i===5)return openSix();if(i===6)return openSeven();if(i===7)return openEight();if(i===8)return openNine();modal('<h2>'+missions[i]+'</h2><p>'+desc[i]+'</p><p>En el proyecto se abre tras completar «'+missions[i-1]+'».</p><button onclick="guide()">Ver la guía</button>')}
 function searchAll(){modal('<label>Buscar en el proyecto<input type=search id=query oninput="localHits()"></label><div id=hits></div>');localHits();$('query').focus()}
 function localHits(){let normal=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');$('hits').innerHTML=['Guía del proyecto',...missions,...names.slice(0,s.max+1)].map((x,i)=>normal(x+(i===1?' Hermes Apolo':'' )).includes(normal($('query').value))?'<button onclick="'+(i===0?'guide()':i<=9?'peek('+(i-1)+')':'go('+(s.done?7:i-10)+')')+'">'+x+'</button>':'').join('')||'Prueba con «Hermes» en la guía o busca «El despertar».'}
-function home(){if(previewSession)return teacherMenu();activate(book.nine?8:book.eight?7:book.seven?6:book.six?5:book.five?4:book.four?3:book.third?2:unlocked()&&!!book.next);readingGuide=true;layout('panel');$('pop').close();$('bar').parentElement.style.display='none';$('sheet').innerHTML=`<section class=banner><small>1.º ESO · LECTURA · MITOS GRIEGOS</small><h1 tabindex="-1">El hilo de <i>los dioses</i></h1><p>Sigue el hilo de Ariadna y recupera las páginas perdidas de la Biblioteca del Olimpo.</p><button class=primary onclick="enter()">${ready9()&&!book.nine?'Empezar misión 9':ready8()&&!book.eight?'Empezar misión 8':ready7()&&!book.seven?'Empezar misión 7':ready6()&&!book.six?'Empezar misión 6':ready5()&&!book.five?'Empezar misión 5':ready4()&&!book.four?'Empezar misión 4':ready3()&&!book.third?'Empezar misión 3':unlocked()&&!book.next?'Empezar misión 2':s.done?'Ver entrega':Object.keys(a).length?'Continuar misión':'Descubrir el proyecto'} →</button><button onclick="profile()">${code?'Código · '+esc(code):'Abrir mi cuaderno'}</button></section>
-${meter()}<div class=path><h2>Las nueve misiones</h2><span>${(book.v.length?1:0)+(book.next?.v.length?1:0)+(book.third?.v.length?1:0)+(book.four?.v.length?1:0)+(book.five?.v.length?1:0)+(book.six?.v.length?1:0)+(book.seven?.v.length?1:0)+(book.eight?.v.length?1:0)+(book.nine?.v.length?1:0)} de 9 finalizadas</span></div>
+function home(){if(previewSession)return teacherMenu();activate(book.nine?8:book.eight?7:book.seven?6:book.six?5:book.five?4:book.four?3:book.third?2:unlocked()&&!!book.next);readingGuide=true;layout('panel');$('pop').close();$('bar').parentElement.style.display='none';$('sheet').innerHTML=`<div class="rutaHead"><h1 tabindex="-1">El hilo de <i>los dioses</i></h1><div class="avance">${[book,book.next,book.third,book.four,book.five,book.six,book.seven,book.eight,book.nine].filter(m=>m?.v?.length).length} de 9 misiones finalizadas<div class="puntos" aria-hidden="true">${[book,book.next,book.third,book.four,book.five,book.six,book.seven,book.eight,book.nine].map(m=>'<i class="'+(m?.v?.length?'hecha':'')+'"></i>').join('')}</div></div></div>
 <div id=places><svg aria-hidden=true viewBox="0 0 900 750" preserveAspectRatio="none"><path pathLength="1" fill="none" stroke="#a2333c" stroke-width="2.2" d="M5 110 Q42 28 150 82 C350 145 298 30 277 72 S370 114 450 78 S650 145 750 80 C895 8 880 192 876 230 C872 287 45 185 45 291 Q45 334 150 330 C320 290 280 394 450 330 S620 377 750 330 C910 292 908 473 839 481 S12 449 30 535 Q40 600 150 580 C343 541 285 647 450 580 S680 650 750 580 Q820 546 881 590"/></svg>${missions.map((t,i)=>{let n=[1,7,13,8,6,5,10,14,19][i];return '<button class="'+(i>8||i===8&&!ready9()||i===7&&!ready8()||i===6&&!ready7()||i===5&&!ready6()||i===4&&!ready5()||i===3&&!ready4()||i===2&&!ready3()||i===1&&!unlocked()?'rest':'')+'" onclick="peek('+i+')"><span class=island><span class="art scene" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*25+'%"></span></span><strong>0'+(i+1)+' · '+t+'</strong><em>'+(i>8?'Ver objetivo':i===8?!ready9()?'Cómo desbloquear':book.nine?.done?'Ver entrega':book.nine?'Continuar →':'Empezar →':i===7?!ready8()?'Cómo desbloquear':book.eight?.done?'Ver entrega':book.eight?'Continuar →':'Empezar →':i===6?!ready7()?'Cómo desbloquear':book.seven?.done?'Ver entrega':book.seven?'Continuar →':'Empezar →':i===5?!ready6()?'Cómo desbloquear':book.six?.done?'Ver entrega':book.six?'Continuar →':'Empezar →':i===4?!ready5()?'Cómo desbloquear':book.five?.done?'Ver entrega':book.five?'Continuar →':'Empezar →':i===3?!ready4()?'Cómo desbloquear':book.four?.done?'Ver entrega':book.four?'Continuar →':'Empezar →':i===2?!ready3()?'Cómo desbloquear':book.third?.done?'Ver entrega':book.third?'Continuar →':'Empezar →':i===1?!unlocked()?'Cómo desbloquear':book.next?.done?'Ver entrega':book.next?'Continuar →':'Empezar →':book.done?'Ver entrega':book.max||Object.keys(book.a).length?'Continuar →':'Empezar →')+'</em></button>'}).join('')}</div>`;bindRoute();$('sheet').querySelector('h1').focus({preventScroll:true});scrollTo(0,0)}
 let exporting=false;function printProgress(){exporting=true;$('pop').close();window.print();exporting=false}window.addEventListener('beforeprint',()=>{let draftPrint=exporting;document.documentElement.classList.toggle('draftPrint',draftPrint);$('snapshot').innerHTML=draftPrint?'<h1>'+missions[+second]+' · Seguimiento</h1><p>'+esc(code)+' · '+new Date().toLocaleString('es-ES')+'</p>'+meter()+names.map((t,i)=>'<p>'+t+' · '+stateOf(i)+'</p>').join('')+'<p>El porcentaje registra respuestas y cierre, sin valorar aciertos. Esta copia de seguimiento no sustituye la entrega.</p>':''})
 window.addEventListener('afterprint',()=>document.documentElement.classList.remove('draftPrint'))
@@ -817,6 +858,11 @@ let box=$('places');if(!box)return
 let svg=box.querySelector('svg'),path=svg.querySelector('path'),w=box.clientWidth,h=box.clientHeight
 let steps=[...box.querySelectorAll('button')].map((btn,i)=>{
 let pic=btn.querySelector('.island')
+if(btn.classList.contains('rest')){
+ btn.querySelector('em').textContent='Bloqueada'
+ btn.setAttribute('aria-label',missions[i]+' · Bloqueada. Cómo desbloquear')
+ btn.title='Ver cómo desbloquear esta misión'
+}
 btn.classList.toggle('finished',btn.querySelector('em').textContent.includes('Ver entrega'))
 return {btn,x:btn.offsetLeft+pic.offsetLeft+pic.offsetWidth/2,y:btn.offsetTop+pic.offsetTop+pic.offsetHeight/2,top:btn.offsetTop}
 })
@@ -829,7 +875,7 @@ else if(top===prev.top){
 let m=(prev.x+x)/2,k=Math.min(22,w/26)
 d+=' C '+(m-k*2)+' '+(y+28)+' '+(m+k*1.7)+' '+(y+4)+' '+(m+k*.6)+' '+(y-12)+' C '+(m-k*.7)+' '+(y-34)+' '+(m-k*1.4)+' '+(y+8)+' '+m+' '+(y+6)+' Q '+(m+k*1.4)+' '+(y+12)+' '+x+' '+y
 }else{
-let gap=top-5
+let gap=top-6
 d+=' C '+(w-10)+' '+(prev.y-22)+' '+(w-3)+' '+(prev.y+12)+' '+(w-3)+' '+(gap-20)+' Q '+(w-3)+' '+gap+' '+(w-28)+' '+gap+' H 25 Q 3 '+gap+' 3 '+(gap+20)+' Q 3 '+(y+20)+' '+x+' '+y
 }
 path.setAttribute('d',d);lengths.push(path.getTotalLength())
@@ -838,7 +884,7 @@ steps.forEach(({btn},i)=>btn.style.setProperty('--delay',Math.max(0,8*lengths[i]
 }
 let routeObserver=new ResizeObserver(()=>markRoute())
 new ResizeObserver(([entry])=>document.documentElement.style.setProperty('--top',(entry.target.offsetHeight+12)+'px')).observe(document.querySelector('header'))
-function bindRoute(){routeObserver.disconnect();markRoute();routeObserver.observe($('places'))}
+function bindRoute(){routeObserver.disconnect();markRoute();routeObserver.observe($('places'));for(const pic of $('places').querySelectorAll('.island'))routeObserver.observe(pic)}
 
 const activityCodes=[["N7-H4","N7-B8","N7-I6","N7-T2","N7-L9","N7-O3"],["V3-H4","V3-B8","V3-I6","V3-T2","V3-L9","V3-O3"],["K8-H4","K8-B8","K8-I6","K8-T2","K8-L9","K8-O3"],["F2-H4","F2-B8","F2-I6","F2-T2","F2-L9","F2-O3"],["R6-H4","R6-B8","R6-I6","R6-T2","R6-L9","R6-O3"],["X4-H4","X4-B8","X4-I6","X4-T2","X4-L9","X4-O3"],["C9-H4","C9-B8","C9-I6","C9-T2","C9-L9","C9-O3"],["M5-H4","M5-B8","M5-I6","M5-T2","M5-L9","M5-O3"],["P8-H4","P8-B8","P8-I6","P8-T2","P8-L9","P8-O3"]]
 let previewSession=null
