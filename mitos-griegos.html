@@ -1244,6 +1244,37 @@ body[data-panel="2"] #cuenta{text-align:center;margin:.45rem auto;font-size:.8re
 #contenido #arbol .nota{position:relative;background:var(--surface);border-radius:1rem;padding:.8rem 1rem;margin:1.4rem auto .3rem;font-size:1.12rem}
 #contenido #arbol #abajo.conjunto{background:transparent;border-radius:2rem;border-width:2px}
 @media(max-width:650px){#contenido #lista #arbol:not(.extendido) .nivel button:not(#centro){flex-basis:28%;padding:.32rem .15rem;font-size:.92rem}#arbol .tronco:before{background-size:auto 100%;height:19rem;opacity:.68}#contenido #lista #arbol:not(.extendido) .nivel #centro{flex-basis:8.5rem;font-size:1.25rem}#contenido #lista #arbol:not(.extendido) #centro .retrato{width:4.7rem}}
+</style><style>
+#contenido .fila :is(#amplia,#familias8){display:none}
+body.home[data-panel="2"] main#contenido #portada{margin:0 auto;padding:1.15rem 0 .85rem;text-align:left}
+body.home[data-panel="2"] main#contenido #portada>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.22rem 1rem}
+body.home[data-panel="2"] main#contenido #portada h1{margin:0;font:600 clamp(1.9rem,3vw,2.55rem)/1.12 var(--cuento,Georgia);letter-spacing:-.03em}
+body.home[data-panel="2"] main#contenido #portada p{grid-column:1;margin:0;text-wrap:pretty;font-size:.98rem}
+body.home[data-panel="2"] main#contenido #portada #motion{grid-column:2;grid-row:1/3;min-height:44px;text-decoration:none;color:var(--ink);border-radius:1rem}
+body.home[data-panel="2"] main#contenido #portada #motion:before{content:"Ⅱ";color:var(--red);margin-right:.45rem}
+body.home[data-panel="2"]:not(.animar) main#contenido #portada #motion:before{content:"▶"}
+body.home[data-panel="2"] main#contenido #portada #motion:hover{text-decoration:underline}
+body.home[data-panel="2"] main#contenido #portada #reanudar{grid-column:1/-1;justify-self:start;white-space:normal}
+body[data-panel="2"] #contenido .fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,23%) auto auto;gap:.6rem;max-width:none;align-items:stretch;margin:0 0 .75rem}
+body[data-panel="2"] #contenido .fila :is(#amplia,#familias8,#buscarMito,#grupo){display:block;width:100%;min-width:0;margin:0;min-height:46px;border-radius:.85rem;padding:.55rem .85rem;font-size:1rem}
+body[data-panel="2"] #contenido .fila #amplia{background:var(--ink);color:var(--surface);font-weight:bold;border:1px solid transparent}
+body[data-panel="2"] #contenido .fila #familias8{color:var(--red);background:var(--surface);font-weight:bold}
+body[data-panel="2"] #contenido .fila button:hover{text-decoration:underline;text-underline-offset:.2em}
+body[data-panel="2"] #cuenta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+body[data-panel="2"] #lista .toolsTree span{font-weight:600;margin-right:.45rem}
+@media(max-width:900px){body[data-panel="2"] #contenido .fila{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+body.home[data-panel="2"] main#contenido #portada>div:first-child{display:block}
+body.home[data-panel="2"] main#contenido #portada{padding:.75rem 0 .25rem}
+body.home[data-panel="2"] main#contenido #portada p{margin-top:.3rem}
+body[data-panel="2"] #contenido .fila :is(#amplia,#familias8,#buscarMito,#grupo){font-size:.94rem;padding:.5rem}
+body[data-panel="2"] #contenido .fila #buscarMito{grid-column:1/-1}
+body[data-panel="2"] #contenido .fila #grupo{grid-column:1/-1}
+}
+</style><style>
+body.home[data-panel="2"] main#contenido #portada .paisaje,body.home[data-panel="2"] main#contenido #portada .rubrica{display:none!important}
+#contenido .fila #amplia,#contenido .fila #familias8{display:none}
+body.home[data-panel="2"] #contenido .fila #amplia,body.home[data-panel="2"] #contenido .fila #familias8{display:block;min-height:44px}
 </style></head>
 <body class="home" id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header cabecera-comun"><div class="cabecera-fila"><a class="brand cabecera-marca" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><nav class="cabecera-enlaces" aria-label="Navegación principal"><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="mitos-griegos.html">Mitos griegos</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details><a class="area-docente-cabecera" href="el-hilo-de-los-dioses.html?v=libros8#docente">Área docente</a></nav><div class="search-panel cabecera-busqueda" role="search" aria-label="Buscar en la web"><label class="cabecera-oculto" for="consulta">Buscar en la web</label><input id="consulta" type="search" placeholder="Buscar cursos, mitos y misiones…" autocomplete="off"><div class="search-results"><p id="resultados-estado" role="status"></p><ul id="resultados"></ul></div></div><div class="reading-tools cabecera-lectura" data-reading-tools hidden></div></div><nav class="cabecera-local" aria-label="Navegación de Mitos griegos"><nav id="indice" aria-label="Explorar mitos"><button>Personajes</button><button>Relatos</button><button>Genealogía</button><button>Glosario</button><button>Mapa</button><button>Expresiones</button><a class="hilo-tab" href="el-hilo-de-los-dioses.html" role="button" id="hiloTrigger" aria-expanded="false" aria-controls="hiloOptions">El hilo de los dioses</a><div id="hiloOptions" hidden><a class="projectJump" href="el-hilo-de-los-dioses.html#guia">Guía</a><a class="projectJump" href="el-hilo-de-los-dioses.html#misiones">Misiones</a><a class="projectJump" href="el-hilo-de-los-dioses.html#cuaderno">Mi cuaderno</a><a class="projectJump" href="el-hilo-de-los-dioses.html#expresiones">Expresiones</a></div></nav><button id="miRuta"><i aria-hidden="true"></i>Mi progreso de lectura <span></span></button></nav></header>
@@ -1256,7 +1287,7 @@ body[data-panel="2"] #cuenta{text-align:center;margin:.45rem auto;font-size:.8re
 <h1>Mitos <em>griegos</em></h1><p>Dieciocho relatos para seguir el hilo entre dioses, héroes y criaturas.</p><button id="galeriaSalto" type="button">Ver personajes ↓</button><button id="motion">Pausar animaciones</button></div>
 <div class="paisaje" data-nuevo-arte="portada" aria-hidden="true"><svg class="cielo" viewBox="0 0 300 200" fill="#ecaa25"><path class="luna" d="M234 12A14 14 0 1 1 218 32A13 13 0 0 0 234 12"/><path class="astros" d="M53 29l2 8 7 2-7 2-2 8-2-8-7-2 7-2ZM74 14l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM254 46l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/></svg><img src="mitos-img/cc89229ea375ab.webp" alt="" width="400" height="400"></div></section>
 
-<div class="fila"><input type="search" id="buscarMito" aria-label="Buscar" placeholder="Buscar por nombre o símbolo…"><select id="grupo" aria-label="Grupo"></select><select id="tema" aria-label="Tema"></select></div>
+<div class="fila"><input type="search" id="buscarMito" aria-label="Buscar" placeholder="Buscar por nombre o símbolo…"><select id="grupo" aria-label="Grupo"></select><select id="tema" aria-label="Tema"></select><button id="amplia" aria-pressed="false">Ampliar árbol</button><button id="familias8" aria-controls="figuras8">Ver figuras ↓</button></div>
 <div id="cuenta" role="status" class="marca"></div><div id="lista"></div>
 </main><footer><div class="wrap"><nav class="footer-links" aria-label="Navegación al pie"><a href="index.html#inicio">Inicio de la web</a><a href="1-eso.html#mitologia">← Mitología</a><a href="#inicio">Subir al principio ↑</a></nav></div></footer>
 <dialog class="ficha-mitos" aria-labelledby="nombre"><div class="acciones"><button id="atras" hidden>Volver</button><button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4L6 12L14 20M6 12H21" stroke="currentColor" fill="none" stroke-width="2.4"/></svg></button><button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4L18 12L10 20M3 12H18" stroke="currentColor" fill="none" stroke-width="2.4"/></svg></button><button id="audio">Escuchar</button><button id="cerrar">Cerrar ×</button></div><article id="texto"></article></dialog>
@@ -1459,7 +1490,7 @@ function switchTo(i){
  const chapter=[
  ['Dioses, héroes y criaturas','',[1,2,7]],
  ['Relatos','Dieciocho historias del mundo griego. Elige una y continúa donde la dejaste.',[3]],
- ['Genealogía','Elige un retrato para explorar su familia. Pulsa el central para abrir su ficha.',[]],
+ ['Genealogía','Elige un retrato para ver su familia o pulsa el del centro para leer su historia.',[]],
  ['Glosario','Abre una palabra, descubre su significado y vuelve al relato donde aparece.',[14]],
  ['Mapa','Viaja por el Egeo. Elige una escala en el mapa o en la lista de lugares.',[8]],
  ['Expresiones','¿Qué queda de los mitos en nuestra forma de hablar? Explora las frases y sus ejemplos.',[15,16]],
@@ -1476,7 +1507,7 @@ function switchTo(i){
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',(j===6?7:j)===i));q.value='';
  $('.fila').hidden=[4,6,7].includes(i);
  if(i>2){group.hidden=theme.hidden=true;group.value=theme.value='';q.placeholder=i===5?'Buscar una expresión…':'Buscar en el glosario…';restaurar();render();return}
- q.placeholder=['Buscar por nombre o símbolo…','Buscar en los relatos…','Buscar en el árbol…'][i];
+ q.placeholder=['Buscar por nombre o símbolo…','Buscar en los relatos…','Buscar un personaje…'][i];
  group.hidden=i===1;theme.hidden=i===2;
  options(group,i===2?'Todas las ramas':'Todos los grupos',i===2?[['primordial','Orígenes y titanes'],['olimpico','Olimpo'],['inframundo','Inframundo'],['criatura','Criaturas'],['relatos','Familias de los relatos']]:[['primordial','Primordiales y titanes'],['olimpico','Olímpicos'],['menor','Otras divinidades'],['criatura','Criaturas'],['relatos','Personajes de los relatos']]);
  options(theme,'Todos los temas',[...new Map((i===1?M:E).map(x=>[x.theme,x.themeLabel]))]);restaurar();render()
@@ -1585,6 +1616,13 @@ const paleta=['#126359','#384d88','#873450','#995112','#22567c','#804126'];
 const related={'node-caos':'Gea y Eros surgen del Caos. Es una relación de origen, no de parentesco.','node-gea':'Engendra a Urano. Ambos tienen después a los titanes, los cíclopes y los hecatónquiros.','node-rea':'Madre de Zeus y de los cinco hermanos que Crono se traga al nacer.','node-hestia':'Hija de Rea y Crono.','node-demeter':'Hija de Crono y Rea. '};
 const siblings={hidra:['atenea'],cerbero:['hades','caronte'],esfinge:['hera'],apolo:['hermes','eros'],artemis:['apolo'],hades:['zeus','poseidon','cerbero','caronte'],ceto:['poseidon','medusa'],caos:['gea','eros'],gea:['caos'],prometeo:['zeus','hermes'],medusa:['atenea','hermes'],peneo:['apolo','eros'],caronte:['hades','cerbero'],afrodita:['hefesto','artemis'],temis:['prometeo'],eros:['apolo','gea'],hefesto:['zeus','afrodita'],hera:['zeus','esfinge'],atenea:['medusa','hidra'],quiron:['apolo'],hermes:['apolo'],poseidon:['ceto'],zeus:['hera','prometeo']};
 let largeTree=false;
+$('#amplia').onclick=()=>{
+ const el=$('#arbol');if(!el)return;
+ largeTree=!largeTree;el.classList.toggle('extendido',largeTree);
+ $('#amplia').textContent=largeTree?'Vista normal':'Ampliar árbol';
+ $('#amplia').setAttribute('aria-pressed',String(largeTree));requestAnimationFrame(draw)
+};
+$('#familias8').onclick=()=>{const h=$('#figuras8');if(h){h.focus({preventScroll:true});h.scrollIntoView()}};
 function treeButton(n,center=false,relation=null){
  return '<button '+(center?'id="centro" aria-current="true" data-k':'data-node')+'="'+n.id+'">'+portrait(n)+n.name+(center?'<small>Ver ficha ↗</small>':'')+'</button>'
 }
@@ -1615,13 +1653,13 @@ function tree(){
  'node-hera':'Hija de Crono y Rea. Hermana y esposa de Zeus.'
  };
  const note=familyNotes[n.id]||related[n.id]||find(n.entityId)?.parents||n.role;
- return '<div class="toolsTree"><button id="amplia" aria-pressed="'+largeTree+'">'+(largeTree?'Vista normal':'Ampliar árbol')+'</button><button data-node="node-zeus">Zeus</button><button data-node="node-gea">Gea</button><button data-node="node-crono">Crono</button><button data-node="node-minos">Minos</button><button id="familias8">Ver todas las figuras ↓</button></div><div id="arbol" class="'+(largeTree?'extendido':'')+'"><svg aria-hidden="true"></svg>'+
+ return '<div id="arbol" class="'+(largeTree?'extendido':'')+'"><svg aria-hidden="true"></svg>'+
  (up.length?'<div id="arriba" class="nivel">'+up.map(t=>treeButton(t,false,C.find(edge=>edge.from===t.id&&edge.to===n.id))).join('')+'</div>'+'<div class="rotulo">'+(n.entityId==='afrodita'?'Origen':'Ascendencia')+'</div>':'')+
  '<div class="nivel tronco">'+treeButton(n,true)+'</div>'+
  (down.length?'<div class="rotulo">Descendencia</div><div id="abajo" class="nivel">'+down.map(t=>treeButton(t,false,C.find(edge=>edge.from===n.id&&edge.to===t.id))).join('')+'</div>':'')+
  '<p class="nota">'+note+'</p></div>'+
  (other.length?'<h3>Otros vínculos en los mitos</h3>'+row('otros',other.map(k=>find('node-'+k))):'')+
- '<h2 id="figuras8" tabindex="-1">Explora las familias</h2><div class="indiceNodos">'+results.map(t=>'<button data-node="'+t.id+'" aria-current="'+(n===t)+'">'+portrait(t)+t.name+'</button>').join('')+'</div>'
+ '<h2 id="figuras8" tabindex="-1">Explora las familias</h2><div class="toolsTree"><span>Accesos rápidos</span><button data-node="node-zeus">Zeus</button><button data-node="node-gea">Gea</button><button data-node="node-crono">Crono</button><button data-node="node-minos">Minos</button></div><div class="indiceNodos">'+results.map(t=>'<button data-node="'+t.id+'" aria-current="'+(n===t)+'">'+portrait(t)+t.name+'</button>').join('')+'</div>'
 }
 const sectionBanners = {
  0: ['¿Quién es quién?', 'Descubre qué papel cumple cada figura en los mitos.', 2],
@@ -1638,6 +1676,10 @@ function render(){
  if(mode>2){results=M;renderExtra();return}
  results=[galleryFigures,M,nodes][mode].filter(x=>(!group.value||group.value===(x.category||x.branch))&&(!theme.value||theme.value===x.theme)&&norm([x.name,x.title,x.domain,x.symbol,x.role,x.badge,...(x.cast||[]).map(t=>t.label),...(x.story||[])].join(' ')).includes(norm(q.value.trim())));
  $('#cuenta').textContent=results.length+' de '+[galleryFigures,M,nodes][mode].length+' '+['personajes','relatos','figuras'][mode];
+ if(mode===2){
+ $('#familias8').textContent=results.length===1?'Ver 1 figura ↓':'Ver '+results.length+' figuras ↓';
+ $('#amplia').disabled=$('#familias8').disabled=!results.length;
+ }
  if(!results.length){list.innerHTML='<p>No hay coincidencias. <button id="reset">Quitar filtros</button></p>';return}
  if(mode===2){if(!results.includes(selected))selected=results[0];list.innerHTML=sectionBanner(2,treeReturn?'<button id="volver-lectura">← Volver a la lectura</button>':'')+tree();requestAnimationFrame(draw);return}
  list.innerHTML=sectionBanner(mode,mode?'':'<button id="azar">Descubrir un personaje al azar</button>')+'<div class="rejilla '+(mode?'relatos':'reparto')+'">'+results.map(x=>{
@@ -1673,8 +1715,8 @@ list.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   const {item, items, scroll, section}=treeReturn;
   treeReturn=null;switchTo(section);trail=[];show(item,items);dlg.scrollTop=scroll;return;
  }
- if(b.id==='familias8'){const heading=$('#figuras8');heading.focus({preventScroll:true});heading.scrollIntoView();return}
- if(b.id==='amplia'){largeTree=!largeTree;$('#arbol').classList.toggle('extendido',largeTree);b.textContent=largeTree?'Vista normal':'Ampliar árbol';b.setAttribute('aria-pressed',largeTree);requestAnimationFrame(draw);return}
+
+
  if(b.id==='azar'){const x=results[Math.floor(Math.random()*results.length)];trail=[];show(x,results);return}
  if(b.dataset.node)return selectNode(b.dataset.node);
  if(b.dataset.k){trail=[];const item=find(b.dataset.k);show(item,item.number&&mode===2?M:mode===2&&!results.includes(item)?nodes:results)}
