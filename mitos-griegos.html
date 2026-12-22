@@ -1275,6 +1275,39 @@ body[data-panel="2"] #contenido .fila #grupo{grid-column:1/-1}
 body.home[data-panel="2"] main#contenido #portada .paisaje,body.home[data-panel="2"] main#contenido #portada .rubrica{display:none!important}
 #contenido .fila #amplia,#contenido .fila #familias8{display:none}
 body.home[data-panel="2"] #contenido .fila #amplia,body.home[data-panel="2"] #contenido .fila #familias8{display:block;min-height:44px}
+</style><style>
+body.home[data-panel="2"] main#contenido #portada>div:first-child{display:block}
+body[data-panel="2"] #contenido .fila #buscarMito{padding-left:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23758089' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L22 22'/%3E%3C/svg%3E");background-position:.8rem center;background-repeat:no-repeat;background-size:1.15rem}
+#backTree[hidden],#figuras8[hidden]{display:none!important}
+#backTree,#closeTree{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:1.5rem;padding:.5rem 1rem;min-height:44px}
+#figuras8{background:var(--surface);border:1px solid var(--line);padding:.8rem;border-radius:1rem;margin-bottom:1rem;max-height:50vh;overflow:auto;overscroll-behavior:contain}
+#closeTree{position:sticky;top:0;z-index:3}
+#contenido #lista #arbol .nivel button,#contenido #lista #arbol .nivel button#centro{background:transparent;box-shadow:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;padding:.35rem;position:relative}
+#contenido #lista #arbol .nivel button .retrato{border-radius:50%;box-shadow:0 0 0 2px #f8e6ab,0 0 0 4px #a57934,0 6px 12px #17203040;background:var(--surface);margin-bottom:.3rem;aspect-ratio:1}
+#contenido #lista #arbol .nivel button .familyName,#arbol .nivel button small{color:var(--ink);background:var(--surface);border-radius:1rem;padding:.21rem .55rem;box-shadow:0 2px 6px #14214320}
+#arbol .nivel .kin{font:600 .82rem/1.2 system-ui}
+@media(hover:hover) and (pointer:fine){#arbol button .kin{position:absolute;top:96%;z-index:6;visibility:hidden;width:max-content;max-width:100%}#arbol button:hover .kin,#arbol button:focus .kin{visibility:visible}#arbol .nivel:focus-within,#arbol .nivel:hover{z-index:4}}
+#arbol .owlNote{font:1rem/1.5 system-ui;max-width:33rem}
+#arbol .owlNote summary{cursor:pointer;color:var(--ink);font-weight:bold}
+#arbol .owlNote img{width:2.5rem;height:2.5rem;vertical-align:middle;border-radius:50%;margin-right:.5rem}
+#arbol .owlNote p{margin:.5rem auto}
+#arbol #centro:after{content:"✦";position:absolute;top:3%;right:15%;color:#dfac40;text-shadow:0 1px 3px #71500a}
+[data-theme=oscuro] #contenido #lista #arbol{background:radial-gradient(circle,#ffe0a0 1px,transparent 1.5px) 0 0/137px 121px,radial-gradient(circle,#fff6cf88 1px,transparent 1.5px) 13px 15px/83px 97px,radial-gradient(ellipse,#16375b,#08172d);border-radius:1.3rem}
+[data-theme=oscuro] #arbol svg{color:#ff644b;filter:drop-shadow(0 0 3px #ff543d)}
+body.treeFull{overflow:hidden}
+body.treeFull main#contenido.wrap{position:fixed;inset:0;z-index:99999;background:var(--surface);margin:0;overflow:auto;width:100%;max-width:none;padding:.75rem 3vw;box-sizing:border-box}
+body.treeFull main#contenido #portada{display:none!important}
+body.treeFull #contenido .fila{position:sticky;top:0;z-index:8;background:var(--surface);padding:.35rem 0}
+body.treeFull #arbol{scroll-margin-top:5rem}
+@media(max-width:650px){body.treeFull #contenido .fila{position:static}body.treeFull #arbol{scroll-margin-top:0}}
+@media(prefers-reduced-motion:no-preference){
+body.animar #arbol #centro:after{animation:goldBud 1.3s ease-out}
+body.animar #arbol .tronco:before{animation:oliveAir 8s ease-in-out infinite alternate;transform-origin:50% 95%}
+body.animar #arbol svg path{stroke-dasharray:900;animation:drawFamily 1.45s ease-out both}
+@keyframes goldBud{0%{scale:0}55%{scale:1.5}100%{scale:1}}
+@keyframes oliveAir{to{rotate:.48deg}}
+@keyframes drawFamily{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+}
 </style></head>
 <body class="home" id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header cabecera-comun"><div class="cabecera-fila"><a class="brand cabecera-marca" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><nav class="cabecera-enlaces" aria-label="Navegación principal"><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="mitos-griegos.html">Mitos griegos</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details><a class="area-docente-cabecera" href="el-hilo-de-los-dioses.html?v=libros8#docente">Área docente</a></nav><div class="search-panel cabecera-busqueda" role="search" aria-label="Buscar en la web"><label class="cabecera-oculto" for="consulta">Buscar en la web</label><input id="consulta" type="search" placeholder="Buscar cursos, mitos y misiones…" autocomplete="off"><div class="search-results"><p id="resultados-estado" role="status"></p><ul id="resultados"></ul></div></div><div class="reading-tools cabecera-lectura" data-reading-tools hidden></div></div><nav class="cabecera-local" aria-label="Navegación de Mitos griegos"><nav id="indice" aria-label="Explorar mitos"><button>Personajes</button><button>Relatos</button><button>Genealogía</button><button>Glosario</button><button>Mapa</button><button>Expresiones</button><a class="hilo-tab" href="el-hilo-de-los-dioses.html" role="button" id="hiloTrigger" aria-expanded="false" aria-controls="hiloOptions">El hilo de los dioses</a><div id="hiloOptions" hidden><a class="projectJump" href="el-hilo-de-los-dioses.html#guia">Guía</a><a class="projectJump" href="el-hilo-de-los-dioses.html#misiones">Misiones</a><a class="projectJump" href="el-hilo-de-los-dioses.html#cuaderno">Mi cuaderno</a><a class="projectJump" href="el-hilo-de-los-dioses.html#expresiones">Expresiones</a></div></nav><button id="miRuta"><i aria-hidden="true"></i>Mi progreso de lectura <span></span></button></nav></header>
@@ -1287,8 +1320,8 @@ body.home[data-panel="2"] #contenido .fila #amplia,body.home[data-panel="2"] #co
 <h1>Mitos <em>griegos</em></h1><p>Dieciocho relatos para seguir el hilo entre dioses, héroes y criaturas.</p><button id="galeriaSalto" type="button">Ver personajes ↓</button><button id="motion">Pausar animaciones</button></div>
 <div class="paisaje" data-nuevo-arte="portada" aria-hidden="true"><svg class="cielo" viewBox="0 0 300 200" fill="#ecaa25"><path class="luna" d="M234 12A14 14 0 1 1 218 32A13 13 0 0 0 234 12"/><path class="astros" d="M53 29l2 8 7 2-7 2-2 8-2-8-7-2 7-2ZM74 14l1 5 5 1-5 1-1 5-1-5-5-1 5-1ZM254 46l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/></svg><img src="mitos-img/cc89229ea375ab.webp" alt="" width="400" height="400"></div></section>
 
-<div class="fila"><input type="search" id="buscarMito" aria-label="Buscar" placeholder="Buscar por nombre o símbolo…"><select id="grupo" aria-label="Grupo"></select><select id="tema" aria-label="Tema"></select><button id="amplia" aria-pressed="false">Ampliar árbol</button><button id="familias8" aria-controls="figuras8">Ver figuras ↓</button></div>
-<div id="cuenta" role="status" class="marca"></div><div id="lista"></div>
+<div class="fila"><input type="search" id="buscarMito" aria-label="Buscar" placeholder="Buscar por nombre o símbolo…"><select id="grupo" aria-label="Grupo"></select><select id="tema" aria-label="Tema"></select><button id="amplia" aria-pressed="false">Pantalla completa</button><button id="familias8" aria-expanded="false" aria-controls="figuras8">Ver figuras ↓</button></div>
+<button hidden id="backTree"></button><div id="cuenta" role="status" class="marca"></div><div id="lista"></div>
 </main><footer><div class="wrap"><nav class="footer-links" aria-label="Navegación al pie"><a href="index.html#inicio">Inicio de la web</a><a href="1-eso.html#mitologia">← Mitología</a><a href="#inicio">Subir al principio ↑</a></nav></div></footer>
 <dialog class="ficha-mitos" aria-labelledby="nombre"><div class="acciones"><button id="atras" hidden>Volver</button><button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4L6 12L14 20M6 12H21" stroke="currentColor" fill="none" stroke-width="2.4"/></svg></button><button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4L18 12L10 20M3 12H18" stroke="currentColor" fill="none" stroke-width="2.4"/></svg></button><button id="audio">Escuchar</button><button id="cerrar">Cerrar ×</button></div><article id="texto"></article></dialog>
 <script>const root = document.documentElement;
@@ -1480,6 +1513,7 @@ const key=x=>x.id||'m'+x.number,find=k=>[...E,...M,...nodes].find(x=>key(x)===k)
 function options(el,label,pairs){el.textContent='';el.append(new Option(label,''),...pairs.map(([v,t])=>new Option(t,v)))}
 const filtros=new Map();
 function switchTo(i){
+ if(i!==2&&document.body.classList.contains('treeFull')){fullView(false);if(document.fullscreenElement)document.exitFullscreen()}
  explore.toggleAttribute('data-active',[0,2,3,4,5].includes(i));openO(false);
  document.body.classList.remove('enOlimpo');
  $('#olimpo').hidden=true;
@@ -1616,15 +1650,39 @@ const paleta=['#126359','#384d88','#873450','#995112','#22567c','#804126'];
 const related={'node-caos':'Gea y Eros surgen del Caos. Es una relación de origen, no de parentesco.','node-gea':'Engendra a Urano. Ambos tienen después a los titanes, los cíclopes y los hecatónquiros.','node-rea':'Madre de Zeus y de los cinco hermanos que Crono se traga al nacer.','node-hestia':'Hija de Rea y Crono.','node-demeter':'Hija de Crono y Rea. '};
 const siblings={hidra:['atenea'],cerbero:['hades','caronte'],esfinge:['hera'],apolo:['hermes','eros'],artemis:['apolo'],hades:['zeus','poseidon','cerbero','caronte'],ceto:['poseidon','medusa'],caos:['gea','eros'],gea:['caos'],prometeo:['zeus','hermes'],medusa:['atenea','hermes'],peneo:['apolo','eros'],caronte:['hades','cerbero'],afrodita:['hefesto','artemis'],temis:['prometeo'],eros:['apolo','gea'],hefesto:['zeus','afrodita'],hera:['zeus','esfinge'],atenea:['medusa','hidra'],quiron:['apolo'],hermes:['apolo'],poseidon:['ceto'],zeus:['hera','prometeo']};
 let largeTree=false;
-$('#amplia').onclick=()=>{
- const el=$('#arbol');if(!el)return;
- largeTree=!largeTree;el.classList.toggle('extendido',largeTree);
- $('#amplia').textContent=largeTree?'Vista normal':'Ampliar árbol';
- $('#amplia').setAttribute('aria-pressed',String(largeTree));requestAnimationFrame(draw)
-};
-$('#familias8').onclick=()=>{const h=$('#figuras8');if(h){h.focus({preventScroll:true});h.scrollIntoView()}};
+const pastTree=[],backTree=$('#backTree'),fullTree=$('#amplia'),catalog=$('#familias8');
+function refreshBack(){
+ backTree.hidden=!pastTree.length||mode!==2;
+ if(pastTree.length)backTree.textContent='← Volver a '+find(pastTree[pastTree.length-1]).name
+}
+backTree.onclick=()=>{if(pastTree.length)selectNode(pastTree.pop(),true)}
+function fullView(on){
+ largeTree=on;document.body.classList.toggle('treeFull',on);
+ fullTree.textContent=on?'Salir de pantalla completa':'Pantalla completa';
+ fullTree.setAttribute('aria-pressed',String(on));
+ if(on){window.scrollTo(0,0);$('#contenido').scrollTop=0}
+ requestAnimationFrame(draw)
+}
+fullTree.onclick=async()=>{
+ if(largeTree){fullView(false);if(document.fullscreenElement)await document.exitFullscreen();return}
+ fullView(true);
+ try{if(document.fullscreenEnabled)await document.documentElement.requestFullscreen()}catch{}
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&largeTree)fullView(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open&&mode===2&&$('#figuras8')&&!$('#figuras8').hidden){e.preventDefault();catalog.click();catalog.focus();return}if(e.key==='Escape'&&largeTree&&!dlg.open){fullView(false);if(document.fullscreenElement)document.exitFullscreen();fullTree.focus()}})
+catalog.onclick=()=>{
+ const panel=$('#figuras8');if(!panel)return;
+ const open=panel.hidden;panel.hidden=!open;catalog.setAttribute('aria-expanded',String(open));
+ if(open){panel.querySelector('button').focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})}
+}
+const femaleTree=new Set('gea rea europa danae maya filira pasifae coronide hera demeter hestia atenea dafne ariadna'.split(' '));
 function treeButton(n,center=false,relation=null){
- return '<button '+(center?'id="centro" aria-current="true" data-k':'data-node')+'="'+n.id+'">'+portrait(n)+n.name+(center?'<small>Ver ficha ↗</small>':'')+'</button>'
+ let label='';
+ if(relation){
+ const id=n.id.slice(5),female=femaleTree.has(id)
+ label=(relation.from===n.id?(female?'Madre':'Padre'):id==='ciclopes'?'Hijos':female?'Hija':'Hijo')+' de '+selected.name
+ }
+ return '<button '+(center?'id="centro" aria-current="true" data-k':'data-node')+'="'+n.id+'">'+portrait(n)+'<span class="familyName">'+n.name+'</span>'+(center?'<small>Ver ficha ↗</small>':label?'<small class="kin">'+label+'</small>':'')+'</button>'
 }
 function draw(){
  const tree=$('#arbol');if(!tree)return;
@@ -1653,13 +1711,12 @@ function tree(){
  'node-hera':'Hija de Crono y Rea. Hermana y esposa de Zeus.'
  };
  const note=familyNotes[n.id]||related[n.id]||find(n.entityId)?.parents||n.role;
- return '<div id="arbol" class="'+(largeTree?'extendido':'')+'"><svg aria-hidden="true"></svg>'+
+ return '<section hidden id="figuras8" aria-label="Catálogo de personajes"><button id="closeTree">Cerrar catálogo ×</button><div class="toolsTree"><span>Accesos rápidos</span><button data-node="node-zeus">Zeus</button><button data-node="node-gea">Gea</button><button data-node="node-crono">Crono</button><button data-node="node-minos">Minos</button></div><div class="indiceNodos">'+results.map(t=>'<button data-node="'+t.id+'" aria-current="'+(n===t)+'">'+portrait(t)+t.name+'</button>').join('')+'</div></section>'+'<div id="arbol"><svg aria-hidden="true"></svg>'+
  (up.length?'<div id="arriba" class="nivel">'+up.map(t=>treeButton(t,false,C.find(edge=>edge.from===t.id&&edge.to===n.id))).join('')+'</div>'+'<div class="rotulo">'+(n.entityId==='afrodita'?'Origen':'Ascendencia')+'</div>':'')+
  '<div class="nivel tronco">'+treeButton(n,true)+'</div>'+
  (down.length?'<div class="rotulo">Descendencia</div><div id="abajo" class="nivel">'+down.map(t=>treeButton(t,false,C.find(edge=>edge.from===n.id&&edge.to===t.id))).join('')+'</div>':'')+
- '<p class="nota">'+note+'</p></div>'+
- (other.length?'<h3>Otros vínculos en los mitos</h3>'+row('otros',other.map(k=>find('node-'+k))):'')+
- '<h2 id="figuras8" tabindex="-1">Explora las familias</h2><div class="toolsTree"><span>Accesos rápidos</span><button data-node="node-zeus">Zeus</button><button data-node="node-gea">Gea</button><button data-node="node-crono">Crono</button><button data-node="node-minos">Minos</button></div><div class="indiceNodos">'+results.map(t=>'<button data-node="'+t.id+'" aria-current="'+(n===t)+'">'+portrait(t)+t.name+'</button>').join('')+'</div>'
+ '<details class="nota owlNote"><summary><img src="data:image/webp;base64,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" alt="">Auri · ¿Sabías que…?</summary><p>'+note+'</p></details></div>'+
+ (other.length?'<h3>Otros vínculos en los mitos</h3>'+row('otros',other.map(k=>find('node-'+k))):'')
 }
 const sectionBanners = {
  0: ['¿Quién es quién?', 'Descubre qué papel cumple cada figura en los mitos.', 2],
@@ -1671,14 +1728,15 @@ const sectionBanners = {
 };
 function sectionBanner(index, action=''){return action?'<div class="accion-capitulo">'+action+'</div>':''}
 function render(){
- document.body.dataset.panel=mode;$('#miRuta span').textContent=progress.read.length+'/18';
+ document.body.dataset.panel=mode;
+ if(mode===2){refreshBack();catalog.setAttribute('aria-expanded','false')}else backTree.hidden=true;$('#miRuta span').textContent=progress.read.length+'/18';
  $('#miRuta').style.setProperty('--avance',progress.read.length*100/18+'%');
  if(mode>2){results=M;renderExtra();return}
  results=[galleryFigures,M,nodes][mode].filter(x=>(!group.value||group.value===(x.category||x.branch))&&(!theme.value||theme.value===x.theme)&&norm([x.name,x.title,x.domain,x.symbol,x.role,x.badge,...(x.cast||[]).map(t=>t.label),...(x.story||[])].join(' ')).includes(norm(q.value.trim())));
  $('#cuenta').textContent=results.length+' de '+[galleryFigures,M,nodes][mode].length+' '+['personajes','relatos','figuras'][mode];
  if(mode===2){
  $('#familias8').textContent=results.length===1?'Ver 1 figura ↓':'Ver '+results.length+' figuras ↓';
- $('#amplia').disabled=$('#familias8').disabled=!results.length;
+ fullTree.disabled=!results.length&&!largeTree;catalog.disabled=!results.length;
  }
  if(!results.length){list.innerHTML='<p>No hay coincidencias. <button id="reset">Quitar filtros</button></p>';return}
  if(mode===2){if(!results.includes(selected))selected=results[0];list.innerHTML=sectionBanner(2,treeReturn?'<button id="volver-lectura">← Volver a la lectura</button>':'')+tree();requestAnimationFrame(draw);return}
@@ -1709,7 +1767,7 @@ function show(item,arr){
 }
 tabs.forEach((b,i)=>b.onclick=()=>{switchTo(i===6?7:i);window.scrollTo(0,0);if(i===6){list.tabIndex=-1;list.focus({preventScroll:true});window.scrollTo(0,0)}});q.oninput=group.onchange=theme.onchange=render;
 let treeReturn=null;
-function selectNode(id){selected=find(id);filtros.delete(2);if(mode===2){q.value=group.value=theme.value=""}switchTo(2);$('#centro').focus({preventScroll:true});$('#arbol').scrollIntoView({block:'start'})}
+function selectNode(id,back=false){if(!back&&selected&&selected.id!==id)pastTree.push(selected.id);selected=find(id);filtros.delete(2);if(mode===2){q.value=group.value=theme.value=""}switchTo(2);$('#centro').focus({preventScroll:true});$('#arbol').scrollIntoView({block:'start'})}
 list.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='volver-lectura' && treeReturn){
   const {item, items, scroll, section}=treeReturn;
@@ -1718,6 +1776,7 @@ list.onclick=e=>{const b=e.target.closest('button');if(!b)return;
 
 
  if(b.id==='azar'){const x=results[Math.floor(Math.random()*results.length)];trail=[];show(x,results);return}
+ if(b.id==='closeTree'){catalog.click();catalog.focus();return}
  if(b.dataset.node)return selectNode(b.dataset.node);
  if(b.dataset.k){trail=[];const item=find(b.dataset.k);show(item,item.number&&mode===2?M:mode===2&&!results.includes(item)?nodes:results)}
  if(b.id==='reset'){q.value=group.value=theme.value='';render();q.focus()}};
@@ -1823,6 +1882,8 @@ function setMotion(){
 }
 $('#motion').onclick=()=>{motion=!motion;try{localStorage.setItem('mitos-movimiento',motion?'si':'no')}catch{}setMotion()};
 motionQuery.addEventListener('change',setMotion);setMotion()
+const motionPanel=document.querySelector('.reading-panel');
+if(motionPanel)motionPanel.prepend($('#motion'));
 const up=document.createElement('button');up.id='subir';up.textContent='↑ Índice';up.hidden=true;document.body.append(up);
 function indiceVisible(){up.hidden=$('#indice').getBoundingClientRect().bottom>0||mode===6}
 window.addEventListener('scroll',indiceVisible,{passive:true});
@@ -1838,7 +1899,7 @@ new MutationObserver(info).observe(list,{childList:true});
 let lastRead=null;
 try{lastRead=JSON.parse(localStorage.getItem('mitos-pagina7'))}catch{}
 $('#galeriaSalto').onclick=()=>{q.focus({preventScroll:true});const head=document.querySelector('header.site-header');window.scrollBy(0,q.getBoundingClientRect().top-Math.max(0,head.getBoundingClientRect().bottom)-16)};
-const resume=document.createElement('button');resume.id='reanudar';$('#motion').after(resume);
+const resume=document.createElement('button');resume.id='reanudar';$('#galeriaSalto').after(resume);
 function updateResume(){resume.hidden=!M[lastRead?.id-1]||mode===6;resume.textContent=resume.hidden?'':'Continuar · '+M[lastRead.id-1].title}
 function remember(){
  if(!dlg.open||!current?.number||mode===6||!box.querySelector('.cuentoEntero'))return;
