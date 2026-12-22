@@ -1679,6 +1679,31 @@ body.home[data-panel="1"] #portada>div{padding:0!important;margin:0!important;mi
 @media(prefers-reduced-motion:no-preference){.animar .aqshelf [data-k]{transition:transform .22s}.animar .aqshelf [data-k]:hover{transform:translateY(-6px)}}
 body.home[data-panel="1"] main#contenido #portada>div.paisaje,body.home[data-panel="1"] main#contenido #portada h1,body.home[data-panel="1"] main#contenido #portada p,body.home[data-panel="1"] main#contenido #portada a,body.home[data-panel="1"] main#contenido #portada #galeriaSalto{display:none!important}
 body.home[data-panel="1"] main#contenido #portada>div:first-child{display:block!important;height:auto!important}
+</style><style>dialog.ficha-mitos.folMode{width:min(65rem,96vw);max-width:96vw;max-height:92vh;max-height:92dvh;background:var(--surface);border:0;border-radius:1rem}
+.folMode #texto{padding:clamp(.65rem,2vw,1.4rem);max-width:none;width:100%;box-sizing:border-box}
+.folMode .acciones{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.4rem}
+.folMode .acciones #prev,.folMode .acciones #next{display:none!important}
+.folMode .acciones:before{content:'La biblioteca del Olimpo';font:600 1rem var(--heading);margin-right:auto}
+.folMode #texto .folBook{display:grid;grid-template-columns:42% 58%;border:6px solid #203955;border-radius:12px;background:var(--surface);box-shadow:0 3px #d0bb92,0 6px var(--surface),0 10px #203955,0 14px 18px #17243524;perspective:1200px}
+.folMode .folBook[hidden],.folMode .folNav[hidden],.folMode #folEnd[hidden]{display:none!important}
+.folArt,.folLeaf{padding:clamp(1rem,3vw,2.7rem);min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-wrap:anywhere}
+.folArt{background:linear-gradient(90deg,#bd965011,transparent 70%,#75502822);border-right:1px solid #94704366}
+.folMode #texto .folArt h2{font:700 clamp(1.45rem,2.4vw,2.3rem)/1.12 var(--heading);margin:.65rem auto;color:var(--ink)}
+.folArt img{width:90%;height:clamp(7rem,24vh,16rem);object-fit:contain;margin:.4rem auto 1rem;filter:drop-shadow(0 6px 6px #12244524)}
+.folLeaf{background:linear-gradient(90deg,#72553620,transparent 9%),var(--surface);position:relative;transform-origin:left center}
+.folLeaf small,.folArt small,#folSave{font:600 .85rem/1.5 system-ui;color:var(--red)}
+.folMode #texto .folLeaf p{width:100%;text-align:left;font-family:var(--heading);font-size:1.19rem;line-height:var(--reading-line,1.7);margin:1rem 0}
+.folLeaf:after,#lista .aqshelf .hasRibbon:after{content:'';position:absolute;right:6%;top:-6px;background:#96243c;width:1.25rem;height:2.9rem;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+#lista .aqshelf .hasRibbon{position:relative}
+.folNav{display:flex;justify-content:center;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:1.45rem}
+.folNav select,.folNav button{min-height:44px;background:var(--surface);color:var(--ink);font:inherit;padding:.45rem;border:1px solid var(--line);border-radius:.7rem}
+.folNav button:disabled{opacity:.55}
+#texto #folNext{background:#193651;color:white}
+#folSave{text-align:center;display:block;margin:.4rem auto 1rem}
+@media(max-width:740px){.folMode #texto .folBook{display:block;border-width:4px}.folArt{padding:.65rem;display:grid;grid-template-columns:4rem 1fr}.folArt img{height:4rem;grid-column:1;grid-row:1/3;margin:0}.folArt small:first-child,.folMode .acciones:before{display:none}.folMode #texto .folArt h2{font-size:1.2rem;margin:.25rem}.folArt small{font-size:.72rem}.folLeaf{padding:1rem}.folLeaf:after{height:1.8rem;top:0}.folMode #texto .folLeaf p{font-size:1.06rem}.folNav{gap:.15rem}.folMode #texto .folNav button,.folNav select{font-size:.86rem;padding:.38rem;margin:.1rem}}
+@media(prefers-reduced-motion:no-preference){.animar .folForward{animation:leafIn .38s ease-out}.animar .folBack{animation:leafIn .38s ease-out;transform-origin:right center}@keyframes leafIn{from{transform:rotateY(-36deg);opacity:.48}to{transform:rotateY(0);opacity:1}}}
+#texto #folDrop:not([hidden]){display:block;margin:-.7rem auto .5rem;font-size:.85rem;border:0;text-decoration:underline;background:none}
+#texto #folDrop[hidden]{display:none!important}
 </style></head>
 <body class="home" id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header cabecera-comun"><div class="cabecera-fila"><a class="brand cabecera-marca" href="index.html#inicio" aria-label="Inicio de La magia de las palabras">La magia de las palabras</a><nav class="cabecera-enlaces" aria-label="Navegación principal"><details class="course-menu"><summary>Cursos</summary><div class="course-menu-panel"><a href="index.html#inicio">Inicio de la web</a><details class="course-menu-group" open><summary>1.º de ESO</summary><ul><li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li><li class="course-menu-sub"><a href="mitos-griegos.html">Mitos griegos</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li></ul></details><details class="course-menu-group"><summary>2.º de ESO</summary><ul><li><a href="2-eso.html#temas-1">Gramática y léxico</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura y literatura</a></li><li><a href="2-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>3.º de ESO</summary><ul><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-3">Lecturas</a></li><li><a href="3-eso.html#temas-4">Gramática y ortografía</a></li></ul></details><details class="course-menu-group"><summary>4.º de ESO</summary><ul><li><a href="4-eso.html#temas-1">Gramática y léxico</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-4">Ortografía</a></li></ul></details><details class="course-menu-group"><summary>1.º de Bachillerato</summary><ul><li><a href="1-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="1-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="1-bachillerato.html#temas-3">Literatura</a></li><li><a href="1-bachillerato.html#temas-4">Lectura</a></li></ul></details><details class="course-menu-group"><summary>2.º de Bachillerato</summary><ul><li><a href="2-bachillerato.html#temas-1">Reflexión sobre la lengua</a></li><li><a href="2-bachillerato.html#temas-2">Comunicación y escritura</a></li><li><a href="2-bachillerato.html#temas-3">Literatura</a></li><li><a href="2-bachillerato.html#temas-4">Lectura</a></li></ul></details></div></details><a class="area-docente-cabecera" href="el-hilo-de-los-dioses.html?v=libros8#docente">Área docente</a></nav><div class="search-panel cabecera-busqueda" role="search" aria-label="Buscar en la web"><label class="cabecera-oculto" for="consulta">Buscar en la web</label><input id="consulta" type="search" placeholder="Buscar cursos, mitos y misiones…" autocomplete="off"><div class="search-results"><p id="resultados-estado" role="status"></p><ul id="resultados"></ul></div></div><div class="reading-tools cabecera-lectura" data-reading-tools hidden></div></div><nav class="cabecera-local" aria-label="Navegación de Mitos griegos"><nav id="indice" aria-label="Explorar mitos"><a id="volverPrimero" href="1-eso.html" aria-label="Volver a 1.º de ESO">← 1.º de ESO</a><button>Personajes</button><button>Relatos</button><button>Genealogía</button><button>Glosario</button><button>Mapa</button><button>Expresiones</button><a class="hilo-tab" href="el-hilo-de-los-dioses.html" role="button" id="hiloTrigger" aria-expanded="false" aria-controls="hiloOptions">El hilo de los dioses</a><div id="hiloOptions" hidden><a class="projectJump" href="el-hilo-de-los-dioses.html#guia">Guía</a><a class="projectJump" href="el-hilo-de-los-dioses.html#misiones">Misiones</a><a class="projectJump" href="el-hilo-de-los-dioses.html#cuaderno">Mi cuaderno</a><a class="projectJump" href="el-hilo-de-los-dioses.html#expresiones">Expresiones</a></div></nav><button id="miRuta"><i aria-hidden="true"></i>Mi progreso de lectura <span></span></button></nav></header>
@@ -2113,19 +2138,76 @@ function render(){
 }
 function stop(){speaking=null;window.speechSynthesis?.cancel();audio.textContent='Escuchar'}
 const link=x=>'<button class="mini" data-k="'+key(x)+'">'+(x.number?scene(x):portrait(x))+(x.name||x.title)+'</button>';
-function show(item,arr){
+const folio=(()=>{
+const storage='olimpolibros-v1';
+let savedPages={},persistent=true,page=0,book=null;
+try{
+savedPages=JSON.parse(localStorage.getItem(storage))||{};
+if(!Object.keys(savedPages).length){
+ const old=JSON.parse(localStorage.getItem('mitos-pagina7')),m=M[old?.id-1];
+ if(m&&old.ratio>0)savedPages[m.number]=Math.min(m.story.length-1,Math.floor(old.ratio*m.story.length));
+}
+}catch{persistent=false}
+const has=n=>Number.isInteger(savedPages[n])&&savedPages[n]>=0&&savedPages[n]<M[n-1].story.length;
+function latest(){return +savedPages.latest&&has(savedPages.latest)?+savedPages.latest:M.find(m=>has(m.number))?.number}
+function store(n,clear=false){
+ if(clear)delete savedPages[n];else{savedPages[n]=page;savedPages.latest=n}
+ try{localStorage.setItem(storage,JSON.stringify(savedPages));localStorage.removeItem('mitos-pagina7')}catch{persistent=false}
+ updateResume();
+ const b=list.querySelector('.aqshelf [data-k="m'+n+'"]');
+ if(b){b.classList.toggle('hasRibbon',has(n));b.nextElementSibling.textContent=label(n)}
+}
+function label(n){return has(n)?'Continuar · pág. '+(savedPages[n]+1):progress.read.includes(n)?'✓ Leído':'Leer relato'}
+function paint(dir=0){
+ const n=book.number,len=book.story.length,last=page===len-1;
+ if(!progress.read.includes(n)||has(n)||dir)store(n);
+ const leaf=box.querySelector('.folLeaf');
+ leaf.innerHTML='<small>LECTURA · '+(page+1)+' / '+len+'</small><p>'+book.story[page]+'</p>';
+ leaf.className='folLeaf';
+ if(dir){void leaf.offsetWidth;leaf.classList.add(dir>0?'folForward':'folBack')}
+ $('#folPos').value=page;
+ $('#folPrev').disabled=page===0;
+ $('#folNext').textContent=last?'Al final del relato ↓':'Siguiente →';
+ $('#folSave').textContent=!persistent?'Solo en esta sesión':has(n)?'Marcapáginas guardado en este navegador':'✓ Relato leído';
+ $('#folDrop').hidden=!has(n);
+ $('#folEnd').hidden=!last;
+ dlg.scrollTop=0
+}
+function open(x,challenge){
+ book=x;page=has(x.number)?savedPages[x.number]:0;
+ const rest=box.innerHTML;
+ box.innerHTML='<div class="folBook"><div class="folArt"><small>RELATO '+x.number+'</small><h2 tabindex="-1" id="nombre">'+x.title+'</h2><img alt="" src="'+scenes9[x.number-1]+'"><small>Adaptación de <em>Mitos griegos</em> · págs. '+x.pages+'</small></div><div class="folLeaf" aria-live="polite" aria-atomic="true"></div></div><div class="folNav"><button id="folPrev">← Anterior</button><select id="folPos" aria-label="Ir a la página">'+x.story.map((_,j)=>'<option value="'+j+'">Pág. '+(j+1)+' de '+x.story.length+'</option>').join('')+'</select><button id="folNext"></button></div><small id="folSave"></small><button id="folDrop" hidden>Quitar marcapáginas</button><div id="folEnd">'+rest+'</div>';
+ if(challenge){$('#folEnd').hidden=false;box.querySelector('.folBook').hidden=true;box.querySelector('.folNav').hidden=true;$('#folEnd').insertAdjacentHTML('afterbegin','<button id="folRead">Abrir el libro</button>');$('#folRead').onclick=()=>show(x,series);return}
+ $('#folDrop').onclick=()=>{store(x.number,true);$('#folDrop').hidden=true;$('#folSave').textContent='Marcapáginas retirado. Al pasar página se guardará el nuevo punto.'};
+ paint();
+ $('#folPos').onchange=e=>turn(+e.target.value-page);
+ $('#folPrev').onclick=()=>turn(-1);
+ $('#folNext').onclick=()=>turn(1)
+}
+function turn(d){
+ if(!book||!$('#folPos')||box.querySelector('.folBook').hidden)return;
+ if(page+d>=book.story.length){const b=box.querySelector('[data-readstory]');b.focus();b.scrollIntoView({block:'center'});return}
+ if(page+d<0)return;
+ stop();page+=d;paint(d);
+ if(page===0&&d<0&&document.activeElement!==$('#folPos'))$('#folNext').focus({preventScroll:true})
+}
+return {open,turn,has,label,latest,clear:n=>store(n,true)}
+})();
+
+function show(item,arr,challenge=false){
  stop();current=item;series=arr;const n=item.treeNode?find(item.treeNode):nodes.includes(item)?item:null,x=n?.entityId?find(n.entityId):item;
  const part=(title,body)=>body?'<h3>'+title+'</h3><div>'+body+'</div>':'';
  box.dataset.kind=x.number?'cuento':'persona';box.style.setProperty('--tonoFicha',paleta[x.pic%6]||'#984126');let body='';
  if(x.number){
- body='<div class="edicion">Adaptación de <em>Mitos griegos</em> · págs. '+x.pages+' del libro</div><div class="cuentoEntero">'+x.story.map(t=>'<p>'+t+'</p>').join('')+'</div>'+reading(x.number)+aq.intro(x.number)+'<details><summary>Para pensar</summary><p>'+x.moral+'</p></details><details><summary>Resumen</summary><p>'+x.summary+'</p></details>'+part('Fichas relacionadas',x.cast.map(t=>link(find(t.entityId))).join(''));
+ body=reading(x.number)+aq.intro(x.number)+'<details><summary>Para pensar</summary><p>'+x.moral+'</p></details><details><summary>Resumen</summary><p>'+x.summary+'</p></details>'+part('Fichas relacionadas',x.cast.map(t=>link(find(t.entityId))).join(''));
  }else{
  const node=n||nodes.find(t=>t.entityId===x.id);
  body=x.description?'<p class="entrada">'+x.description+'</p>'+part('Su historia',x.originMyth)+'<div class="datosMito"><div><strong>Origen o vínculo</strong>'+x.parents+'</div><div><strong>Claves visuales</strong>'+x.symbol+'</div></div><aside class="apunte">'+part('Una pista para leer el mito',x.fact)+'</aside>':part(x.bridgeTitle,x.bridgeDesc);
  body+=part('Lecturas relacionadas',M.filter(m=>node?.readings?.includes(m.number)||m.cast.some(t=>t.entityId===x.id)||(!x.description&&m.story.join(' ').includes(x.name))).map(link).join(''));
  if(node)body+='<p><button data-tree="'+node.id+'">Ver en la genealogía →</button></p>';
  }
- box.innerHTML='<div class="frontis">'+(x.number?scene(x):portrait(x))+'<span class="marca">'+(x.number?'Relato '+x.number+' · '+Math.ceil(x.story.join(' ').split(' ').length/140)+' min':x.badge||x.role||'Personaje')+'</span><h2 tabindex="-1" id="nombre">'+(x.name||x.title)+'</h2>'+(x.domain?'<small>'+x.domain+'</small>':'')+'</div>'+body;
+ dlg.classList.toggle('folMode',!!x.number);
+ if(x.number){box.innerHTML=body;folio.open(x,challenge)}else box.innerHTML='<div class="frontis">'+(x.number?scene(x):portrait(x))+'<span class="marca">'+(x.number?'Relato '+x.number+' · '+Math.ceil(x.story.join(' ').split(' ').length/140)+' min':x.badge||x.role||'Personaje')+'</span><h2 tabindex="-1" id="nombre">'+(x.name||x.title)+'</h2>'+(x.domain?'<small>'+x.domain+'</small>':'')+'</div>'+body;
  if(!dlg.open)dlg.showModal();$('#nombre').focus({preventScroll:true});dlg.scrollTop=0;
  $('#next').disabled=$('#prev').disabled=arr.length<2;
  $('#atras').hidden=!trail.length
@@ -2365,7 +2447,7 @@ function shelf(){
 const medals=won();
 return '<div class="aqtop"><h1>La biblioteca <em>del Olimpo</em></h1><details><summary>Mis tesoros · '+medals.length+'/18</summary><p>Completa los tres retos al final de cada relato para ganar su tesoro. '+notice()+'</p><div>'+medals.map(x=>'<button data-k="m'+x.number+'"><img alt="" src="'+scenes9[x.number-1]+'">'+data[x.number-1][0]+' · '+x.title+'</button>').join('')+'</div></details></div><div class="aqshelf">'+results.map(x=>{
 const n=x.number,k=stage(n);
-return '<article><button data-k="m'+n+'" style="--cloth:'+['#203956','#135a54','#813444','#284866','#215b58'][(n-1)%5]+'"><small>✦　'+String(n).padStart(2,'0')+'　✦</small><img alt="" src="'+scenes9[n-1]+'"><strong>'+x.title+'</strong><small>'+Math.ceil(x.story.join(' ').split(' ').length/140)+' min</small></button><span>'+(progress.read.includes(n)?'✓ Leído':'Leer relato')+'</span><button data-challenge="'+n+'">'+(k===3?'✦ '+data[n-1][0]:'Reto de Auri · '+k+'/3')+'</button></article>'
+return '<article><button class="'+(folio.has(n)?'hasRibbon':'')+'" data-k="m'+n+'" style="--cloth:'+['#203956','#135a54','#813444','#284866','#215b58'][(n-1)%5]+'"><small>✦　'+String(n).padStart(2,'0')+'　✦</small><img alt="" src="'+scenes9[n-1]+'"><strong>'+x.title+'</strong><small>'+Math.ceil(x.story.join(' ').split(' ').length/140)+' min</small></button><span>'+folio.label(n)+'</span><button data-challenge="'+n+'">'+(k===3?'✦ '+data[n-1][0]:'Reto de Auri · '+k+'/3')+'</button></article>'
 }).join('')+'</div>'
 }
 let k,order,choices,correct,chosen;
@@ -2384,7 +2466,7 @@ function sync(){
 el.querySelectorAll('.aqopts button').forEach(b=>{let j=+b.dataset.aq[1];b.disabled=correct||order.includes(j);b.setAttribute('aria-pressed',String(j===chosen||order.includes(j)))});
 if(k===1){el.querySelector('ol').innerHTML=order.map(j=>'<li>'+row[5+j]+'</li>').join('');el.querySelector('[data-aq=undo]').disabled=correct||!order.length;el.querySelector('[data-aq=check]').disabled=correct||order.length!==3}
 }
-if(a==='exit'){el.outerHTML=intro(n);box.querySelector('[data-aq=begin]').focus();return}
+if(a==='exit'&&$('#folRead')){$('#folRead').click();return}if(a==='exit'){el.outerHTML=intro(n);box.querySelector('[data-aq=begin]').focus();return}
 if(a==='begin'||a==='forward'){k=a==='begin'?stage(n)%3:k+1;reset();draw();return}
 let status=el.querySelector('[role=status]');status.textContent='';
 if(a==='undo'){order.pop();sync();return}
@@ -2397,7 +2479,7 @@ status.textContent=(k===1?'¡Orden correcto!':'¡Acertaste! '+row[k===0?2:9]+'.'
 el.querySelector('.aqnext').innerHTML=button('forward',k===2?'Ver mi tesoro':'Siguiente reto →');el.querySelector('[data-aq=forward]').focus()
 }
 box.addEventListener('click',e=>{const b=e.target.closest('[data-aq]');if(b)run(b.closest('.aq'),b.dataset.aq)});
-list.addEventListener('click',e=>{const b=e.target.closest('[data-challenge]');if(!b)return;trail=[];show(M[+b.dataset.challenge-1],results);run(box.querySelector('.aq'),'begin')});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-challenge]');if(!b)return;trail=[];show(M[+b.dataset.challenge-1],results,true);run(box.querySelector('.aq'),'begin')});
 return {intro,shelf}
 })();
 
@@ -2604,7 +2686,7 @@ function renderExtra(){
  list.innerHTML=sectionBanner(7)+'<button data-pass>Mi pasaporte · '+logbook.best+'/10</button><div class="lectura-resumen"><label for="progresoLectura">'+total+' de '+M.length+' mitos marcados como leídos</label><progress id="progresoLectura" max="'+M.length+'" value="'+total+'"></progress><p>Marca un mito aquí o al final de su relato cuando hayas terminado de leerlo.</p></div><p>'+(saved?'El progreso se guarda en este navegador y dispositivo.':'El navegador solo permite guardar durante esta sesión.')+'</p>'+'<p><a class="hilo-tab" href="el-hilo-de-los-dioses.html">Ir al proyecto El hilo de los dioses →</a></p>'+M.map(m=>'<div class="registro"><label><input type="checkbox" aria-label="Leído · '+m.title+'" data-book="'+m.number+'" '+(progress.read.includes(m.number)?'checked':'')+'> Leído</label><button data-k="m'+m.number+'">'+scene(m)+m.title+'</button></div>').join('');
 
 }
-function flip(n){progress.read=progress.read.includes(n)?progress.read.filter(v=>v!==n):[...progress.read,n];save();render()}
+function flip(n){if(!progress.read.includes(n)){folio.clear(n);if($('#folSave')){$('#folDrop').hidden=true;$('#folSave').textContent='✓ Relato leído'}}progress.read=progress.read.includes(n)?progress.read.filter(v=>v!==n):[...progress.read,n];save();render()}
 list.addEventListener('change',e=>{if(e.target.dataset.book){const v=e.target.dataset.book;flip(+v);$('[data-book="'+v+'"]').focus({preventScroll:true})}});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -2638,23 +2720,12 @@ function info(){
  indiceVisible()
 }
 new MutationObserver(info).observe(list,{childList:true});
-let lastRead=null;
-try{lastRead=JSON.parse(localStorage.getItem('mitos-pagina7'))}catch{}
 $('#galeriaSalto').onclick=()=>{q.focus({preventScroll:true});const head=document.querySelector('header.site-header');window.scrollBy(0,q.getBoundingClientRect().top-Math.max(0,head.getBoundingClientRect().bottom)-16)};
 const resume=document.createElement('button');resume.id='reanudar';$('#galeriaSalto').after(resume);
-function updateResume(){resume.hidden=!M[lastRead?.id-1]||mode===6;resume.textContent=resume.hidden?'':'Continuar · '+M[lastRead.id-1].title}
-function remember(){
- if(!dlg.open||!current?.number||mode===6||!box.querySelector('.cuentoEntero'))return;
- const y=dlg.scrollTop, end=box.querySelector('.lecturaFin').offsetTop;
- if(y+dlg.clientHeight>=end+40&&lastRead?.id===current.number)lastRead=null;
- else if(y>140&&y+dlg.clientHeight<end+40)lastRead={id:current.number,ratio:y/dlg.scrollHeight};
- else return;
- updateResume();try{localStorage.setItem('mitos-pagina7',JSON.stringify(lastRead))}catch{}
-}
-dlg.addEventListener('scroll',remember,{passive:true});
-resume.onclick=()=>{if(!lastRead)return;const {id,ratio}=lastRead;trail=[];show(M[id-1],M);requestAnimationFrame(()=>dlg.scrollTop=ratio*dlg.scrollHeight)};
+function updateResume(){const n=folio.latest();resume.hidden=!n||mode===6;resume.textContent=resume.hidden?'':'Continuar · '+M[n-1].title+' · '+folio.label(n).split(' · ')[1]}
+resume.onclick=()=>{const n=folio.latest();if(n){trail=[];show(M[n-1],M)}};
 new MutationObserver(updateResume).observe(document.body,{attributes:true,attributeFilter:['data-panel']});
-dlg.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea')||mode===6)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+dlg.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea')||mode===6)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(dlg.classList.contains('folMode'))folio.turn(e.key==='ArrowRight'?1:-1);else move(e.key==='ArrowRight'?1:-1)}});
 let originKey='';
 list.addEventListener('click',e=>{originKey=e.target.closest('[data-k]')?.dataset.k||''},true);
 dlg.addEventListener('close',()=>{if(document.activeElement===document.body&&originKey)list.querySelector('[data-k="'+originKey+'"]')?.focus({preventScroll:true})});
