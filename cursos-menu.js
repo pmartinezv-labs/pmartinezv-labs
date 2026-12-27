@@ -101,7 +101,10 @@ document.addEventListener('focusin', recogerPanelesFuera);
    const ul=group.querySelector('ul');
    ul.querySelector('.course-menu-sub')?.remove();
    const course=ul.querySelector('a').getAttribute('href').split('#')[0];
-   if(course==='2-eso.html')ul.innerHTML='<li><a href="2-eso.html#temas-4">Ortografía</a></li><li><a href="2-eso.html#temas-1">Gramática</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura</a></li><li><a href="2-eso.html#temas-5">Literatura</a></li>';
+   if(course==='1-eso.html')ul.innerHTML='<li><a href="1-eso.html#temas-1">Ortografía</a></li><li><a href="1-eso.html#temas-2">Gramática</a></li><li><a href="1-eso.html#temas-3">Comunicación y escritura</a></li><li><a href="1-eso.html#temas-5">Literatura</a></li><li><a href="1-eso.html#temas-4">Lectura</a></li>';
+   if(course==='2-eso.html')ul.innerHTML='<li><a href="2-eso.html#temas-4">Ortografía</a></li><li><a href="2-eso.html#temas-1">Gramática</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-5">Literatura</a></li><li><a href="2-eso.html#temas-3">Lectura</a></li>';
+   if(course==='3-eso.html')ul.innerHTML='<li><a href="3-eso.html#temas-5">Ortografía</a></li><li><a href="3-eso.html#temas-4">Gramática</a></li><li><a href="3-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="3-eso.html#temas-1">Literatura</a></li><li><a href="3-eso.html#temas-3">Lectura</a></li>';
+   if(course==='4-eso.html')ul.innerHTML='<li><a href="4-eso.html#temas-4">Ortografía</a></li><li><a href="4-eso.html#temas-1">Gramática</a></li><li><a href="4-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="4-eso.html#temas-3">Literatura</a></li><li><a href="4-eso.html#temas-5">Lectura</a></li>';
    split(group,course);
    for(const li of ul.children){
     const a=li.querySelector('a'), url=a.getAttribute('href'), titles=topics[url]||[];
