@@ -298,3 +298,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   motion?.addEventListener('click',()=>{check.checked=!document.body.classList.contains('animar');quiet(check.checked)});
  });
 })();
+
+// Mantener los destinos de los temas al abrir la nueva portada de tercero.
+document.querySelectorAll('.course-menu a[href^="3-eso.html"]').forEach(a=>(a.search='?v=759e696'));
