@@ -402,7 +402,7 @@ query.addEventListener('input', () => {
     }
     const item = document.createElement('li');
     const link = document.createElement('a');
-    link.href = url;
+    link.href = url.replace(/^3-eso\.html(?=#|$)/,'3-eso.html?v=759e696');
     link.addEventListener('click', () => { query.value=''; setTimeout(()=>query.dispatchEvent(new Event('input')),0); });
     link.textContent = course.startsWith('El hilo') ? title+' · '+course.split(' · ').pop() : title;
     const art=document.createElement('img'); art.alt='';art.width=40;art.height=32;
