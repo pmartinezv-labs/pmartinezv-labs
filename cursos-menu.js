@@ -74,7 +74,7 @@ document.addEventListener('pointerdown', recogerPanelesFuera);
 document.addEventListener('focusin', recogerPanelesFuera);
 
 (()=>{
- const topics={"1-eso.html#temas-1":["Mayúsculas","Acentuación","Tilde diacrítica"],"1-eso.html#temas-2":["El sustantivo","Los determinantes","Los pronombres","El grupo nominal","El adjetivo","El verbo","El adverbio","La preposición","La conjunción","La interjección"],"1-eso.html#temas-3":["La comunicación","La noticia","El relato","Mi autobiografía"],"1-eso.html#temas-4":["Comprensión lectora"],"2-eso.html#temas-1":["Clases de palabras","Grupos sintácticos","Sujeto y predicado"],"2-eso.html#temas-2":["Narración y descripción","El diálogo","Redacciones de autoconocimiento"],"2-eso.html#temas-3":["El cuento y la moraleja","El conde Lucanor"],"3-eso.html#temas-1":["Contexto de la Edad Media","Lírica popular: jarchas, cantigas y villancicos","Mester de juglaría y Cantar de mio Cid","Mester de clerecía: Berceo y el Arcipreste de Hita","Don Juan Manuel y El conde Lucanor","Jorge Manrique y las Coplas","La Celestina"],"3-eso.html#temas-2":["El texto explicativo","Planificación, redacción y revisión"],"3-eso.html#temas-3":["Relatos fantásticos y de terror","Rebeldes"],"4-eso.html#temas-1":["La oración simple","La oración compuesta","Léxico y formación de palabras"],"4-eso.html#temas-2":["El texto argumentativo","Cohesión y conectores","Comentario de texto"],"4-eso.html#temas-3":["Romanticismo y Realismo","Modernismo y Generación del 98","Generación del 27","Literatura contemporánea"]};
+ const topics={"1-eso.html#temas-1":["Mayúsculas","Acentuación","Tilde diacrítica"],"1-eso.html#temas-2":["El sustantivo","Los determinantes","Los pronombres","El grupo nominal","El adjetivo","El verbo","El adverbio","La preposición","La conjunción","La interjección"],"1-eso.html#temas-3":["La comunicación","La noticia","El relato","Mi autobiografía"],"1-eso.html#temas-4":["Comprensión lectora"],"2-eso.html#temas-1":["Clases de palabras","Grupos sintácticos","Sujeto y predicado"],"2-eso.html#temas-2":["Narración y descripción","El diálogo","Redacciones de autoconocimiento"],"2-eso.html#temas-3":["El conde Lucanor"],"2-eso.html#temas-5":["El cuento y la moraleja"],"3-eso.html#temas-1":["Contexto de la Edad Media","Lírica popular: jarchas, cantigas y villancicos","Mester de juglaría y Cantar de mio Cid","Mester de clerecía: Berceo y el Arcipreste de Hita","Don Juan Manuel y El conde Lucanor","Jorge Manrique y las Coplas","La Celestina"],"3-eso.html#temas-2":["El texto explicativo","Planificación, redacción y revisión"],"3-eso.html#temas-3":["Relatos fantásticos y de terror","Rebeldes"],"4-eso.html#temas-1":["La oración simple","La oración compuesta","Léxico y formación de palabras"],"4-eso.html#temas-2":["El texto argumentativo","Cohesión y conectores","Comentario de texto"],"4-eso.html#temas-3":["Romanticismo y Realismo","Modernismo y Generación del 98","Generación del 27","Literatura contemporánea"]};
  const link=(url,title)=>'<a href="'+url+'">'+title+'</a>';
  const myths=link('mitos-griegos.html','Mitos griegos');
  document.querySelectorAll('.course-menu').forEach(menu=>{
@@ -101,6 +101,7 @@ document.addEventListener('focusin', recogerPanelesFuera);
    const ul=group.querySelector('ul');
    ul.querySelector('.course-menu-sub')?.remove();
    const course=ul.querySelector('a').getAttribute('href').split('#')[0];
+   if(course==='2-eso.html')ul.innerHTML='<li><a href="2-eso.html#temas-4">Ortografía</a></li><li><a href="2-eso.html#temas-1">Gramática</a></li><li><a href="2-eso.html#temas-2">Comunicación y escritura</a></li><li><a href="2-eso.html#temas-3">Lectura</a></li><li><a href="2-eso.html#temas-5">Literatura</a></li>';
    split(group,course);
    for(const li of ul.children){
     const a=li.querySelector('a'), url=a.getAttribute('href'), titles=topics[url]||[];
@@ -115,7 +116,7 @@ document.addEventListener('focusin', recogerPanelesFuera);
       continue;
     }
     li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+(reading?myths:
-     (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url.replace('#temas-','#tema-')+'-'+(i+1),title)) .join(''))+'</div></details>';
+     (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url==='2-eso.html#temas-3'?'2-eso.html#tema-3-2':url==='2-eso.html#temas-5'?'2-eso.html#tema-3-1':url.replace('#temas-','#tema-')+'-'+(i+1),title)) .join(''))+'</div></details>';
     split(li.firstElementChild,url);
     if(!reading)continue;
     const art=document.createElement('img');art.className='libro-indice';art.alt='';art.style.animation='none';
