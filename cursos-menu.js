@@ -121,6 +121,11 @@ document.addEventListener('focusin', recogerPanelesFuera);
     li.innerHTML='<details class="nivel-curso"><summary>'+a.textContent+'</summary><div class="temas-laterales">'+(reading?myths:
      (titles.length?'<small>Temario</small>':'')+titles.map((title,i)=>link(url==='2-eso.html#temas-3'?'2-eso.html#tema-3-2':url==='2-eso.html#temas-5'?'2-eso.html#tema-3-1':url.replace('#temas-','#tema-')+'-'+(i+1),title)) .join(''))+'</div></details>';
     split(li.firstElementChild,url);
+    if(url==='3-eso.html#temas-1'){
+      const box=li.querySelector('.temas-laterales');
+      box.querySelector('small').textContent='Épocas literarias';
+      box.firstElementChild.insertAdjacentHTML('afterend',"<a href=\"3-eso.html#medieval\">Edad Media y Prerrenacimiento</a><a href=\"3-eso.html#renacimiento\">Renacimiento</a><a href=\"3-eso.html#barroco\">El Barroco</a><small>Temario medieval y prerrenacentista</small>");
+    }
     if(!reading)continue;
     const art=document.createElement('img');art.className='libro-indice';art.alt='';art.style.animation='none';
     art.src=bookFor(a.textContent);
@@ -300,4 +305,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 
 // Mantener los destinos de los temas al abrir la nueva portada de tercero.
-document.querySelectorAll('.course-menu a[href^="3-eso.html"]').forEach(a=>(a.search='?v=759e696'));
+document.querySelectorAll('.course-menu a[href^="3-eso.html"]').forEach(a=>(a.search='?v=epocas3'));
