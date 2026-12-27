@@ -369,6 +369,7 @@ const searchIndex = [
 
 searchIndex.push(...[["Ortografía","3.º de ESO","3-eso.html#temas-5"],["Gramática","3.º de ESO","3-eso.html#temas-4"],["Ortografía","4.º de ESO","4-eso.html#temas-4"],["Lectura","4.º de ESO","4-eso.html#temas-5"],["Literatura","1.º de Bachillerato","1-bachillerato.html#temas-3"],["Lectura","1.º de Bachillerato","1-bachillerato.html#temas-4"],["Literatura","2.º de Bachillerato","2-bachillerato.html#temas-3"],["Lectura","2.º de Bachillerato","2-bachillerato.html#temas-4"]]);
 searchIndex.sort((a,b)=>Number(a[0]==='Lectura')-Number(b[0]==='Lectura'));
+searchIndex.push(...[["Edad Media y Prerrenacimiento","3.º de ESO · Literatura","3-eso.html#medieval"],["Renacimiento","3.º de ESO · Literatura · Siglo de Oro","3-eso.html#renacimiento"],["El Barroco","3.º de ESO · Literatura · Siglo de Oro","3-eso.html#barroco"]]);
 const query = document.querySelector('#consulta');
 const results = document.querySelector('#resultados');
 const searchStatus = document.querySelector('#resultados-estado');
@@ -402,7 +403,7 @@ query.addEventListener('input', () => {
     }
     const item = document.createElement('li');
     const link = document.createElement('a');
-    link.href = url.replace(/^3-eso\.html(?=#|$)/,'3-eso.html?v=759e696');
+    link.href = url.replace(/^3-eso\.html(?=#|$)/,'3-eso.html?v=epocas3');
     link.addEventListener('click', () => { query.value=''; setTimeout(()=>query.dispatchEvent(new Event('input')),0); });
     link.textContent = course.startsWith('El hilo') ? title+' · '+course.split(' · ').pop() : title;
     const art=document.createElement('img'); art.alt='';art.width=40;art.height=32;
