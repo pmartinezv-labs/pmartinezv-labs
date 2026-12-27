@@ -281,7 +281,7 @@ const searchIndex = [
     "3-eso.html#tema-2-2"
   ],
   [
-    "Lecturas",
+    "Lectura",
     "3.º de ESO",
     "3-eso.html#temas-3"
   ],
@@ -301,7 +301,7 @@ const searchIndex = [
     "4-eso.html"
   ],
   [
-    "Gramática y léxico",
+    "Gramática",
     "4.º de ESO",
     "4-eso.html#temas-1"
   ],
@@ -367,6 +367,8 @@ const searchIndex = [
   ]
 ];
 
+searchIndex.push(...[["Ortografía","3.º de ESO","3-eso.html#temas-5"],["Gramática","3.º de ESO","3-eso.html#temas-4"],["Ortografía","4.º de ESO","4-eso.html#temas-4"],["Lectura","4.º de ESO","4-eso.html#temas-5"],["Literatura","1.º de Bachillerato","1-bachillerato.html#temas-3"],["Lectura","1.º de Bachillerato","1-bachillerato.html#temas-4"],["Literatura","2.º de Bachillerato","2-bachillerato.html#temas-3"],["Lectura","2.º de Bachillerato","2-bachillerato.html#temas-4"]]);
+searchIndex.sort((a,b)=>Number(a[0]==='Lectura')-Number(b[0]==='Lectura'));
 const query = document.querySelector('#consulta');
 const results = document.querySelector('#resultados');
 const searchStatus = document.querySelector('#resultados-estado');
