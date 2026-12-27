@@ -166,7 +166,7 @@ const searchIndex = [
     "2-eso.html"
   ],
   [
-    "Gramática y léxico",
+    "Ortografía","2.º de ESO","2-eso.html#temas-4"],["Gramática",
     "2.º de ESO",
     "2-eso.html#temas-1"
   ],
@@ -206,7 +206,7 @@ const searchIndex = [
     "2-eso.html#tema-2-3"
   ],
   [
-    "Lectura y literatura",
+    "Literatura","2.º de ESO","2-eso.html#temas-5"],["Lectura",
     "2.º de ESO",
     "2-eso.html#temas-3"
   ],
