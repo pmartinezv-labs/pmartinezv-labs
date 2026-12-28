@@ -1,0 +1,194 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi estudio · La magia de las palabras</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ee;color:#183454;font:16px/1.5 system-ui;--paper:#fffdf7;--line:#d8cab1;--ruby:#862237;--blue:#124b8b}body.dark{background:#101f38;color:#fffbef;--paper:#182f50;--line:#62758e;--ruby:#ffda92;--blue:#173f70;color-scheme:dark}
+main,nav{max-width:1070px;margin:auto;padding:16px}nav,.line,#clockPanel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:space-between}a,h2,h3,summary{color:var(--ruby)}header{background:linear-gradient(115deg,#103465,#1759a0);color:white;border-radius:20px;padding:24px 30px;border-bottom:4px solid #c9a35a}h1,h2,h3{font-family:Georgia;margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3rem)}p{margin:6px 0 14px}section,details,article{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;overflow-wrap:anywhere}article{border-left:4px solid #b98c46}button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px;color:inherit;background:var(--paper);max-width:100%}button,summary{cursor:pointer;font-weight:650}summary{padding:5px}button:hover{outline:2px solid #bc8738}button.on,#clockPanel button{background:var(--blue);color:white}label{display:block;margin:9px 0}input:not([type=checkbox]),textarea,select{width:100%;display:block}small{display:block;margin:6px 0}#clockPanel strong{font: bold 1.65rem Georgia;margin-right:auto}#clockPanel{padding:12px 0}#week{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}#msg{color:var(--ruby);font-weight:bold}body.focus main>*:not(#timer),body.focus nav{display:none}body.focus #timer{margin:15vh auto;text-align:center}body.focus #clockPanel{justify-content:center}body.focus #clockPanel strong{width:100%;font-size:clamp(2em,8vw,5em)}
+@media(max-width:780px){.cols{display:flex;flex-direction:column-reverse;gap:0}header{padding:17px}main{padding:9px}}
+@media print{nav,header,#timer,aside,button,#filters,#msg,#examList,#auri-estudio{display:none!important}.cols{display:block}article{break-inside:avoid}body{color:black;background:white}}
+</style>
+<body><nav><a href="index.html">← La magia de las palabras</a><button id="theme">Claro / oscuro</button></nav>
+<main><header><small>ATENEA · AURI · FÉLIX</small><h1>Mi espacio de estudio</h1>Organiza tus exámenes, recupera lo aprendido y reserva tiempo para descansar.</header>
+<p id="msg" role="status"></p>
+<section id="timer"><div class="line"><h2>Pomodoro</h2><button id="focus">Ampliar</button></div><p id="objective">Elige una tarea del calendario o inicia un ciclo libre.</p>
+<div id="clockPanel">Preparando el reloj…</div>
+<div class="line" id="presets"></div>
+<details><summary>Personalizar tiempos</summary><label>Estudio en minutos<input id="work" type="number" min="1" max="120" value="25"></label><label>Descanso en minutos<input id="rest" type="number" min="1" max="30" value="5"></label><button id="custom">Iniciar ciclo</button></details>
+<small>Estudio / descanso en minutos. Tras cuatro ciclos, pausa de 15 minutos. El reloj sigue en las páginas con Auri. Cada fase empieza cuando tú lo decides.</small></section>
+<div class="cols"><div><section id="calendar"><h2>Mi calendario</h2><div class="line" id="filters"></div><div id="rows"></div><div class="line"><button id="print">Imprimir / PDF</button><button id="ics">Calendario .ics</button></div></section>
+<section id="examList"><h2>Mis exámenes</h2><div id="list"></div></section></div>
+<aside><details open id="create"><summary>Organizar un examen</summary>
+<form id="exam">
+<label>Asignatura o examen<input id="subject" required maxlength="70" placeholder="Lengua · Literatura medieval"></label>
+<label>Curso<input id="course" required maxlength="35" placeholder="3.º ESO"></label>
+<label>Fecha del examen<input id="date" type="date" required></label>
+<label>Tipo<select id="type"><option>Mixto</option><option>Test</option><option>Desarrollo</option><option>Práctico</option><option>Oral</option></select></label>
+<label>Temas, uno por línea<textarea id="topics" rows="3" required maxlength="1200" placeholder="Jarchas y cantigas&#10;Mester de clerecía"></textarea></label>
+<small>Para usar las fichas de Lengua, escribe un tema disponible como «Ortografía», «Prometeo» o «Metamorfosis». Para otros temas, usa tus apuntes.</small>
+<button type="button" id="diagnose">Valorar cada tema</button><div id="levels"></div>
+<button class="on">Crear mi plan</button></form></details>
+<details><summary>Disponibilidad y reajustes</summary><p>Minutos al día para todas las asignaturas, incluidos los descansos. Pon 0 si no puedes estudiar.</p><div id="week"></div>
+<label>Excepción para una fecha<input id="exception" type="date"></label><label>Minutos ese día<input type="number" min="0" max="480" id="minutes" value="0"></label><div id="exceptions"></div>
+<label><input id="auto" type="checkbox"> Reorganizar automáticamente los días perdidos</label><button id="saveWeek">Guardar y recalcular</button></details>
+<details><summary>Cómo se organiza el estudio</summary><p>Auri reparte los minutos disponibles antes del examen y prioriza los temas cercanos, los errores y los que más cuestan. Propone de dos a cuatro encuentros por tema cuando hay tiempo. Los intervalos son orientativos.</p><p>Félix te anima a recordar sin mirar y Atenea a comprobarlo con tus materiales. Al terminar, valora si has podido explicarlo. Eso ajusta el repaso.</p></details>
+<small>Los planes se guardan en este navegador. Evita datos personales en equipos compartidos.</small><button id="erase">Borrar mis planes</button></aside></div></main>
+<div hidden><input id="consulta"><div id="resultados"></div><span id="resultados-estado"></span></div>
+<script src="busqueda.js?v=agenda28" defer></script><script>
+(()=>{
+const dayKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const dateAt=s=>new Date(s+'T12:00:00');
+function plus(day,n){const d=dateAt(day);d.setDate(d.getDate()+n);return dayKey(d)}
+function schedule(exams,week,log,today,exceptions={}){
+ const rows=[],items=exams.filter(e=>e.date>today).flatMap(e=>e.topics.map(t=>{
+ const past=log.filter(a=>a.id===t.id).sort((a,b)=>a.day.localeCompare(b.day));
+ const last=past.at(-1),risk=(2-t.level)+(t.quiz===0?2:t.quiz===1?-1:0)+(t.history??0)+(last?.ok===false?2:0);
+ return {e,t,risk,count:past.length,last:last?.day,goal:Math.max(past.length+(last&&!last.ok?1:0),risk>=3?4:risk>=1?3:2)}
+ }));
+ const end=items.reduce((v,x)=>x.e.date>v?x.e.date:v,today);
+ for(let day=today;day<end;day=plus(day,1)){
+ let free=(exceptions[day]??week[(dateAt(day).getDay()+6)%7])-log.filter(a=>a.day===day).reduce((s,a)=>s+a.min,0);
+ const left=x=>Math.round((dateAt(x.e.date)-dateAt(day))/86400000);
+ const weight=x=>(x.goal-x.count)*(1+Math.max(0,x.risk)/5)/left(x);
+ while(free>=5){
+ const candidates=items.filter(x=>day<x.e.date&&x.last!==day&&x.count<x.goal);
+ const eligible=candidates.filter(x=>!x.last||left(x)<=1||day>=plus(x.last,Math.max(1,Math.floor((Math.round((dateAt(x.e.date)-dateAt(x.last))/86400000)-1)/(x.goal-x.count)))));
+ if(!eligible.length){
+ for(const x of candidates){
+ let available=0;
+ for(let d=plus(day,1);d<x.e.date&&available<x.goal-x.count;d=plus(d,1))if((exceptions[d]??week[(dateAt(d).getDay()+6)%7])>=5)available++;
+ if(available<x.goal-x.count)eligible.push(x)
+ }
+ }
+ const x=eligible.sort((a,b)=>weight(b)-weight(a))[0];
+ if(!x)break;
+ const urgent=eligible.filter(x=>left(x)<=x.goal-x.count).length;
+ const slots=Math.min(eligible.length,Math.max(1,urgent,Math.floor(free/15)));
+ const min=Math.min(30,Math.max(5,Math.floor(free/slots)));
+ const stage=x.count===0?'Recuerda y comprueba':x.count===x.goal-1?'Prueba sin pistas':x.count===1?'Explica con un ejemplo':'Practica y corrige';
+ rows.push({id:x.t.id,exam:x.e.id,subject:x.e.subject,name:x.t.name,day,min,stage,course:x.e.course});
+ free-=min;x.last=day;x.count++
+ }
+ }
+ return {rows,missing:items.filter(x=>x.count<x.goal).map(x=>x.e.subject+' · '+x.t.name)}
+}
+
+const $=id=>document.getElementById(id),today=dayKey(new Date()),key='auri.agenda.v1';
+function el(p,tag,text=''){const e=document.createElement(tag);e.textContent=text;p.append(e);return e}
+function button(p,t,fn){let b=el(p,'button',t);b.type='button';b.onclick=fn;return b}
+function note(t){$('msg').textContent=t}
+let db={exams:[],week:[30,30,30,30,30,45,30],exceptions:{},log:[],rows:[],missing:[],auto:false};
+try{Object.assign(db,JSON.parse(localStorage.getItem(key))||{})}catch{note('No se pudo leer el calendario local.')}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{note('No se han podido guardar los cambios. Mantén abierta la página.')}}
+function rebuild(){Object.assign(db,schedule(db.exams,db.week,db.log,today,db.exceptions));save();render()}
+const fmt=s=>dateAt(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+$('date').min=today;$('date').max=plus(today,730);$('exception').min=today;
+document.body.classList.toggle('dark',db.dark??matchMedia('(prefers-color-scheme: dark)').matches);
+$('theme').onclick=()=>{db.dark=document.body.classList.toggle('dark');save()};
+$('focus').onclick=()=>{const on=document.body.classList.toggle('focus');$('focus').textContent=on?'Volver al plan':'Ampliar'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('focus'))$('focus').click()});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+let tools,filter='Todo',levels=[];
+function ready(){
+ tools=window.studyTools;$('clockPanel').firstChild?.nodeType===3&&$('clockPanel').firstChild.remove();
+ for(const [w,r] of [[10,3],[15,5],[20,5],[25,5]])button($('presets'),w+' / '+r,()=>tools.beginClock(w,r));
+ $('custom').onclick=()=>{if(['work','rest'].every(id=>$(id).reportValidity()&&+$(id).value>0))tools.beginClock(+$('work').value,+$('rest').value)};
+ if(levels.length)diagnose();render()
+}
+window.addEventListener('study-ready',ready);
+const clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').trim();
+function match(s){return tools?.all.filter(x=>[x[0],tools.category(x)].some(y=>clean(s)===clean(y)))||[]}
+function diagnose(){
+ $('levels').replaceChildren();levels=[];
+ const names=[...new Set($('topics').value.split('\n').map(s=>s.trim()).filter(Boolean))];
+ for(const name of names){
+ const a=el($('levels'),'article');el(a,'strong',name);
+ const t={name,id:crypto.randomUUID(),level:1};levels.push(t);
+ const select=el(el(a,'label','¿Cómo lo llevas?'),'select');
+ ['Estoy empezando','Tengo dudas','Puedo explicarlo'].forEach((v,i)=>el(select,'option',v).value=i);
+ select.value=1;select.onchange=()=>t.level=+select.value;
+ const cards=match(name),past=cards.map(x=>tools.records[tools.keyOf(x)]).filter(Boolean);
+ if(past.length){t.history=past.some(v=>v.failed)?1:-1;el(a,'small','Progreso anterior · '+past.length+' fichas, '+past.filter(v=>v.failed).length+' pendientes de corregir.')}
+ const quiz=el(a,'details');el(quiz,'summary','Diagnóstico opcional');
+ const x=cards[Math.floor(Math.random()*cards.length)];
+ el(quiz,'p',x?x[2]:'Sin mirar, explica una idea central y pon un ejemplo. Comprueba ambos con tus apuntes.');
+ const result=el(quiz,'small');
+ function answer(ok){t.quiz=Number(ok);result.textContent=(ok?'Recordado. ':'Lo repasaremos. ')+(x?x[0]+' · '+x[1]:'');quiz.querySelectorAll('button').forEach(b=>b.disabled=true)}
+ if(x){
+ const other=x[3]||tools.all.filter(y=>tools.category(y)===tools.category(x)&&y!==x).map(y=>y[0]).sort(()=>Math.random()-.5).slice(0,3);
+ for(const opt of [x[0],...other].sort(()=>Math.random()-.5))button(quiz,opt,()=>answer(opt===x[0]))
+ }else{button(quiz,'Lo he explicado',()=>answer(true));button(quiz,'Necesito repasar',()=>answer(false))}
+ }
+}
+$('topics').oninput=()=>{levels=[];$('levels').replaceChildren()};
+$('diagnose').onclick=diagnose;
+$('exam').onsubmit=e=>{
+ e.preventDefault();if(!levels.length)diagnose();
+ if(!levels.length||!$('subject').value.trim())return note('Escribe una asignatura y al menos un tema.');
+ db.exams.push({id:crypto.randomUUID(),subject:$('subject').value.trim(),course:$('course').value,date:$('date').value,type:$('type').value,topics:levels});
+ levels=[];$('levels').replaceChildren();$('exam').reset();filter='Todo';rebuild();$('calendar').scrollIntoView()
+};
+const weekInputs=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map((day,i)=>{
+ const f=el(el($('week'),'label',day),'input');Object.assign(f,{type:'number',min:0,max:480,required:true,value:db.week[i]});return f
+});
+$('auto').checked=db.auto;
+$('saveWeek').onclick=()=>{
+ if(!weekInputs.every(e=>e.reportValidity())||!$('exception').reportValidity()||!$('minutes').reportValidity())return;
+ db.week=weekInputs.map(e=>+e.value);db.auto=$('auto').checked;
+ if($('exception').value)db.exceptions[$('exception').value]=+$('minutes').value;
+ $('exception').value='';rebuild();$('calendar').scrollIntoView()
+};
+const instructions={'Recuerda y comprueba':'Cierra los apuntes, anota tres ideas y comprueba qué falta.','Explica con un ejemplo':'Explica el tema en voz alta. Añade un ejemplo propio y contrástalo con tus apuntes.','Practica y corrige':'Resuelve una tarea y justifica la corrección del error que más te cueste.','Prueba sin pistas':'Haz una prueba breve sin consultar los apuntes. Comprueba tus respuestas al final.'};
+function render(){
+ const out=$('rows'),list=$('list');for(const id of ['rows','list','exceptions','filters'])$(id).replaceChildren();
+ for(const d of Object.keys(db.exceptions))button($('exceptions'),fmt(d)+' · '+db.exceptions[d]+' min ×',()=>{delete db.exceptions[d];rebuild()});
+ for(const v of ['Hoy','7 días','Todo','Evolución']){const b=button($('filters'),v,()=>{filter=v;render()});b.className=v===filter?'on':''}
+ const pending=db.rows.filter(r=>r.day<today);
+ if(pending.length){el(out,'p','Quedaron '+pending.length+' tareas sin completar. Revisa la propuesta antes de aceptarla.');
+ const preview=el(out,'details');el(preview,'summary','Ver propuesta de reajuste');
+ const proposal=schedule(db.exams,db.week,db.log,today,db.exceptions);
+ for(const r of proposal.rows)el(preview,'p',fmt(r.day)+' · '+r.subject+' · '+r.name+' · '+r.min+' min');
+ if(proposal.missing.length)el(preview,'small','Tiempo insuficiente para '+proposal.missing.join(', '));button(out,'Reorganizar lo pendiente',rebuild)}
+ if(db.missing.length)el(out,'p','Falta tiempo para completar todos los repasos de '+db.missing.join(', ')+'. Revisa tu disponibilidad o prioriza temas.');
+ for(const e of db.exams){
+ const a=el(list,'article');el(a,'strong',e.subject+' · '+fmt(e.date));el(a,'small',e.course+' · '+e.type);el(a,'p',e.topics.map(t=>t.name).join(' · '));
+ if(e.date===today)el(out,'p','Hoy · '+e.subject+'. Si tienes tiempo, recuerda una idea importante. Evita empezar temas nuevos.');
+ if(e.date<today)el(a,'small','Examen pasado');
+ const label=el(a,'label','Cambiar fecha');const date=el(label,'input');date.type='date';date.min=today;date.max=plus(today,730);date.value=e.date;
+ date.onchange=()=>{if(date.value&&date.reportValidity()){e.date=date.value;rebuild()}};
+ button(a,'Eliminar examen',()=>{if(confirm('¿Eliminar este examen y sus repasos?')){db.exams=db.exams.filter(y=>y!==e);db.log=db.log.filter(y=>y.exam!==e.id);rebuild()}});
+ if(filter==='Evolución')for(const t of e.topics){const log=db.log.filter(r=>r.id===t.id);el(out,'p',e.subject+' · '+t.name+' — '+log.length+' sesiones. '+(log.length?log.map(r=>r.ok?'Recordado':'Repasar').join(' → '):'Pendiente'))}
+ }
+ if(!db.exams.length){el(out,'p','Añade tu primer examen. Después podrás ver qué estudiar cada día.');button(out,'Organizar un examen',()=>{$('create').open=true;$('subject').focus()})}
+ const rows=db.rows.filter(r=>r.day>=today&&(filter==='Todo'||filter==='Hoy'&&r.day===today||filter==='7 días'&&r.day<plus(today,7)));
+ if(!rows.length&&db.exams.length&&filter!=='Evolución')el(out,'p','No quedan tareas programadas en esta vista.');
+ let last='';
+ for(const r of rows){
+ if(last!==r.day){el(out,'h3',fmt(r.day));last=r.day}
+ const a=el(out,'article');el(a,'strong',r.subject+' · '+r.name);el(a,'small',r.stage+' · '+r.min+' min con pausa');
+ const type=db.exams.find(e=>e.id===r.exam)?.type;
+ el(a,'p',instructions[r.stage]+(r.stage==='Prueba sin pistas'?' '+({Test:'Justifica por qué descartas cada alternativa.',Oral:'Expón el tema en voz alta.',Desarrollo:'Redacta una respuesta completa.',Práctico:'Resuelve un caso nuevo.',Mixto:'Combina una pregunta corta y una de desarrollo.'}[type]||''):''));
+ const line=el(a,'div');line.className='line';
+ button(line,'Iniciar bloque',()=>{
+ if(!tools)return note('El reloj aún no está listo. Recarga la página.');
+ const rest=Math.min(5,Math.max(1,Math.round(r.min/6)));if(tools.beginClock(r.min-rest,rest,r.name)===false)return;$('objective').textContent=r.name+' · '+instructions[r.stage];$('timer').scrollIntoView()
+ });
+ const matches=match(r.name);
+ if(matches.length&&tools.category(matches[0])===r.name)button(line,'Practicar en Auri',()=>tools.practice(r.name));
+ if(r.day===today){
+ el(a,'small','Al terminar, ¿has podido explicarlo sin mirar?');
+ for(const ok of [true,false])button(a,ok?'Sí, lo recuerdo':'Aún me cuesta',()=>{db.log.push({...r,ok});if(!db.auto&&pending.length){db.rows=db.rows.filter(y=>y!==r);save();render()}else rebuild()})
+ }
+ }
+}
+$('print').onclick=()=>{filter='Todo';render();window.print()};
+$('erase').onclick=()=>{if(confirm('¿Borrar todos los planes y su historial en este navegador?')){localStorage.removeItem(key);location.reload()}};
+if(db.auto&&db.rows.some(r=>r.day<today))rebuild();else render();
+$('ics').onclick=()=>{
+ const compact=s=>s.replaceAll('-',''),esc=s=>s.replace(/[\\,;]/g,'\\$&').replace(/[\r\n]/g,' ');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//La magia de las palabras//Mi estudio//ES'];
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ for(const r of [...db.rows,...db.exams.map(e=>({day:e.date,id:e.id,name:'Examen',subject:e.subject}))].filter(r=>r.day>=today)){
+ lines.push('BEGIN:VEVENT','UID:'+r.id+'-'+compact(r.day)+'@estudio.local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+compact(r.day),'DTEND;VALUE=DATE:'+compact(plus(r.day,1)),'SUMMARY:'+esc(r.subject+' · '+r.name+(r.min?' · '+r.min+' min':'')),'DESCRIPTION:'+esc(instructions[r.stage]||'Examen'),'END:VEVENT')
+ }
+ lines.push('END:VCALENDAR');
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='mi-estudio.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+})();</script></body></html>
